@@ -1,0 +1,16 @@
+# How long browsers keep files. Everything in _astro has a new name whenever it changes, so it can be kept for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/brand-books/*
+  Cache-Control: public, max-age=604800
+/brand-examples/*
+  Cache-Control: public, max-age=604800
+/menus/*
+  Cache-Control: public, max-age=604800
+/printables/*
+  Cache-Control: public, max-age=604800
+/social-media/*
+  Cache-Control: public, max-age=604800
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

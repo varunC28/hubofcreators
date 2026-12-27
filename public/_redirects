@@ -1,0 +1,30 @@
+# Old addresses of the Wix site that search engines or people may still have, and where they are now.
+/home-1     /             301
+/portfolio  /portfolio-1  301
+/our-team   /our-team-1   301
+
+# PDFs
+/_files/ugd/deab04_032c28e95e41481f88fdd42d5eae59e4.pdf  /brand-books/blurb.pdf  301
+/_files/ugd/deab04_a3ddf3512bfe4bccabd1b384f6c0088a.pdf  /brand-books/funiverse.pdf  301
+/_files/ugd/deab04_c10fd7c62f24419d9900661db9fb4932.pdf  /brand-books/go-silly.pdf  301
+/_files/ugd/deab04_21351677f74a4569ae96efe1568da16e.pdf  /brand-books/one-communiti.pdf  301
+/_files/ugd/deab04_4508544b83a6426eb92f79b344ec22e3.pdf  /brand-books/the-saathh.pdf  301
+/_files/ugd/deab04_102a88b8fe8b456699d97c9d13c8644e.pdf  /brand-examples/d2c.pdf  301
+/_files/ugd/deab04_fa7817553abf44f0b1c685e941f3fd25.pdf  /brand-examples/entertainment.pdf  301
+/_files/ugd/deab04_4375b24343d54b929553641eb42c073c.pdf  /brand-examples/hospitality.pdf  301
+/_files/ugd/deab04_b526071147f74ab797732282734918d1.pdf  /brand-examples/lifestyle.pdf  301
+/_files/ugd/deab04_7e9e2578662e4a9182c6f8f840a560ce.pdf  /menus/berlin-christmas.pdf  301
+/_files/ugd/deab04_d84dbf929fb34df5a65ff9fc251bc819.pdf  /menus/boho.pdf  301
+/_files/ugd/deab04_ca986166388c46dca65aaa65e0a39953.pdf  /menus/cava-diwali.pdf  301
+/_files/ugd/deab04_125e3b206dc14d11843364bc0b848bfe.pdf  /menus/copper-kettle.pdf  301
+/_files/ugd/deab04_b312fa603d5f409ba00acde03698fe08.pdf  /menus/eighteen-hi-tea.pdf  301
+/_files/ugd/deab04_bfe3e9df3af84814afe51f6128095ad2.pdf  /menus/fit-by-mangosteen.pdf  301
+/_files/ugd/deab04_fe8ac758cd904365bdc4c038d30c1276.pdf  /menus/hoh-pizza.pdf  301
+/_files/ugd/deab04_65928fd192a2433d80ec21d21dd481bc.pdf  /menus/hoh.pdf  301
+/_files/ugd/deab04_09812bc0115a46b39387cc5808525646.pdf  /menus/house-of-malts-7-years.pdf  301
+/_files/ugd/deab04_f9b6118529eb41d19f4e809a2321256f.pdf  /menus/house-of-malts-drinks.pdf  301
+/_files/ugd/deab04_f69ac101d4484425b6eac5012fc3c1ab.pdf  /menus/mangosteen-aam-utsav.pdf  301
+/_files/ugd/deab04_561882a682404a3ca144ada003950908.pdf  /menus/revolution-navratri.pdf  301
+
+# After the domain has moved here, remove the # below so the free Netlify address leads to the real one.
+# https://hubofcreators.netlify.app/*  https://www.hubofcreators.com/:splat  301!

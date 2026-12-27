@@ -1,8 +1,8 @@
+# Search engines and AI assistants (ChatGPT, Perplexity, Claude, Google AI Overviews) may read the whole site.
 User-agent: *
-# Carried over from the old site: tells AI systems not to use these pages in their search answers.
-Content-Signal: search=no
 Allow: /
 
+# Carried over from the old site.
 User-agent: PetalBot
 Disallow: /
 

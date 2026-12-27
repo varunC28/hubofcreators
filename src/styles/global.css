@@ -64,3 +64,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .skip { position: fixed; z-index: 1000; top: 12px; left: 12px; padding: 12px 20px; font: 400 16px/1.2 var(--font-nav); background: var(--lime); border-radius: 10px; transform: translateY(-80px); }
 .skip:focus { transform: none; }
 main:focus { outline: none; }
+
+/* Hides the "Powered by Netlify" badge that Netlify adds to the live site. */
+#nl-badge-frame { display: none !important; }

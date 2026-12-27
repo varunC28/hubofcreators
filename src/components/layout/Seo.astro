@@ -14,6 +14,9 @@ const { title, path } = Astro.props;
 const page = pages[path];
 const full = (to: string) => new URL(to, Astro.site).href;
 const url = full(path), home = full('/');
+// Link previews must point at the address the site is really on, which is a netlify.app one until the domain is connected. Netlify fills these in.
+const { CONTEXT, URL: main, DEPLOY_PRIME_URL: branch } = process.env;
+const live = (to: string) => new URL(to, (CONTEXT && CONTEXT !== 'production' ? branch : main) || Astro.site).href;
 const share = page && await getImage({ src: page.picture, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 86 });
 const organisation = { '@id': `${home}#organization` };
 
@@ -45,8 +48,8 @@ const graph = page && [
   <meta property="og:locale" content="en_IN" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={page.description} />
-  <meta property="og:url" content={url} />
-  <meta property="og:image" content={full(share.src)} />
+  <meta property="og:url" content={live(path)} />
+  <meta property="og:image" content={live(share.src)} />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -54,7 +57,7 @@ const graph = page && [
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={page.description} />
-  <meta name="twitter:image" content={full(share.src)} />
+  <meta name="twitter:image" content={live(share.src)} />
   {path === '/' && verification.google && <meta name="google-site-verification" content={verification.google} />}
   {path === '/' && verification.bing && <meta name="msvalidate.01" content={verification.bing} />}
   <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')} />

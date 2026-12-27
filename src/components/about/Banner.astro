@@ -1,17 +1,14 @@
 ---
-import poster from '../../assets/home/hero-poster.webp';
-import video from '../../assets/home/hero.mp4';
-import VideoBackground from '../ui/VideoBackground.astro';
+import BrandBackground from '../ui/BrandBackground.astro';
 ---
 <section>
-  <VideoBackground src={video} poster={poster.src} opacity={0.38} />
+  <BrandBackground />
   <div data-animate="slide-up-wide"><h1>About</h1></div>
 </section>
 
 <style>
   /* On larger screens the banner starts behind the see-through header. */
-  section { position: relative; isolation: isolate; display: grid; place-items: center; height: 475px; margin-top: calc(-1 * var(--header-h)); overflow: hidden; }
-  section > :global(video) { z-index: -1; }
+  section { --o-bottom: 14%; position: relative; isolation: isolate; display: grid; place-items: center; height: 475px; margin-top: calc(-1 * var(--header-h)); overflow: hidden; }
   h1 { font: 600 50px/62px var(--font-display); font-stretch: 123%; text-align: center; }
 
   @media (max-width: 1023px) {
@@ -20,7 +17,7 @@ import VideoBackground from '../ui/VideoBackground.astro';
   }
 
   @media (max-width: 599px) {
-    section { height: calc(62.4 * var(--u)); margin-top: 0; }
+    section { --o-bottom: calc(4 * var(--u)); height: calc(62.4 * var(--u)); margin-top: 0; }
     h1 { font-size: calc(17 * var(--u)); line-height: calc(20.4 * var(--u)); }
   }
 </style>

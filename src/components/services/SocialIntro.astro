@@ -1,11 +1,11 @@
 ---
 /** Top of the Social Media Marketing page: title and texts over a faint picture on orange. */
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import picture from '../../assets/social-media-marketing/intro.jpg';
 import IntroText from './IntroText.astro';
 ---
 <section>
-  <Image src={picture} alt="" loading="eager" widths={[640, 960, 1440, 2000, 2560]} sizes="(max-width: 1023px) 200vw, 100vw" quality={75} />
+  <Picture src={picture} alt="" loading="eager" fetchpriority="high" formats={['avif', 'webp']} widths={[640, 800, 960, 1200, 1440, 2000, 2560, 3840]} sizes="(max-width: 1023px) 200vw, 100vw" quality={75} />
   <div class="inner">
     <IntroText title="Social Media Marketing" leadWidth={785} lead="The interesting thing is that when we take over your social media, we do everything end-to-end. It’s like a self drive car which will build you a brand & drive you footfall and to do that we have pre-defined SOPs for each process, which are mentioned below.">
       <p>Your Social Media page is basically a virtual outlet identity, when a user lands on your social media page digitally, it is equivalent to a user coming to your hotel restaurant or cafe.</p>
@@ -17,7 +17,7 @@ import IntroText from './IntroText.astro';
 
 <style>
   section { position: relative; isolation: isolate; background: rgb(219 148 33); color: var(--cream); overflow: hidden; }
-  section > :global(img) { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; }
+  section :global(picture > img) { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; }
   .inner { --title-stretch: 123.5%; --text-gap: 20.8px; --lead-gap: 31.6px; width: min(880px, 100% - 64px); margin: 0 auto; padding: 135px 0 128px; }
 
   @media (max-width: 1023px) { .inner { padding: 80px 0; } }

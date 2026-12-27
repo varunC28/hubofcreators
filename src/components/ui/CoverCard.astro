@@ -14,7 +14,7 @@ const { title, cover, pdf, sizes, heading: Heading = 'h2', unmask = false } = As
   <Image src={cover} alt="" widths={[480, 720, 1130, 1600]} sizes={sizes} quality={85} />
   <Heading class="title">{title}</Heading>
   <div data-animate={unmask ? 'unmask-up-slow' : undefined}>
-    <a href={pdf} target="_blank" rel="noopener" aria-label={`Learn more: ${title} brand book (PDF)`}>Learn more</a>
+    <a href={pdf} target="_blank" rel="noopener">Learn more<span class="sr"> about the {title} brand book (PDF)</span></a>
   </div>
 </div>
 

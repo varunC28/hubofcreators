@@ -1,0 +1,43 @@
+---
+/** Questions and answers for one page, from data/faqs.ts. Each opens and closes on its own. */
+import { faqs } from '../../data/faqs';
+import { publicPath } from '../../scripts/path';
+const list = faqs[publicPath(Astro.url)] ?? [];
+---
+{list.length > 0 && <section aria-labelledby="faq">
+  <h2 id="faq">Questions, answered</h2>
+  <div class="list">
+    {list.map(({ question, answer }, i) => (
+      <details open={i === 0}>
+        <summary><h3>{question}</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" /></svg></summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>}
+
+<style>
+  section { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 64px; width: min(1180px, 100% - 96px); margin: 0 auto; padding: 120px 0 128px; }
+  h2 { font: 700 clamp(34px, 3.4vw, 48px)/1.1 var(--font-display); font-stretch: 122%; }
+  .list { border-top: 1px solid rgb(0 0 0 / 0.16); }
+  details { border-bottom: 1px solid rgb(0 0 0 / 0.16); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  h3 { font: 600 20px/1.35 var(--font-display); font-stretch: 112%; }
+  svg { flex: none; width: 40px; height: 40px; padding: 11px; fill: none; stroke: currentColor; stroke-width: 2.4; border: 1px solid var(--black); border-radius: 50%; transition: rotate 0.35s, background-color 0.35s; }
+  summary:hover svg, details[open] svg { background: var(--lime); }
+  details[open] svg { rotate: 45deg; }
+  p { max-width: 62ch; padding: 0 64px 30px 0; font-size: 18px; line-height: 1.6; color: rgb(60 59 57); }
+
+  @media (max-width: 1023px) {
+    section { grid-template-columns: 1fr; gap: 36px; width: calc(100% - 64px); padding: 80px 0 88px; }
+  }
+  @media (max-width: 599px) {
+    section { gap: calc(24 * var(--u)); width: calc(280 * var(--u)); padding: calc(52 * var(--u)) 0 calc(56 * var(--u)); }
+    h2 { font-size: calc(24 * var(--u)); }
+    h3 { font-size: calc(15 * var(--u)); }
+    summary { gap: calc(14 * var(--u)); padding: calc(16 * var(--u)) 0; }
+    svg { width: calc(32 * var(--u)); height: calc(32 * var(--u)); padding: calc(9 * var(--u)); }
+    p { padding: 0 0 calc(20 * var(--u)); font-size: calc(14 * var(--u)); }
+  }
+</style>

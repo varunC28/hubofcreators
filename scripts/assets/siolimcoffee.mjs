@@ -1,12 +1,12 @@
 import { page } from './lib.mjs';
 const { picture, video } = page('Siolim Coffee', 'siolim');
 
-await picture('banner.jpg', 'banner', { quality: 90 });
-await picture('brand-story.jpg', 'brand-story', { crop: { left: 0, top: 189, width: 1080, height: 963 }, quality: 88 });
-await picture('chemistry.jpg', 'chemistry', { quality: 90 });
+await picture('banner.jpg', 'banner', { width: 2160, enlarge: true });
+await picture('brand-story.jpg', 'brand-story', { crop: { left: 0, top: 189, width: 1080, height: 963 }, quality: 92 });
+await picture('chemistry.jpg', 'chemistry', { quality: 92 });
 // Without the thin dark line along its top and bottom edges.
-await picture('merch-brown.png', 'merch-brown', { crop: { left: 0, top: 12, width: 2050, height: 1434 }, width: 1280, quality: 88 });
-await picture('merch-white.png', 'merch-white', { quality: 95 });
+await picture('merch-brown.png', 'merch-brown', { crop: { left: 0, top: 12, width: 2050, height: 1434 }, width: 1920, quality: 92 });
+await picture('merch-white.png', 'merch-white', { width: 480, enlarge: true, quality: 95 });
 for (let n = 1; n <= 26; n++) await picture(`product-${String(n).padStart(2, '0')}.jpg`, `product-${String(n).padStart(2, '0')}`, { width: 900 });
 
 await video('reel-1.mp4', 'reel-1', { size: '360:-2' });

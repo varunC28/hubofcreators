@@ -7,7 +7,7 @@ const { title, text, image } = Astro.props;
 ---
 <article>
   <div class="banner">
-    <div class="picture" data-animate="slide-up"><Image src={image} widths={[735, image.width]} sizes="(max-width: 1023px) 92vw, 971px" format="webp" quality={88} decoding="auto" alt="" /></div>
+    <div class="picture" data-animate="slide-up"><Image src={image} widths={[735, 980, 1460, 1942]} sizes="(max-width: 1023px) 92vw, 971px" format="webp" quality={88} decoding="auto" alt="" /></div>
     <div class="title" data-animate="grow-in"><h3>{title}</h3></div>
   </div>
   <div class="text"><ReadMore text={text} label={title} /></div>

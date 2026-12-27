@@ -1,0 +1,62 @@
+---
+/**
+ * The site's simple background: cream, a soft lime glow, and the "o" of the logo with a lime ring and ball at the edges.
+ * Fills its parent, which needs position: relative (or fixed) and isolation: isolate.
+ *   --o-bottom  (css) lifts the "o" off the bottom edge where there is room for it
+ *   page  for behind long text: the pieces keep to the empty margins, and small screens only get the glow
+ */
+import { Image } from 'astro:assets';
+import ball from '../../assets/brand/ball.png';
+import o from '../../assets/brand/o.png';
+import ring from '../../assets/brand/ring.png';
+
+interface Props { page?: boolean }
+const { page = false } = Astro.props;
+const shared = { alt: '', loading: 'eager', decoding: 'async' } as const;
+---
+<div class:list={['brand', { page }]} aria-hidden="true">
+  <div class="piece o"><Image src={o} width={600} {...shared} /></div>
+  <div class="piece ring"><Image src={ring} width={480} {...shared} /></div>
+  <div class="piece ball"><Image src={ball} width={240} {...shared} /></div>
+</div>
+
+<style>
+  .brand { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--cream); }
+  .brand::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(closest-side, rgb(206 242 97 / 0.5), rgb(206 242 97 / 0)) calc(100% + 16vw) -30% / 56vw 56vw no-repeat,
+      radial-gradient(closest-side, rgb(206 242 97 / 0.38), rgb(206 242 97 / 0)) -16vw 150% / 48vw 48vw no-repeat;
+    mask-image: linear-gradient(#000 45%, transparent);
+  }
+  .piece { position: absolute; }
+  .piece :global(img) { width: 100%; height: auto; }
+  .o { left: -3%; bottom: var(--o-bottom, 15%); width: clamp(190px, 21%, 330px); }
+  .ring { right: -2.5%; top: calc(var(--header-h) + 14px); width: clamp(110px, 13.5%, 210px); }
+  .ball { right: 13.5%; bottom: 24%; width: clamp(34px, 4.4%, 66px); }
+
+  /* The title and text reach further out here, so the pieces move into the corners. */
+  @media (max-width: 1099px) {
+    .o { left: -84px; bottom: var(--o-bottom, -72px); }
+    .ring { right: -46px; }
+    .ball { right: 5%; bottom: 20%; }
+  }
+  @media (max-width: 599px) {
+    .o { left: calc(-22 * var(--u)); bottom: var(--o-bottom, calc(-20 * var(--u))); width: calc(82 * var(--u)); }
+    .ring { right: calc(-14 * var(--u)); top: calc(-10 * var(--u)); width: calc(50 * var(--u)); }
+    .ball { right: calc(44 * var(--u)); bottom: calc(8 * var(--u)); width: calc(13 * var(--u)); }
+  }
+
+  .page .o { left: max(-150px, (var(--page) - 860px) / 2 - 330px); bottom: 7%; width: 280px; }
+  .page .ring { right: max(-110px, (var(--page) - 860px) / 2 - 240px); top: 20%; width: 170px; }
+  .page .ball { right: max(12px, (var(--page) - 860px) / 2 - 150px); bottom: 17%; width: 52px; }
+  @media (max-width: 1279px) { .page .piece { display: none; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .piece { animation: float 9s ease-in-out infinite alternate; }
+    .ring { animation-duration: 7s; animation-delay: -3s; }
+    .ball { animation-duration: 5s; animation-delay: -2s; }
+    @keyframes float { from { transform: translateY(-7px) rotate(-2.5deg); } to { transform: translateY(7px) rotate(2.5deg); } }
+  }
+  @media (max-width: 599px) { .piece { animation: none; } }
+</style>

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Faqs from '../components/ui/Faqs.astro';
 import HowItHelps from '../components/services/HowItHelps.astro';
 import MarketingPart from '../components/services/MarketingPart.astro';
 import SocialIntro from '../components/services/SocialIntro.astro';
@@ -9,4 +10,5 @@ import { marketingParts } from '../data/social-media';
   <SocialIntro />
   {marketingParts.map((part) => <MarketingPart {...part} />)}
   <HowItHelps />
+  <Faqs />
 </Base>

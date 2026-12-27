@@ -14,22 +14,20 @@ const out = (name) => fileURLToPath(new URL(`../src/assets/${name}`, import.meta
 const images = [
   ['Logo black.png', 'brand/logo-dark.png', { left: 0, top: 1170, width: 3336, height: 1013 }, 1024],
   ['Logo white.png', 'brand/logo-light.png', { left: 1222, top: 998, width: 1514, height: 410 }, 1316],
-  ['Hero icon chart.png', 'home/icon-chart.png', { left: 435, top: 61, width: 1040, height: 959 }, 280],
-  ['Hero icon search.png', 'home/icon-search.png', { left: 422, top: 83, width: 1073, height: 907 }, 308],
 ];
 await Promise.all(images.map(([from, to, crop, width]) =>
   sharp(src(from)).extract(crop).resize({ width }).png({ compressionLevel: 9 }).toFile(out(to))));
 
-// Banner pictures keep every pixel of the original's width.
+// Banner pictures keep every pixel of the original's width, and are enlarged carefully to the size a sharp screen needs.
 const banners = [
   ['Copy of 87bf3526abb52bffaef1f04fc6affaad.jpg', 'home/step-positioning.jpg', { left: 0, top: 92, width: 735, height: 195 }],
   ['05f931164533abea7fec9a6765ea2cbe.jpg', 'home/step-visibility.jpg', { left: 0, top: 641, width: 1200, height: 319 }],
   ['775ec82bdd6a4bd60dfe9b6953cb943a.jpg', 'home/step-results.jpg', { left: 0, top: 531, width: 1080, height: 287 }],
 ];
 await Promise.all(banners.map(([from, to, crop]) =>
-  sharp(home(from)).extract(crop).jpeg({ quality: 93, chromaSubsampling: '4:4:4' }).toFile(out(to))));
+  sharp(home(from)).extract(crop).resize({ width: 1942, kernel: 'lanczos3' }).sharpen({ sigma: 1.1, m1: 0.4, m2: 1.8 }).jpeg({ quality: 92, chromaSubsampling: '4:4:4' }).toFile(out(to))));
 
-await sharp(src('Testimonials background.jpg')).resize({ width: 2560 }).jpeg({ quality: 85 }).toFile(out('home/testimonials.jpg'));
+await sharp(src('Testimonials background.jpg')).resize({ width: 3200 }).jpeg({ quality: 90, mozjpeg: true }).toFile(out('home/testimonials.jpg'));
 
 // Industry photos are cut to the wide strip each card shows: from the middle, or from top (in pixels).
 const industries = [['Hospitality', 'hospitality'], ['D2C', 'd2c', 531], ['Entertainment', 'entertainment'], ['Manufacturing', 'manufacturing'], ['Finance', 'finance'], ['SAAS', 'saas']];
@@ -99,10 +97,10 @@ await Promise.all(['lifestyle', 'hospitality', 'entertainment', 'd2c'].map(async
 }));
 
 // Social Media Marketing backgrounds.
-await sharp(src('Social Media Marketing/intro.jpg')).resize({ width: 2560, withoutEnlargement: true }).jpeg({ quality: 85 }).toFile(out('social-media-marketing/intro.jpg'));
+await sharp(src('Social Media Marketing/intro.jpg')).resize({ width: 3840, withoutEnlargement: true }).jpeg({ quality: 90, mozjpeg: true }).toFile(out('social-media-marketing/intro.jpg'));
 
 await copyFile(src('Social Media Marketing/part-1.jpg'), out('social-media-marketing/part-1.jpg'));
-for (const n of [2, 4, 5, 6]) await sharp(src(`Social Media Marketing/part-${n}.jpg`)).resize({ width: 2880, withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toFile(out(`social-media-marketing/part-${n}.jpg`));
+for (const n of [2, 4, 5, 6]) await sharp(src(`Social Media Marketing/part-${n}.jpg`)).resize({ width: 3840, withoutEnlargement: true }).jpeg({ quality: 90, mozjpeg: true }).toFile(out(`social-media-marketing/part-${n}.jpg`));
 // Files behind the buttons. The reports (39 and 58 MB) and the video (65 MB) are too heavy, so the site gets lighter copies.
 await Promise.all([
   ['lighter copies/report-ca-va.pdf', 'report-ca-va.pdf'], ['lighter copies/report-october.pdf', 'report-neon-panda.pdf'],
@@ -155,27 +153,26 @@ await Promise.all(['photography', 'cinematography', 'ad-shoots', 'video-producti
   const { width, height } = await picture.metadata();
   const wide = Math.min(width, height);
   await picture.extract({ left: Math.round((width - wide) / 2), top: 0, width: wide, height }).resize({ height: 2000, withoutEnlargement: true })
-    .jpeg({ quality: 88 }).toFile(out(`content-creation/${name}.jpg`));
+    .jpeg({ quality: 92, chromaSubsampling: '4:4:4' }).toFile(out(`content-creation/${name}.jpg`));
 }));
 
 // Sound is removed from the background videos and kept in the clips, which have a sound
 // button. The two reels are stored squashed; scaling to width:height restores their shape.
 const videos = [
-  { from: src('Hero video.mp4'), to: 'hero', size: '1280:-2', crf: 21 },
-  { from: src('Brand section video.mp4'), to: 'brand', size: '1920:-2', crf: 27 },
-  { from: src('Collective video.mp4'), to: 'collective', size: '1920:-2', crf: 27 },
-  { from: src('Portfolio video.mp4'), to: 'portfolio', size: '1920:-2', crf: 27 },
-  { from: src('Content Creation/background.mp4'), to: 'background', folder: 'content-creation', size: '1920:-2', crf: 27 },
-  { from: src('Logos Brand Book Packaging/background.mp4'), to: 'background', folder: 'logos-brandbook-packaging', size: '1920:-2', crf: 27 },
-  { from: home('Copy Of Shelter Reel 25-02 V2 (1).m4v'), to: 'clip-shelter', size: '606:1080', crf: 26, sound: true },
-  { from: home('Bringing Creativity To Life For All Our Clients.Conceptualised - Shot - Edited By Hub Of Creator.m4v'), to: 'clip-clients', size: '720:1280', crf: 26, sound: true },
-  { from: home('Paatlidun Safari Lodge Experience Video - Done.m4v'), to: 'clip-paatlidun', size: '960:540', crf: 28, sound: true },
-  { from: home('Siolim X Gz - Trailer.m4v'), to: 'clip-siolim', size: '960:540', crf: 28, sound: true },
+  { from: src('Brand section video.mp4'), to: 'brand', size: '1920:-2', crf: 22 },
+  { from: src('Collective video.mp4'), to: 'collective', size: '1920:-2', crf: 22 },
+  { from: src('Portfolio video.mp4'), to: 'portfolio', size: '1920:-2', crf: 22 },
+  { from: src('Content Creation/background.mp4'), to: 'background', folder: 'content-creation', size: '1920:-2', crf: 22 },
+  { from: src('Logos Brand Book Packaging/background.mp4'), to: 'background', folder: 'logos-brandbook-packaging', size: '1920:-2', crf: 22 },
+  { from: home('Copy Of Shelter Reel 25-02 V2 (1).m4v'), to: 'clip-shelter', size: '606:1080', crf: 22, sound: true },
+  { from: home('Bringing Creativity To Life For All Our Clients.Conceptualised - Shot - Edited By Hub Of Creator.m4v'), to: 'clip-clients', size: '720:1280', crf: 22, sound: true },
+  { from: home('Paatlidun Safari Lodge Experience Video - Done.m4v'), to: 'clip-paatlidun', size: '960:540', crf: 22, sound: true },
+  { from: home('Siolim X Gz - Trailer.m4v'), to: 'clip-siolim', size: '960:540', crf: 22, sound: true },
   // The portfolio reels are already web-sized, so they are copied without losing quality.
   ...['trampoline-park', 'dubai-to-hyderabad', 'fabric', 'siolim-mumbai', 'siolim-salawara', 'maniramji', 'dave-ka-divya', 'budan',
     'masala-code-interiors', 'sudden-cravings', 'masala-code-cocktail', 'christmas-at-berlin'].map((name) => ({ from: src(`Reels/${name}.mp4`), to: name, folder: 'reels', copy: true })),
   ...['hotel', 'siolim-enigma', 'siolim-atlas', 'ratnagiri-estate', 'streets-of-india', 'studio-by-hoc', 'rajvasa', 'bar-san', 'atelier-v', 'budan-french-press']
-    .map((name) => ({ from: src(`Landscape videos/${name}.mp4`), to: name, folder: 'landscape', size: '1280:-2', crf: 26, sound: true,
+    .map((name) => ({ from: src(`Landscape videos/${name}.mp4`), to: name, folder: 'landscape', size: '1280:-2', crf: 22, sound: true,
       ...(name === 'studio-by-hoc' && { size: '1920:-2' }), // a very wide banner, shown cropped, so it needs the height
       ...(name === 'atelier-v' && { poster: 5 }) })), // starts on a blank white frame
 ];
@@ -184,11 +181,11 @@ const only = process.argv[2] ?? '';
 const run = promisify(execFile);
 const convert = async ({ from, to, folder = 'home', size, crf, sound, copy, poster = 0 }) => {
   const picture = copy ? [] : ['-vf', `scale=${size},setsar=1`];
-  const encode = copy ? ['-c', 'copy'] : [...(sound ? ['-c:a', 'aac', '-b:a', '96k'] : ['-an']), ...picture, '-c:v', 'libx264', '-preset', 'medium', '-crf', String(crf), '-pix_fmt', 'yuv420p'];
+  const encode = copy ? ['-c', 'copy'] : [...(sound ? ['-c:a', 'aac', '-b:a', '96k'] : ['-an']), ...picture, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-pix_fmt', 'yuv420p'];
   await run('ffmpeg', ['-v', 'error', '-y', '-i', from, ...encode, '-map_metadata', '-1', '-movflags', '+faststart', out(`${folder}/${to}.mp4`)]);
   // The poster is the video's own first frame (unless poster says how many seconds in), so playback starts without a jump.
   const { stdout } = await run('ffmpeg', ['-v', 'error', '-ss', String(poster), '-i', from, '-frames:v', '1', ...picture, '-f', 'image2pipe', '-c:v', 'png', '-'], { encoding: 'buffer', maxBuffer: 1e8 });
-  await sharp(stdout).webp({ quality: 82 }).toFile(out(`${folder}/${to}-poster.webp`));
+  await sharp(stdout).webp({ quality: 90 }).toFile(out(`${folder}/${to}-poster.webp`));
 };
 // Three at a time, to keep the computer usable.
 const queue = videos.filter(({ to, folder }) => `${folder}/${to}`.includes(only));

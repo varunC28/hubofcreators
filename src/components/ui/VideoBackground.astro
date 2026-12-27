@@ -5,16 +5,24 @@
  *   dots  covers the video with a fine dark mesh
  *   lazy  for videos further down the page: downloads and plays only while on screen
  */
-interface Props { src: string; poster: string; opacity?: number; dots?: boolean; lazy?: boolean }
+import type { ImageMetadata } from 'astro';
+import { getImage, Picture } from 'astro:assets';
+interface Props { src: string; poster: ImageMetadata; opacity?: number; dots?: boolean; lazy?: boolean }
 const { src, poster, opacity = 1, dots = false, lazy = false } = Astro.props;
+const small = await getImage({ src: poster, width: 960, format: 'webp', quality: 86 });
 ---
-<video poster={poster} style={{ opacity }} autoplay={!lazy} preload={lazy ? 'none' : undefined} data-lazy-video={lazy} muted loop playsinline disablepictureinpicture aria-hidden="true" tabindex="-1">
+{/* At the top of a page the cover is a real picture under the video, so each screen gets the right size at once. */}
+{!lazy && <Picture src={poster} alt="" formats={['avif', 'webp']} widths={[960, 1440, 1920]} sizes="(max-width: 599px) 135vw, 100vw" quality={86} loading="eager" fetchpriority="high" class="cover" style={{ opacity }} />}
+<video class:list={{ over: !lazy }} data-poster={lazy ? poster.src : undefined} data-poster-phone={lazy ? small.src : undefined} style={{ opacity }} autoplay={!lazy} preload={lazy ? 'none' : undefined} data-lazy-video={lazy} muted loop playsinline disablepictureinpicture aria-hidden="true" tabindex="-1">
   <source src={src} type="video/mp4" media="(min-width: 600px) and (prefers-reduced-motion: no-preference)" />
 </video>
 {dots && <div class="dots"></div>}
 
 <style>
-  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  video, :global(picture > .cover) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  /* The cover and the video are both see-through, so only one shows at a time. */
+  .over { visibility: hidden; }
+  .over.playing { visibility: visible; }
   .dots {
     --line: transparent 33.3%, rgb(0 0 0 / 0.35) 33.3% 66.6%, transparent 66.6%;
     position: absolute; inset: 0; pointer-events: none;
@@ -24,5 +32,9 @@ const { src, poster, opacity = 1, dots = false, lazy = false } = Astro.props;
 
 <script>
   import { playOnScreen } from '../../scripts/play-on-screen';
+  document.querySelectorAll<HTMLVideoElement>('video.over').forEach((video) => {
+    const show = () => { video.classList.add('playing'); (video.previousElementSibling as HTMLElement).hidden = true; };
+    if (video.currentTime > 0) show(); else video.addEventListener('timeupdate', show, { once: true });
+  });
   playOnScreen(document.querySelectorAll<HTMLVideoElement>('[data-lazy-video]'));
 </script>

@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import { logos } from '../../data/site';
-interface Props { variant?: keyof typeof logos; loading?: 'eager' | 'lazy' }
-const { variant = 'dark', loading = 'eager' } = Astro.props;
+interface Props { variant?: keyof typeof logos; loading?: 'eager' | 'lazy'; /** Its width on the page, as for any picture. */ sizes?: string }
+const { variant = 'dark', loading = 'eager', sizes = '(max-width: 599px) 41vw, 187px' } = Astro.props;
 ---
 {/* Fills its container; the parent sets the width. */}
-<a href="/"><Image src={logos[variant]} format="webp" quality={95} loading={loading} decoding="auto" alt="Hub of Creators – Bringing creativity to life" /></a>
+<a href="/"><Image src={logos[variant]} widths={[280, 400, 560, 800, 1024, 1316].filter((w) => w <= logos[variant].width)} sizes={sizes} format="webp" quality={95} loading={loading} decoding="auto" alt="Hub of Creators – Bringing creativity to life" /></a>
 
 <style>
   a { display: block; }

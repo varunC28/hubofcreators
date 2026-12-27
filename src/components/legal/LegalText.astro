@@ -3,12 +3,10 @@
  * The privacy policy and the terms, copied word for word from the old site, mistakes included.
  * This is a legal text: change its wording only when the owner asks.
  */
-import poster from '../../assets/home/hero-poster.webp';
-import video from '../../assets/home/hero.mp4';
-import VideoBackground from '../ui/VideoBackground.astro';
+import BrandBackground from '../ui/BrandBackground.astro';
 ---
 <section>
-  <div class="background"><VideoBackground src={video} poster={poster.src} opacity={0.38} /></div>
+  <div class="background"><BrandBackground page /></div>
   <div class="text">
     <h1 id="privacy"><span>Privacy policy</span> and <a href="#terms">Terms &amp; Conditions</a></h1>
     <p>At Hub of Creator, accessible from <a href="/">www.hubofcreators.com</a>, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by Hub of Creators and how we use it.</p>
@@ -173,9 +171,8 @@ import VideoBackground from '../ui/VideoBackground.astro';
 <style>
   /* On larger screens the page starts behind the see-through header. */
   section { position: relative; isolation: isolate; margin-top: calc(-1 * var(--header-h)); padding: calc(var(--header-h) + 80px) 32px 96px; clip-path: inset(0); }
-  /* The page is very long, so the video is pinned to the screen and the section cuts it off at the footer. */
+  /* The page is very long, so the background is pinned to the screen and the section cuts it off at the footer. */
   .background { position: fixed; z-index: -1; top: 0; left: 0; width: var(--page); height: 100vh; }
-  .background :global(video) { will-change: transform; }
 
   .text { max-width: 860px; margin: 0 auto; font: 17px/24px var(--font-body); overflow-wrap: break-word; }
   h1, .title { font: 600 40px/48px var(--font-display); font-stretch: 119%; text-wrap: balance; scroll-margin-top: calc(var(--header-h) + 24px); }
@@ -199,7 +196,6 @@ import VideoBackground from '../ui/VideoBackground.astro';
   @media (max-width: 599px) {
     section { margin-top: 0; padding: calc(28 * var(--u)) calc(20 * var(--u)) calc(48 * var(--u)); }
     .background { position: absolute; width: auto; height: auto; inset: 0; }
-    .background :global(video) { will-change: auto; }
     .text { font-size: calc(14 * var(--u)); line-height: calc(19.6 * var(--u)); }
     h1, .title { font-size: calc(18 * var(--u)); line-height: calc(23 * var(--u)); }
     h1 + p, .title + p { margin-top: calc(20 * var(--u)); }

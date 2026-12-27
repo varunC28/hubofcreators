@@ -19,3 +19,7 @@ export const contact = {
    * Who receives the entries is set in that service. The address is in .env, which stays out of the public code. */
   formEndpoint: '',
 };
+
+/** Codes that prove the site is yours to Google Search Console and Bing Webmaster Tools.
+ * Paste only the code between the quotes of content="…". Not needed if you verify through the domain's DNS. */
+export const verification = { google: '', bing: '' };

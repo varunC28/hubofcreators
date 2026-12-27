@@ -1,3 +1,9 @@
+/* Archivo without the letters, weights and widths this site doesn't use: half the size. Made from @fontsource-variable/archivo. */
+@font-face {
+  font-family: 'Archivo Variable'; font-weight: 400 900; font-stretch: 100% 125%; font-display: swap;
+  src: url('../assets/fonts/archivo.woff2') format('woff2');
+}
+
 :root {
   --cream: rgb(255 252 248);
   --black: #000;
@@ -40,7 +46,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (min-width: 600px) and (prefers-reduced-motion: no-preference) {
   .js [data-animate='reveal-right'] { clip-path: polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%); }
   .js [data-animate='unmask-down-wide'] > * { clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%); }
-  .js [data-animate='slide-up-wide'] > * { clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%); }
+  /* Page titles: plain CSS, so they show even while the rest of the page is still loading. */
+  [data-animate='slide-up-wide'] > * { animation: slide-up 1.2s cubic-bezier(0.645, 0.045, 0.355, 1) backwards; }
+  @keyframes slide-up { from { transform: translateY(100%); clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%); } to { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); } }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -51,3 +59,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* Text for screen readers and search engines only. */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* First stop for people who use the keyboard; hidden until then. */
+.skip { position: fixed; z-index: 1000; top: 12px; left: 12px; padding: 12px 20px; font: 400 16px/1.2 var(--font-nav); background: var(--lime); border-radius: 10px; transform: translateY(-80px); }
+.skip:focus { transform: none; }
+main:focus { outline: none; }

@@ -1,52 +1,96 @@
 ---
-import { Image } from 'astro:assets';
-import chart from '../../assets/home/icon-chart.png';
-import search from '../../assets/home/icon-search.png';
-import poster from '../../assets/home/hero-poster.webp';
-import video from '../../assets/home/hero.mp4';
+/**
+ * Our own 3D film: plain white products go in one side of HoC and jump out the other as colourful brands.
+ * It loops without a seam and starts from its poster picture, so nothing jumps while it loads.
+ * Upright screens get their own version. Visitors who asked for less motion see the picture only.
+ */
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import tallPoster from '../../assets/home/hero-tall.png';
+import tallFilm from '../../assets/home/hero-tall.mp4';
+import widePoster from '../../assets/home/hero-wide.png';
+import wideFilm from '../../assets/home/hero-wide.mp4';
 import Button from '../ui/Button.astro';
-import VideoBackground from '../ui/VideoBackground.astro';
+
+const UPRIGHT = '(max-aspect-ratio: 11/10), (max-width: 599px)'; // the same as in the styles below
+const make = (src: ImageMetadata, widths: number[], format: 'avif' | 'webp') => getImage({ src, widths, format, quality: 90 });
+const [wide, wideNew, tall, tallNew] = await Promise.all([
+  make(widePoster, [1280, 1920, 2560], 'webp'), make(widePoster, [1280, 1920, 2560], 'avif'),
+  make(tallPoster, [540, 810, 1080], 'webp'), make(tallPoster, [540, 810, 1080], 'avif'),
+]);
+const WIDE_SIZES = 'max(100vw, 222svh - 187px)';
 ---
 <section>
-  <VideoBackground src={video} poster={poster.src} opacity={0.38} />
+  <div class="film" aria-hidden="true">
+    <picture>
+      <source media={UPRIGHT} type="image/avif" srcset={tallNew.srcSet.attribute} sizes="100vw" width="1080" height="1240" />
+      <source media={UPRIGHT} srcset={tall.srcSet.attribute} sizes="100vw" width="1080" height="1240" />
+      <source type="image/avif" srcset={wideNew.srcSet.attribute} sizes={WIDE_SIZES} />
+      <img src={wide.src} srcset={wide.srcSet.attribute} sizes={WIDE_SIZES} width="2560" height="1152" alt="" fetchpriority="high" />
+    </picture>
+    <video data-film data-wide={wideFilm} data-tall={tallFilm} data-upright={UPRIGHT} muted loop playsinline disablepictureinpicture preload="none" tabindex="-1"></video>
+  </div>
   <div class="inner">
-    <h1><span>People expect more of</span> <span>Brands than ever before!</span> <span>So let us make you one!</span></h1>
     <p>Bringing creativity to life!</p>
-    {/* Opens the same popup form as the header button; the popup is not built yet. */}
+    <h1><span>People expect more of Brands than ever before!</span> <span>So let us make you one!</span></h1>
     <div class="cta"><Button data-audit>Get a free Brand Consultation!</Button></div>
-    <div class="icon chart" data-animate="reveal-right"><Image src={chart} width={280} alt="" loading="eager" decoding="auto" /></div>
-    <div class="icon search" data-animate="reveal-right"><Image src={search} width={308} alt="" loading="eager" decoding="auto" /></div>
   </div>
 </section>
 
 <style>
-  section { position: relative; height: 830px; background: var(--cream); overflow: hidden; }
-  .inner { position: relative; width: min(980px, 100% - 48px); margin: 0 auto; padding-top: 217px; text-align: center; }
-  h1 { font: 600 50px/62px var(--font-display); font-stretch: 119%; }
-  h1 span { display: block; white-space: nowrap; }
-  p { margin-top: 18px; font-size: 30px; line-height: 31px; }
-  .cta { --button-w: 309px; --button-h: 50px; margin-top: 21px; }
-  .icon { position: absolute; }
-  .icon :global(img) { width: 100%; height: auto; }
-  .chart { right: 39px; top: 194px; width: 70px; }
-  .search { left: 72px; top: 414px; width: 77px; }
+  section { position: relative; isolation: isolate; height: max(540px, 100svh - var(--header-h)); background: var(--cream); overflow: hidden; }
+  .film { position: absolute; inset: 0; z-index: -1; }
+  .film :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  video { opacity: 0; pointer-events: none; }
+  video.playing { opacity: 1; }
+  /* The film melts into the page colour at the top, whatever the screen makes of video colours. */
+  .film::after { content: ''; position: absolute; inset: 0 0 auto; height: 24%; background: linear-gradient(var(--cream), rgb(255 252 248 / 0)); }
 
-  @media (max-width: 1023px) {
-    section { height: 640px; }
-    .inner { padding-top: 160px; }
-    h1 { font-size: 5vw; line-height: 1.24; }
-    .chart { right: 0; top: 110px; }
-    .search { left: 0; top: 380px; }
+  /* --s follows both the width and the height of the window, so the text always ends above the letters. */
+  .inner { --s: clamp(22px, min(2.25vw, 4.2svh), 42px); display: flex; flex-direction: column; align-items: center; padding: calc(var(--s) * 1.1) 24px 0; text-align: center; }
+  p { font-size: max(16px, calc(var(--s) * 0.54)); line-height: 1.2; }
+  h1 { margin-top: calc(var(--s) * 0.3); font: 600 var(--s)/1.22 var(--font-display); font-stretch: 119%; }
+  h1 span { display: block; }
+  .cta { --button-w: 309px; --button-h: 50px; margin-top: calc(var(--s) * 0.62); }
+
+  @media (max-aspect-ratio: 11/10), (max-width: 599px) {
+    section { display: flex; flex-direction: column; justify-content: space-between; height: auto; min-height: calc(100svh - var(--header-h)); }
+    .film { position: relative; inset: auto; order: 1; width: 100%; aspect-ratio: 1080 / 1240; margin-top: -9%; }
+    .film::after { height: 14%; }
+    .inner { --s: 3.9vw; padding-top: calc(var(--s) * 1.2); }
+    h1 { text-wrap: balance; }
   }
 
   @media (max-width: 599px) {
-    section { height: calc(314 * var(--u)); }
-    .inner { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: calc(320 * var(--u)); padding-top: calc(52 * var(--u)); }
-    p { order: -1; margin: 0; font-size: calc(15 * var(--u)); line-height: calc(15 * var(--u)); }
-    h1 { width: calc(236 * var(--u)); margin-top: calc(10 * var(--u)); font-size: calc(20 * var(--u)); line-height: calc(25 * var(--u)); }
-    h1 span { display: inline; white-space: normal; }
-    .cta { --button-w: calc(205 * var(--u)); --button-h: calc(42 * var(--u)); --button-font: calc(12.9 * var(--u)); margin-top: calc(17 * var(--u)); }
-    .chart { left: calc(9 * var(--u)); right: auto; top: calc(145 * var(--u)); width: calc(38 * var(--u)); }
-    .search { left: auto; right: calc(10 * var(--u)); top: calc(42 * var(--u)); width: calc(40 * var(--u)); }
+    .inner { padding: calc(14 * var(--u)) calc(12 * var(--u)) 0; }
+    p { font-size: calc(13.5 * var(--u)); }
+    h1 { max-width: calc(292 * var(--u)); margin-top: calc(8 * var(--u)); font-size: calc(16.5 * var(--u)); line-height: calc(21.5 * var(--u)); }
+    .cta { --button-w: calc(205 * var(--u)); --button-h: calc(42 * var(--u)); --button-font: calc(12.9 * var(--u)); margin-top: calc(14 * var(--u)); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .inner > * { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+    h1 { animation-delay: 0.08s; }
+    .cta { animation-delay: 0.16s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
   }
 </style>
+
+<script>
+  import { playOnScreen } from '../../scripts/play-on-screen';
+  const film = document.querySelector<HTMLVideoElement>('[data-film]')!;
+  const upright = matchMedia(film.dataset.upright!), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  // Also runs when a tablet is turned or the window changes shape.
+  const choose = () => {
+    film.classList.remove('playing');
+    if (calm.matches) return film.pause();
+    film.src = upright.matches ? film.dataset.tall! : film.dataset.wide!;
+    if (film.getBoundingClientRect().bottom > 0) film.play().catch(() => {}); // blocked, for example by a phone's battery saver: the picture stays
+  };
+  film.addEventListener('playing', () => film.classList.add('playing'));
+  upright.addEventListener('change', choose);
+  calm.addEventListener('change', choose);
+  // The film waits until the page itself is there; the picture is its first frame.
+  const start = () => { choose(); playOnScreen([film], () => !calm.matches); };
+  if (document.readyState === 'complete') start(); else addEventListener('load', start);
+</script>

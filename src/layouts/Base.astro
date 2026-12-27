@@ -1,5 +1,4 @@
 ---
-import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource/poppins/latin-400.css';
 import '@fontsource/poppins/latin-400-italic.css';
 import '@fontsource/poppins/latin-500.css';
@@ -10,11 +9,16 @@ import Header from '../components/layout/Header.astro';
 import AuditPopup from '../components/layout/AuditPopup.astro';
 import FloatingButtons from '../components/layout/FloatingButtons.astro';
 import Footer from '../components/layout/Footer.astro';
+import Seo from '../components/layout/Seo.astro';
+import archivo from '../assets/fonts/archivo.woff2?url';
+import poppins from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
+import questrial from '@fontsource/questrial/files/questrial-latin-400-normal.woff2?url';
 import { publicPath } from '../scripts/path';
 
-interface Props { title: string; description?: string; solidHeader?: boolean; /** Keeps the page out of search engines. */ hidden?: boolean }
-const { title, description, solidHeader, hidden } = Astro.props;
-const canonical = new URL(publicPath(Astro.url), Astro.site);
+interface Props { title: string; solidHeader?: boolean; /** Keeps the page out of search engines. */ hidden?: boolean }
+const { title, solidHeader, hidden } = Astro.props;
+const path = publicPath(Astro.url);
+const canonical = new URL(path, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -25,7 +29,8 @@ const canonical = new URL(publicPath(Astro.url), Astro.site);
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {description && <meta name="description" content={description} />}
+    {[archivo, questrial, poppins].map((font) => <link rel="preload" as="font" type="font/woff2" href={font} crossorigin />)}
+    {!hidden && <Seo title={title} path={path} />}
     <script is:inline>
       document.documentElement.classList.add('js');
       // 100vw includes the scroll bar on computers that always show one, which would make narrow windows scroll sideways.
@@ -36,11 +41,19 @@ const canonical = new URL(publicPath(Astro.url), Astro.site);
     {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
   </head>
   <body>
+    <a class="skip" href="#content">Skip to content</a>
     <Header solid={solidHeader} />
-    <main><slot /></main>
+    <main id="content" tabindex="-1"><slot /></main>
     <Footer />
     <FloatingButtons />
     <AuditPopup />
-    <script>import '../scripts/animations';</script>
+    <script>
+      import '../scripts/animations';
+      import '../scripts/smooth-scroll';
+      import '../scripts/posters';
+      // Large pictures behind text wait until the page itself is ready, then load at once, so no empty background shows on scrolling.
+      const loadSoon = () => document.querySelectorAll<HTMLImageElement>('img[data-soon]').forEach((picture) => { picture.loading = 'eager'; });
+      if (document.readyState === 'complete') loadSoon(); else addEventListener('load', loadSoon);
+    </script>
   </body>
 </html>

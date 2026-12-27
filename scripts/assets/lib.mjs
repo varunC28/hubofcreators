@@ -19,20 +19,20 @@ export function page(original, folder) {
   return {
     src, out,
     /** Saves a web-sized JPEG. crop is { left, top, width, height } in pixels of the original. */
-    async picture(from, to, { width = 1920, crop, quality = 85 } = {}) {
+    async picture(from, to, { width = 1920, crop, quality = 92, enlarge = false } = {}) {
       await ready;
       let image = sharp(src(from)).rotate();
       if (crop) image = image.extract(crop);
-      await image.resize({ width, withoutEnlargement: true }).flatten({ background: '#fff' }).jpeg({ quality, mozjpeg: true }).toFile(out(`${to}.jpg`));
+      await (enlarge ? image.resize({ width, kernel: 'lanczos3' }).sharpen({ sigma: 1.1, m1: 0.4, m2: 1.8 }) : image.resize({ width, withoutEnlargement: true })).flatten({ background: '#fff' }).jpeg({ quality, mozjpeg: true }).toFile(out(`${to}.jpg`));
     },
     /** Saves a compressed MP4 and a poster of its first frame (or of the frame at poster seconds). size is ffmpeg's width:height. */
-    async video(from, to, { size, crf = 26, sound = true, poster = 0 }) {
+    async video(from, to, { size, crf = 22, sound = true, poster = 0 }) {
       if (!to.includes(only)) return;
       await ready;
       const scale = ['-vf', `scale=${size},setsar=1`];
-      await run('ffmpeg', ['-v', 'error', '-y', '-i', src(from), ...(sound ? ['-c:a', 'aac', '-b:a', '96k'] : ['-an']), ...scale, '-c:v', 'libx264', '-preset', 'medium', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-map_metadata', '-1', '-movflags', '+faststart', out(`${to}.mp4`)]);
+      await run('ffmpeg', ['-v', 'error', '-y', '-i', src(from), ...(sound ? ['-c:a', 'aac', '-b:a', '96k'] : ['-an']), ...scale, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-map_metadata', '-1', '-movflags', '+faststart', out(`${to}.mp4`)]);
       const { stdout } = await run('ffmpeg', ['-v', 'error', '-ss', String(poster), '-i', src(from), '-frames:v', '1', ...scale, '-f', 'image2pipe', '-c:v', 'png', '-'], { encoding: 'buffer', maxBuffer: 1e8 });
-      await sharp(stdout).webp({ quality: 82 }).toFile(out(`${to}-poster.webp`));
+      await sharp(stdout).webp({ quality: 92 }).toFile(out(`${to}-poster.webp`));
     },
   };
 }

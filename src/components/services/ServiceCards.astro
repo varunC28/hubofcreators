@@ -3,7 +3,7 @@
  * The six services, two per row, over a dark video. From 768px up the pictures stay
  * still while the cards scroll past, as if each card were a window.
  */
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import poster from '../../assets/content-creation/background-poster.webp';
 import video from '../../assets/content-creation/background.mp4';
 import { contentCreation as cards } from '../../data/content-creation';
@@ -12,19 +12,19 @@ import VideoBackground from '../ui/VideoBackground.astro';
 const rows = cards.flatMap((_, i) => (i % 2 ? [] : [cards.slice(i, i + 2)]));
 ---
 <section>
-  <VideoBackground src={video} poster={poster.src} opacity={0.38} lazy />
+  <VideoBackground src={video} poster={poster} opacity={0.38} lazy />
   <div class="cards">
-    {rows.map((row) => (
+    {rows.map((row, r) => (
       <div class="row">
-        {row.map(({ name, text, image, href, strength = 0.5, bottom }) => (
+        {row.map(({ name, text, image, href, strength = 0.5, bottom }, i) => (
           <article>
             <div class="window">
-              <Image src={image} alt="" loading="eager" decoding="sync" widths={[640, 960, 1400, 2000]} style={{ opacity: strength, objectPosition: bottom ? '50% 100%' : undefined }}
+              <Picture src={image} alt="" formats={['avif', 'webp']} loading={r + i ? 'lazy' : 'eager'} fetchpriority={r + i ? undefined : 'high'} decoding="sync" data-soon={r + i > 0} widths={[640, 800, 960, 1400, 2000]} style={{ opacity: strength, objectPosition: bottom ? '50% 100%' : undefined }}
                 sizes={`(max-width: 767px) 100vw, max(50vw, ${Math.ceil((image.width / image.height) * 100)}vh)`} />
             </div>
             <h2>{name}</h2>
             <p>{text}</p>
-            <a href={href} aria-label={`Check out our ${name} portfolio`}>Check out portfolio</a>
+            <a href={href}>Check out portfolio<span class="sr">: {name}</span></a>
           </article>
         ))}
       </div>

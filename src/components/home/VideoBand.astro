@@ -2,7 +2,8 @@
 /** Full-width dark band: a title and paragraphs over a background video that fades out as it leaves the screen.
  * top and bottom are the space around the text on large screens, in pixels. */
 import VideoBackground from '../ui/VideoBackground.astro';
-interface Props { video: string; poster: string; opacity: number; top?: number; bottom?: number }
+import type { ImageMetadata } from 'astro';
+interface Props { video: string; poster: ImageMetadata; opacity: number; top?: number; bottom?: number }
 const { video, poster, opacity, top = 83, bottom = 59 } = Astro.props;
 ---
 <section>

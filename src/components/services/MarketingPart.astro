@@ -7,7 +7,7 @@ const { title, picture, colour, strength, still, items, bullets } = Astro.props;
 ---
 <section style={{ background: colour }}>
   <div class="background" data-animate={still ? undefined : 'settle'}>
-    <Image src={picture} alt="" widths={[640, 960, 1440, 2160]} sizes="(max-width: 1023px) 200vw, 150vw" quality={75} loading="eager" decoding="sync" style={{ opacity: strength }} />
+    <Image src={picture} alt="" widths={[640, 960, 1440, 2160, 2880]} sizes="(max-width: 1023px) 200vw, 150vw" quality={75} loading="lazy" decoding="sync" data-soon style={{ opacity: strength }} />
   </div>
   <div class="inner">
     <h2 data-animate="follow-mouse">{title}</h2>
@@ -20,7 +20,7 @@ const { title, picture, colour, strength, still, items, bullets } = Astro.props;
             {more?.map((paragraph) => <p>{paragraph}</p>)}
             {links && (
               <div class="links" data-animate="fade-in-wide">
-                {links.map(({ label, about, href }) => <a href={href} target="_blank" rel="noopener" aria-label={`${label}: ${about}`}>{label}</a>)}
+                {links.map(({ label, about, href }) => <a href={href} target="_blank" rel="noopener">{label}<span class="sr">: {about}</span></a>)}
               </div>
             )}
           </div>

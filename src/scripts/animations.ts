@@ -3,7 +3,7 @@
 //   reveal-up-wide  the same, but not on phones
 //   slide-out-left  first child slides away to the left in step with the scroll, from mid-screen up
 //   slide-up    first child slides up into place once, when a third of it shows
-//   slide-up-wide  the same, but not on phones; starts hidden, so it is safe at the top of a page
+//   slide-up-wide  the same, but not on phones and at once, for page titles; made in global.css, so it needs no script
 //   fade-out    the element itself fades away in step with the scroll as it leaves the top
 //   grow-in     first child fades, rises and grows to full size once, when most of it shows
 //   expand-in   first child fades in while growing to full size in place, once; starts hidden
@@ -123,13 +123,12 @@ mm.add('(min-width: 600px) and (prefers-reduced-motion: no-preference)', () => {
   const stops = [
     ...all('fade-in-wide').map((el) => playWhenVisible(el, 0.33,
       gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 1.2, ease: 'sine.inOut', paused: true }))),
-    ...all('slide-up-wide').map((el) => slideUp(el, 'transform')),
     ...all('unmask-down-wide').map((el) => playWhenVisible(el, 0.33, gsap.fromTo(el.firstElementChild,
       { clipPath: 'polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)' },
       { clipPath: shown, duration: 1.2, ease: 'power2.inOut', paused: true }))),
   ];
 
-  // This, slide-up-wide and unmask-down-wide start hidden through global.css, so they never flash before this script runs.
+  // This and unmask-down-wide start hidden through global.css, so they never flash before this script runs.
   all('reveal-right').forEach((el) => {
     gsap.fromTo(el,
       { clipPath: 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)' },

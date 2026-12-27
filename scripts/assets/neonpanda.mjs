@@ -1,11 +1,11 @@
 import { page } from './lib.mjs';
 const { picture, video } = page('Neon Panda', 'neon-panda');
 
-await picture('banner.jpg', 'banner', { width: 3840, quality: 82 });
+await picture('banner.jpg', 'banner', { width: 3840, quality: 92 });
 // Without the slogan in the sky, like on the old site.
-await picture('about.jpg', 'about', { crop: { left: 0, top: 316, width: 1080, height: 717 }, quality: 90 });
+await picture('about.jpg', 'about', { crop: { left: 0, top: 316, width: 1080, height: 717 }, quality: 92 });
 // Without the phone's clock and battery, and ending below the last number.
-for (const n of [1, 2, 3, 4]) await picture(`insights-${n}.jpg`, `insights-${n}`, { crop: { left: 0, top: 131, width: 1290, height: 2620 }, quality: 88 });
+for (const n of [1, 2, 3, 4]) await picture(`insights-${n}.jpg`, `insights-${n}`, { crop: { left: 0, top: 131, width: 1290, height: 2620 }, quality: 92 });
 
 // The posters skip black, empty and blurred first frames.
 const reelPosters = [2, 1, 2, 7, 4, 5];

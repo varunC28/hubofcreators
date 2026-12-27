@@ -21,7 +21,7 @@ const equal = !items.some(({ wide }) => wide);
       <li class:list={{ wide: item.wide }} data-animate="float-in">
         <div>
           {'image' in item
-            ? <Image src={item.image} alt={item.alt} widths={[320, 480, 640, 940]} sizes={item.wide ? '(max-width: 599px) 88vw, 470px' : '(max-width: 599px) 43vw, 258px'} quality={85} />
+            ? <Image src={item.image} alt={item.alt} widths={[320, 480, 640, 940, 1200]} sizes={item.wide ? '(max-width: 599px) 88vw, 470px' : '(max-width: 599px) 43vw, 258px'} quality={85} />
             : <VideoPlayer src={item.src} poster={item.poster} label={item.label} />}
         </div>
       </li>

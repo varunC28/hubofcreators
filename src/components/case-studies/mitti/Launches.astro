@@ -1,0 +1,39 @@
+---
+/** Two overlapping clips on the left and text on the right, on black. On phones all of it is stacked. */
+import VideoPlayer from '../../ui/VideoPlayer.astro';
+import { launches } from '../../../data/mitti';
+---
+<section>
+  <div class="inner">
+    <div class="clips">{launches.map((clip) => <div class="clip"><VideoPlayer {...clip} /></div>)}</div>
+    <div class="text">
+      <h2>Multiple outlet launches</h2>
+      <p>We believe that Mitti is an emotionally driven brand, people have been coming to Mitti for years not only for the food but the people, the vibe and the homely environment and for the launch of the new outlets we focused on the same ideology, to make people involved and connected to the new place.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  section { background: var(--black); color: var(--cream); }
+  .inner { display: grid; grid-template-columns: minmax(0, 405px) minmax(0, 500px); justify-content: center; align-items: center; column-gap: clamp(40px, 5vw, 75px); width: calc(100% - 64px); margin: 0 auto; padding: 120px 0 64px; }
+  /* The second clip lies over the first one's lower right corner. */
+  .clips { position: relative; aspect-ratio: 405 / 535; }
+  .clip { position: absolute; top: 0; left: 0; width: 59.5%; aspect-ratio: 241 / 389; }
+  .clip + .clip { inset: auto 0 0 auto; width: 46.2%; aspect-ratio: 187 / 320; }
+  h2 { font: 700 35px/49px var(--font-display); font-stretch: 121%; }
+  p { max-width: 433px; margin-top: 24px; font: 19px/26.6px var(--font-body); color: rgb(204 202 198); }
+
+  @media (max-width: 1023px) {
+    .inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 80px 0 24px; }
+    h2 { font-size: 28px; line-height: 38px; }
+    p { margin-top: 16px; font-size: 17px; line-height: 24px; }
+  }
+
+  @media (max-width: 599px) {
+    .inner { display: block; width: calc(280 * var(--u)); padding: calc(20 * var(--u)) 0 calc(40 * var(--u)); }
+    .clips { display: grid; gap: calc(10 * var(--u)); aspect-ratio: auto; }
+    .clip, .clip + .clip { position: static; width: auto; aspect-ratio: 280 / 404; }
+    h2 { margin-top: calc(26 * var(--u)); font-size: calc(22 * var(--u)); line-height: calc(30.8 * var(--u)); }
+    p { margin-top: calc(12 * var(--u)); font-size: calc(17 * var(--u)); line-height: calc(23.8 * var(--u)); }
+  }
+</style>

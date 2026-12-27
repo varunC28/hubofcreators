@@ -1,0 +1,46 @@
+---
+/** The brand story beside a film. In step with the scroll the text leaves to the left and the film to the right. */
+import TextMedia from '../TextMedia.astro';
+import VideoPlayer from '../../ui/VideoPlayer.astro';
+import { storyVideo } from '../../../data/atelier-v';
+---
+<div class="story">
+  <TextMedia title="Brand Story & what we do" width={558} ratio="558 / 416">
+    <p>Story of Vedant & our association- Atelier V started as a bar with a vision to be in the top 30 bars of the world. Vedant Newatia, the founder of Atelier V is a culinary enthusiast who has travelled the entire world to study and experience the culinary culture of the world, from that experience he came back to Indore and started Atelier V. From the very start HoC has been in partnership with Atelier V to make this vision a reality.</p>
+    <div slot="media" class="film"><VideoPlayer {...storyVideo} manual /></div>
+  </TextMedia>
+</div>
+
+<style>
+  .story { overflow: clip; background: var(--black); }
+  /* The film is wider than the pictures in other brand stories. */
+  .story :global(.inner) { width: min(1197px, 100% - 64px); }
+  .story :global(h2) { text-wrap: balance; }
+  .film { height: 100%; }
+  /* The first picture fills the frame; once it plays, the whole film shows. */
+  .started { --video-fit: contain; }
+  /* On phones the film keeps its own shape. */
+  @media (max-width: 599px) { .story :global(.inner) { width: calc(280 * var(--u)); --ratio: 16 / 9 !important; } }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const story = document.querySelector<HTMLElement>('.story')!;
+  const film = story.querySelector<HTMLElement>('.film')!;
+  film.querySelector('video')!.addEventListener('play', () => film.classList.add('started'), { once: true });
+
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const leave = (el: Element, xPercent: number, clipPath: string) => gsap.fromTo(el,
+      { xPercent: 0, clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)' },
+      {
+        xPercent, clipPath, ease: 'none',
+        // clamp: on phones the title is above mid-screen from the start, and must still be whole then
+        scrollTrigger: { trigger: el.parentElement, start: 'clamp(center center)', end: 'bottom top', scrub: true },
+      });
+    story.querySelectorAll('h2 > span, .text > div').forEach((el) => leave(el, -100, 'polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)'));
+    leave(film, 100, 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)');
+  });
+</script>

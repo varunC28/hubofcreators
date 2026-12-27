@@ -1,0 +1,23 @@
+---
+import TeamCard from './TeamCard.astro';
+import type { TeamMember } from '../../data/team';
+interface Props { members: TeamMember[] }
+const { members } = Astro.props;
+---
+<ul>
+  {members.map((member, i) => <li><TeamCard member={member} loading={i < 3 ? 'eager' : 'lazy'} /></li>)}
+</ul>
+
+<style>
+  ul {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 335px));
+    justify-content: space-between; gap: 60px 24px;
+    max-width: 1110px; margin: 0 auto;
+  }
+  @media (max-width: 1023px) {
+    ul { grid-template-columns: repeat(2, minmax(0, 335px)); justify-content: center; gap: 48px 32px; }
+  }
+  @media (max-width: 599px) {
+    ul { grid-template-columns: calc(230 * var(--u)); gap: calc(39 * var(--u)); }
+  }
+</style>

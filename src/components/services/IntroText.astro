@@ -1,0 +1,31 @@
+---
+/**
+ * Left-aligned opening of a Services page: title, paragraphs (between the tags) and a larger closing line.
+ * leadIs is h2 when the closing line introduces what follows, or p when it is part of the text.
+ * The parent can set --text-gap, --lead-gap and --title-stretch (fits the title to its width on Wix), and for phones --text, --text-line, --lead and --lead-line.
+ */
+interface Props { title: string; lead: string; leadWidth: number; leadIs?: 'h2' | 'p' }
+const { title, lead, leadWidth, leadIs: Lead = 'p' } = Astro.props;
+---
+<h1>{title}</h1>
+<div class="text"><slot /></div>
+<Lead class="lead" style={{ maxWidth: `${leadWidth}px` }}>{lead}</Lead>
+
+<style>
+  h1 { font: 700 43px/60.2px var(--font-display); font-stretch: var(--title-stretch, 120.9%); }
+  .text { max-width: 880px; margin-top: var(--text-gap); font: 17px/23.8px var(--font-body); }
+  .text :global(p + p) { margin-top: 23.8px; }
+  .lead { margin-top: var(--lead-gap); font: 400 25px/28.5px var(--font-display); font-stretch: 122.8%; }
+
+  @media (max-width: 1023px) {
+    h1 { font-size: 38px; line-height: 50px; }
+    .lead { text-wrap: balance; }
+  }
+
+  @media (max-width: 599px) {
+    h1 { font-size: calc(20 * var(--u)); line-height: calc(29 * var(--u)); }
+    .text { font-size: var(--text); line-height: var(--text-line); }
+    .text :global(p + p) { margin-top: var(--text-line); }
+    .lead { text-wrap: wrap; font-size: var(--lead); line-height: var(--lead-line); }
+  }
+</style>

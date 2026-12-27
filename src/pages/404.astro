@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/ui/Button.astro';
+---
+<Base title="Page not found | Hub Of Creators" solidHeader hidden>
+  <section>
+    <h1>Page not found</h1>
+    <p>Sorry, this page doesn’t exist or has moved.</p>
+    <div class="buttons"><Button href="/">Go to the home page</Button><Button href="/contact-us">Contact us</Button></div>
+  </section>
+</Base>
+
+<style>
+  section { display: grid; align-content: center; justify-items: center; min-height: min(620px, 100vh - var(--header-h)); padding: 72px 32px; text-align: center; }
+  h1 { font: 600 50px/60px var(--font-display); font-stretch: 122.4%; }
+  p { margin-top: 18px; font: 20px/24px var(--font-body); }
+  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 36px; }
+
+  @media (max-width: 1023px) { h1 { font-size: 44px; line-height: 54px; } }
+
+  @media (max-width: 599px) {
+    section { min-height: calc(380 * var(--u)); padding: calc(48 * var(--u)) calc(20 * var(--u)); }
+    h1 { font-size: calc(24 * var(--u)); line-height: calc(30 * var(--u)); }
+    p { margin-top: calc(10 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(19.6 * var(--u)); }
+    .buttons { --button-w: calc(220 * var(--u)); --button-h: calc(40 * var(--u)); --button-font: calc(14 * var(--u)); flex-direction: column; gap: calc(12 * var(--u)); margin-top: calc(24 * var(--u)); }
+  }
+</style>

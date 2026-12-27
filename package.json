@@ -1,0 +1,22 @@
+{
+  "name": "hub-of-creators",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "photos": "node scripts/prepare-team-photos.mjs",
+    "assets": "node scripts/prepare-site-assets.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource/dm-sans": "^6.0.0",
+    "@fontsource/poppins": "^6.0.0",
+    "@fontsource/questrial": "^6.0.0",
+    "astro": "^5.18.2",
+    "gsap": "^3.15.1",
+    "sharp": "^0.35.6"
+  }
+}

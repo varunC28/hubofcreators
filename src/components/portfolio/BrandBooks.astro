@@ -1,0 +1,29 @@
+---
+import CoverCard from '../ui/CoverCard.astro';
+import { brandBooks } from '../../data/brand-books';
+---
+<ul>
+  {brandBooks.map(({ brand, cover, pdf }) => (
+    <li><CoverCard title={brand} cover={cover} pdf={pdf} sizes="(max-width: 767px) 100vw, 570px" /></li>
+  ))}
+</ul>
+
+<style>
+  /* align-items: without it, Safari keeps the cards' old height when the window changes size. */
+  ul { --gap: 24px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 56px 36px; padding: 79px 50px; }
+  li { width: calc((100% - 36px) / 2); }
+
+  @media (max-width: 1023px) {
+    ul { --gap: 16px; gap: 24px; padding: 32px; }
+    li { width: calc((100% - 24px) / 2); }
+  }
+  @media (max-width: 767px) { li { width: 100%; } }
+
+  @media (max-width: 599px) {
+    ul {
+      --gap: calc(12 * var(--u)); --ratio: 289 / 180; --title: calc(14 * var(--u)); --title-line: calc(18 * var(--u));
+      --button-w: calc(160 * var(--u)); --button-h: calc(40 * var(--u) + 2px); --button-font: calc(13 * var(--u));
+      gap: calc(20 * var(--u)); padding: calc(28 * var(--u)) calc(9 * var(--u));
+    }
+  }
+</style>

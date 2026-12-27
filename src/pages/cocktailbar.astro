@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/case-studies/Banner.astro';
+import CampaignCards from '../components/case-studies/CampaignCards.astro';
+import ReelGrid from '../components/case-studies/ReelGrid.astro';
+import Appreciation from '../components/case-studies/atelier-v/Appreciation.astro';
+import ContentStrip from '../components/case-studies/atelier-v/ContentStrip.astro';
+import Results from '../components/case-studies/atelier-v/Results.astro';
+import Story from '../components/case-studies/atelier-v/Story.astro';
+import Takeovers from '../components/case-studies/atelier-v/Takeovers.astro';
+import { collaterals, reels } from '../data/atelier-v';
+import banner from '../assets/case-studies/atelier-v/banner.jpg';
+---
+<Base title="Cocktail Bar | HOC" solidHeader>
+  <Banner title="Cocktail Bar: Atelier V" picture={banner} alt="The dining room of Atelier V, with a wooden reception desk that carries its glowing name" />
+  <Story />
+  <div class="reels">
+    <ReelGrid text="The grid reflects Atelier V’s understated, design-forward identity, where every frame feels intentional, immersive, and quietly bold. It captures the mood of the bar through detail, texture, and storytelling, creating a visual experience that lingers beyond the visit." items={reels} />
+  </div>
+  <Takeovers />
+  <Results />
+  <CampaignCards title="Collaterals & Design" cards={collaterals} />
+  <ContentStrip />
+  <Appreciation />
+</Base>
+
+<style>
+  /* A longer text than on other pages, so a little smaller. */
+  @media (min-width: 600px) { .reels :global(p) { font-size: 17px; line-height: 23.8px; } }
+</style>

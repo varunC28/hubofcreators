@@ -1,0 +1,71 @@
+---
+/**
+ * Text and square product pictures. The first 15 show; the button brings in the rest and then goes away.
+ * Without JavaScript every picture shows and there is no button.
+ */
+import { Image } from 'astro:assets';
+import { products } from '../../../data/siolim';
+---
+<section>
+  <div class="inner">
+    <h2>Results</h2>
+    <p>As a result Siolim is one of the most renowned coffee roasters in the country. It is known for its unique packaging, exceptional coffee and rare coffee drops. In 3 years Siolim has grown as an international brand with recognition worldwide.</p>
+    <load-more>
+      <ul>
+        {products.map(({ image, alt }) => (
+          <li><Image src={image} alt={alt} width={400} height={400} fit="cover" widths={[200, 280, 400, 560]} sizes="(max-width: 599px) 28vw, (max-width: 1040px) 19vw, 188px" quality={85} /></li>
+        ))}
+      </ul>
+      <button type="button">Load More</button>
+    </load-more>
+  </div>
+</section>
+
+<style>
+  section { padding: 85px 32px 119px; background: var(--cream); }
+  .inner { max-width: 976px; margin: 0 auto; }
+  h2 { font: 700 35px/49px var(--font-display); font-stretch: 121%; }
+  p { max-width: 789px; margin-top: 12px; font: 20px/28px var(--font-body); }
+  load-more { display: block; margin-top: 41px; }
+  ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  li { aspect-ratio: 1; }
+  img { width: 100%; height: 100%; object-fit: cover; }
+
+  button { display: none; width: 141px; height: 48px; margin: 43px auto 0; border: 1px solid var(--black); font: 17px/24px var(--font-body); transition: background-color 0.4s, color 0.4s; }
+  button:hover { background: var(--black); color: var(--cream); }
+  @media (scripting: enabled) {
+    load-more:not(.open) li:nth-child(n + 16) { display: none; }
+    load-more:not(.open) button { display: block; }
+  }
+
+  @media (max-width: 1023px) {
+    section { padding: 72px 32px; }
+    h2 { font-size: 28px; line-height: 38px; }
+    p { font-size: 17px; line-height: 24px; }
+    load-more { margin-top: 32px; }
+  }
+
+  @media (max-width: 599px) {
+    section { padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(40 * var(--u)); }
+    h2 { font-size: calc(22 * var(--u)); line-height: calc(30.8 * var(--u)); }
+    p { margin-top: calc(7 * var(--u)); font-size: calc(17 * var(--u)); line-height: calc(23.8 * var(--u)); }
+    load-more { margin-top: calc(12 * var(--u)); }
+    ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(8 * var(--u)); }
+    button { width: calc(141 * var(--u)); height: calc(45 * var(--u)); margin-top: calc(24 * var(--u)); font-size: calc(17 * var(--u)); }
+  }
+</style>
+
+<script>
+  class LoadMore extends HTMLElement {
+    connectedCallback() {
+      this.querySelector('button')!.addEventListener('click', () => {
+        const first = [...this.querySelectorAll('li')].find((item) => !item.offsetParent)!;
+        this.classList.add('open');
+        // The button is gone now, so the keyboard carries on from the first new picture.
+        first.tabIndex = -1;
+        first.focus({ preventScroll: true });
+      });
+    }
+  }
+  customElements.define('load-more', LoadMore);
+</script>

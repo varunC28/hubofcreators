@@ -1,0 +1,23 @@
+---
+import ContactForm from '../ui/ContactForm.astro';
+---
+<section>
+  <h1>Contact us</h1>
+  <div class="form"><ContactForm variant="left" /></div>
+</section>
+
+<style>
+  section { width: min(980px, 100% - 48px); margin: 0 auto; padding: 118px 0 85px; }
+  h1 { font: 600 40px/51px var(--font-display); font-stretch: 120.5%; text-align: center; }
+  .form { margin-top: 26px; }
+
+  @media (max-width: 1023px) {
+    section { padding: 64px 0 72px; }
+  }
+
+  @media (max-width: 599px) {
+    section { width: calc(280 * var(--u)); padding: calc(24 * var(--u)) 0 calc(76 * var(--u)); }
+    h1 { font-size: calc(21 * var(--u)); line-height: calc(27 * var(--u)); }
+    .form { margin-top: calc(9 * var(--u)); }
+  }
+</style>

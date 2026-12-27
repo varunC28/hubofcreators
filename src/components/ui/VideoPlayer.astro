@@ -1,0 +1,98 @@
+---
+/**
+ * A clip that plays silently while on screen. Click to pause or play; the button in the
+ * corner turns the sound on. Fills its parent, which sets the size
+ * (and --video-radius, for the corners, and --video-fit: contain, to show the whole clip on black).
+ *   manual  waits for a click, then plays with sound
+ */
+interface Props { src: string; poster: string; label: string; manual?: boolean }
+const { src, poster, label, manual = false } = Astro.props;
+---
+<video-player data-manual={manual || undefined}>
+  <video src={src} poster={poster} preload="none" muted={!manual} loop={!manual} playsinline aria-label={label}></video>
+  <button type="button" class="play" aria-label={`Play or pause: ${label}`}>
+    <svg class="icon-pause" viewBox="0 0 80 80" aria-hidden="true"><path d="M25 20h11v40H25zM44 20h11v40H44z" /></svg>
+    <svg class="icon-play" viewBox="0 0 80 80" aria-hidden="true"><path fill-rule="evenodd" d="M40 8a32 32 0 1 0 0 64 32 32 0 0 0 0-64Zm-7 22 17 10-17 10Z" /></svg>
+  </button>
+  <button type="button" class="sound" aria-label={`Sound: ${label}`} aria-pressed={String(manual)}>
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M11 7.5 26 4v18.2a4 3.4 0 1 1-2-2.9V10l-11 2.6v12.1a4 3.4 0 1 1-2-2.9Z" />
+      <path class="slash" d="M2 11.5 30 21" fill="none" stroke="currentColor" stroke-width="1.8" />
+    </svg>
+  </button>
+</video-player>
+
+<style>
+  video-player { position: relative; display: block; width: 100%; height: 100%; border-radius: var(--video-radius, 10px); overflow: hidden; background: var(--black); }
+  /* Out of the flow, so the clip's own shape never stretches the layout. The extra pixel hides a dark hairline at odd sizes. */
+  video { position: absolute; inset: 0; width: calc(100% + 1px); height: calc(100% + 1px); object-fit: var(--video-fit, cover); }
+  button { position: absolute; color: #fff; }
+  svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+
+  .play { inset: 0; }
+  .play:focus-visible { outline-offset: -4px; }
+  .play svg { position: absolute; top: 50%; left: 50%; width: 81px; height: 81px; translate: -50% -50%; opacity: 0; transition: opacity 0.3s; }
+  .sound { right: 10px; bottom: 6px; width: 32px; height: 32px; opacity: 0; filter: drop-shadow(0 0 3px rgb(0 0 0 / 0.5)); transition: opacity 0.3s; }
+  .sound[aria-pressed='true'] .slash { display: none; }
+
+  /* .active: the pointer moved over the clip in the last few seconds. */
+  .active .icon-pause, .play:focus-visible .icon-pause { opacity: 0.8; }
+  .active .sound, .sound:focus-visible { opacity: 1; }
+  .paused .icon-play { opacity: 0.8; }
+  .paused .icon-pause { opacity: 0 !important; }
+
+  /* Touch screens have no hover, so the sound button is always there. */
+  @media (hover: none) {
+    .sound { opacity: 1; width: 44px; height: 44px; right: 4px; bottom: 2px; padding: 7px; }
+  }
+</style>
+
+<script>
+  import { playOnScreen } from '../../scripts/play-on-screen';
+
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  class VideoPlayer extends HTMLElement {
+    // The visitor paused it, hasn't started it yet or prefers no motion: scrolling must not start it.
+    stopped = calm || this.dataset.manual !== undefined;
+
+    connectedCallback() {
+      const video = this.querySelector('video')!;
+      const sound = this.querySelector('.sound')!;
+      const showPaused = () => this.classList.toggle('paused', this.stopped);
+      // Only one clip is heard at a time.
+      const hushOthers = () => document.querySelectorAll('video').forEach((other) => { if (other !== video) other.muted = true; });
+      showPaused();
+
+      this.querySelector('.play')!.addEventListener('click', () => {
+        this.stopped = !video.paused;
+        if (this.stopped) video.pause();
+        else {
+          if (!video.muted) hushOthers();
+          video.play().catch(() => { this.stopped = true; showPaused(); });
+        }
+        showPaused();
+      });
+      video.addEventListener('ended', () => { this.stopped = true; showPaused(); });
+
+      sound.addEventListener('click', () => {
+        video.muted = !video.muted;
+        if (!video.muted) hushOthers();
+      });
+      video.addEventListener('volumechange', () => sound.setAttribute('aria-pressed', String(!video.muted)));
+
+      let idle = 0;
+      const rest = () => { clearTimeout(idle); this.classList.remove('active'); };
+      this.addEventListener('pointermove', ({ pointerType }) => {
+        if (pointerType === 'touch') return;
+        this.classList.add('active');
+        clearTimeout(idle);
+        idle = window.setTimeout(rest, 3000);
+      });
+      this.addEventListener('pointerleave', rest);
+
+      playOnScreen([video], () => !this.stopped);
+    }
+  }
+  customElements.define('video-player', VideoPlayer);
+</script>

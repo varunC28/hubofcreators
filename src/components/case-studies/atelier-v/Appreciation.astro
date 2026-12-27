@@ -1,0 +1,46 @@
+---
+/** Messages from the client, in three columns whose tops and bottoms line up. */
+import { Image } from 'astro:assets';
+import { messages } from '../../../data/atelier-v';
+---
+<section>
+  <h2 data-animate="unmask-right"><span>Appreciation</span></h2>
+  <ul>
+    {messages.map(({ name, image, alt }) => (
+      <li class={name}><Image src={image} alt={alt} widths={[280, 420, 560, 733, 846]} sizes="(max-width: 599px) 88vw, (max-width: 767px) 57vw, (max-width: 1099px) 42vw, 423px" quality={88} /></li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  section { padding: 34px 32px 69px; background: var(--black); color: #fff; }
+  h2 { font: 700 30px/42px var(--font-display); font-stretch: 121%; text-align: center; }
+  h2 span { display: block; }
+  /* Column widths follow the shape of the pictures, so nothing needs cropping to end level. */
+  ul { display: grid; grid-template: 'chat wow letter' auto 'chat better great' auto / 276fr 423fr 253fr; gap: 35px; max-width: 1022px; margin: 55px auto 0; }
+  li { position: relative; border-radius: 10px; overflow: hidden; }
+  li :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .chat { grid-area: chat; }
+  /* The other two rows set the height. */
+  .chat :global(img) { position: absolute; inset: 0; }
+  .wow { grid-area: wow; aspect-ratio: 1059 / 669; }
+  .better { grid-area: better; aspect-ratio: 736 / 415; }
+  .letter { grid-area: letter; }
+  .great { grid-area: great; }
+  .letter :global(img), .great :global(img) { position: absolute; inset: 0; }
+
+  @media (max-width: 1023px) { ul { gap: 20px; margin-top: 40px; } }
+
+  @media (max-width: 767px) {
+    ul { grid-template: 'chat wow' auto 'chat better' auto 'letter great' auto / 276fr 423fr; gap: 16px; }
+    .great { aspect-ratio: 697 / 656; }
+  }
+
+  @media (max-width: 599px) {
+    section { padding: calc(18 * var(--u)) calc(20 * var(--u)) calc(30 * var(--u)); }
+    h2 { font-size: calc(21 * var(--u)); line-height: calc(29.4 * var(--u)); }
+    ul { grid-template: 'chat chat' auto 'wow wow' auto 'better better' auto 'letter great' auto / 1fr 1fr; gap: calc(10 * var(--u)); margin-top: calc(11 * var(--u)); }
+    li { border-radius: calc(10 * var(--u)); }
+    .chat { justify-self: center; width: calc(190 * var(--u)); aspect-ratio: 733 / 1434; }
+  }
+</style>

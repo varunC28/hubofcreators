@@ -1,0 +1,18 @@
+---
+import VideoPlayer from '../ui/VideoPlayer.astro';
+import { landscapeVideos } from '../../data/landscape-videos';
+---
+<ul>
+  {landscapeVideos.map((video) => <li><VideoPlayer {...video} /></li>)}
+</ul>
+
+<style>
+  ul { --video-radius: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 471px)); justify-content: center; gap: 58px 51px; padding: 67px 32px; }
+  li { aspect-ratio: 16 / 9; }
+
+  @media (max-width: 1023px) { ul { gap: 32px; padding: 32px; } }
+  @media (max-width: 767px) { ul { gap: 24px; padding: 24px; } }
+  @media (max-width: 599px) {
+    ul { grid-template-columns: calc(280 * var(--u)); gap: calc(10.7 * var(--u)); padding: calc(14 * var(--u)) 0; }
+  }
+</style>

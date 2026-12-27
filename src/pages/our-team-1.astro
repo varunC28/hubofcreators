@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/ui/PageTitle.astro';
+import TeamGrid from '../components/team/TeamGrid.astro';
+import { team } from '../data/team';
+---
+<Base title="Our Team | HOC">
+  <section>
+    <PageTitle>Our Team</PageTitle>
+    <div class="grid"><TeamGrid members={team} /></div>
+  </section>
+</Base>
+
+<style>
+  section { margin-bottom: 38px; padding: 133px 24px 136px; background: #fff; }
+  .grid { margin-top: 103px; }
+  @media (max-width: 1023px) {
+    section { margin-bottom: 0; padding-block: 64px 96px; }
+    .grid { margin-top: 64px; }
+  }
+  @media (max-width: 599px) {
+    section { padding: calc(20 * var(--u)) 0 calc(95 * var(--u)); }
+    .grid { margin-top: calc(42 * var(--u)); }
+  }
+</style>

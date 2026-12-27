@@ -1,0 +1,44 @@
+---
+import { results } from '../../../data/atelier-v';
+---
+<section>
+  <h2>Results & Impact</h2>
+  <ul>{results.map(({ number, text }) => <li><strong>{number}</strong><p>{text}</p></li>)}</ul>
+  <p class="closing">Success for Atelier V was never measured in numbers, but in exclusivity, experience, and cultural impact.</p>
+</section>
+
+<style>
+  section { padding: 126px 32px 70px; background: var(--cream); }
+  h2, ul { max-width: 1036px; margin: 0 auto; }
+  h2 { font: 700 35px/49px var(--font-display); font-stretch: 121%; }
+  ul { display: flex; justify-content: space-between; margin-top: 32px; }
+  li { flex: auto; padding: 20px 24px 6px; text-align: center; }
+  li + li { border-left: 1px solid rgb(0 0 0 / 0.55); }
+  li:first-child { padding-left: 0; }
+  li:last-child { padding-right: 0; }
+  strong { display: block; font: 600 55px/77px var(--font-display); font-stretch: 120.5%; white-space: nowrap; }
+  li p { max-width: 200px; margin: 2px auto 0; font: 17px/23.8px var(--font-body); text-wrap: balance; }
+  .closing { max-width: 635px; margin: 60px auto 0; font: 19px/26.6px var(--font-body); color: var(--grey); text-align: center; text-wrap: balance; }
+
+  @media (max-width: 1099px) {
+    section { padding-block: 80px; }
+    h2 { font-size: 28px; line-height: 38px; }
+    ul { display: grid; grid-template-columns: 1fr 1fr; max-width: 640px; }
+    li, li:first-child, li:last-child { padding: 20px 24px 24px; }
+    li:nth-child(odd) { border-left: 0; }
+    li:nth-child(n + 3) { border-top: 1px solid rgb(0 0 0 / 0.55); }
+    strong { font-size: 46px; line-height: 62px; }
+    .closing { margin-top: 40px; font-size: 17px; line-height: 24px; }
+  }
+
+  @media (max-width: 599px) {
+    section { padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(21 * var(--u)); }
+    h2 { font-size: calc(22 * var(--u)); line-height: calc(30.8 * var(--u)); text-align: center; }
+    ul { display: block; width: calc(245 * var(--u)); margin-top: calc(12 * var(--u)); }
+    li, li:first-child, li:last-child { padding: calc(10 * var(--u)) 0 calc(14 * var(--u)); }
+    li + li { border-left: 0; border-top: 1px solid rgb(0 0 0 / 0.55); }
+    strong { font-size: calc(35 * var(--u)); line-height: calc(49 * var(--u)); }
+    li p { max-width: calc(189 * var(--u)); margin-top: 0; font-size: calc(17 * var(--u)); line-height: calc(23.8 * var(--u)); }
+    .closing { margin-top: calc(8 * var(--u)); font-size: calc(17 * var(--u)); line-height: calc(23.8 * var(--u)); text-wrap: wrap; }
+  }
+</style>

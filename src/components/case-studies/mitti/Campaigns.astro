@@ -1,0 +1,50 @@
+---
+/** The three campaign cards, then two clips and three pictures as wide as the cards, on the same black. */
+import { Image } from 'astro:assets';
+import VideoPlayer from '../../ui/VideoPlayer.astro';
+import CampaignCards from '../CampaignCards.astro';
+import { campaignMedia, campaigns } from '../../../data/mitti';
+---
+<div class="campaigns">
+  <CampaignCards title="Campaigns" cards={campaigns} />
+  <ul>
+    {campaignMedia.map((item) => (
+      <li class={'image' in item ? 'picture' : 'clip'} data-animate="float-in">
+        <div>
+          {'image' in item
+            ? <Image src={item.image} alt={item.alt} widths={[320, 480, 640, 900, 1200]} sizes="(max-width: 599px) 88vw, (max-width: 767px) 52vw, 310px" quality={85} />
+            : <VideoPlayer {...item} />}
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .campaigns { padding-bottom: 120px; background: var(--black); overflow: clip; }
+  .campaigns > :global(section) { padding-bottom: 32px; }
+  /* The shape is on the whole row: Safari keeps the old height after a resize if it is on the clips. */
+  ul { display: grid; grid-template: 'a b c e' 1fr 'a b d e' 1fr / 190fr 262fr 262fr 190fr; gap: 15px; width: min(1108px, 100% - 64px); aspect-ratio: 1108 / 397; margin: 0 auto; }
+  li { position: relative; --video-radius: 0; }
+  li > div { position: absolute; inset: 0; }
+  li :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  li:nth-child(1) { grid-area: a; }
+  li:nth-child(2) { grid-area: b; }
+  li:nth-child(3) { grid-area: c; }
+  li:nth-child(4) { grid-area: d; }
+  li:nth-child(5) { grid-area: e; }
+
+  @media (max-width: 1023px) {
+    .campaigns > :global(section) { padding-bottom: 24px; }
+    .campaigns { padding-bottom: 80px; }
+  }
+  @media (max-width: 767px) {
+    ul { grid-template: 'a b' 1fr 'a b' 1fr 'e c' 1fr 'e d' 1fr / 190fr 262fr; aspect-ratio: 27 / 40; }
+  }
+
+  @media (max-width: 599px) {
+    .campaigns { padding-bottom: calc(40 * var(--u)); }
+    .campaigns > :global(section) { padding-bottom: calc(10 * var(--u)); }
+    ul { grid-template: 'a e' calc(240 * var(--u)) 'b b' calc(232 * var(--u)) 'c c' calc(202 * var(--u)) 'd d' calc(202 * var(--u)) / 1fr 1fr; gap: calc(10 * var(--u)); width: calc(280 * var(--u)); aspect-ratio: auto; }
+  }
+</style>

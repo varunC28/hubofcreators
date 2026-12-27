@@ -1,0 +1,46 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-400-italic.css';
+import '@fontsource/poppins/latin-500.css';
+import '@fontsource/dm-sans/latin-500.css';
+import '@fontsource/questrial/latin-400.css';
+import '../styles/global.css';
+import Header from '../components/layout/Header.astro';
+import AuditPopup from '../components/layout/AuditPopup.astro';
+import FloatingButtons from '../components/layout/FloatingButtons.astro';
+import Footer from '../components/layout/Footer.astro';
+import { publicPath } from '../scripts/path';
+
+interface Props { title: string; description?: string; solidHeader?: boolean; /** Keeps the page out of search engines. */ hidden?: boolean }
+const { title, description, solidHeader, hidden } = Astro.props;
+const canonical = new URL(publicPath(Astro.url), Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {description && <meta name="description" content={description} />}
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // 100vw includes the scroll bar on computers that always show one, which would make narrow windows scroll sideways.
+      const fitPage = () => document.documentElement.style.setProperty('--page', document.documentElement.clientWidth + 'px');
+      addEventListener('DOMContentLoaded', fitPage);
+      addEventListener('resize', fitPage);
+    </script>
+    {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+  </head>
+  <body>
+    <Header solid={solidHeader} />
+    <main><slot /></main>
+    <Footer />
+    <FloatingButtons />
+    <AuditPopup />
+    <script>import '../scripts/animations';</script>
+  </body>
+</html>

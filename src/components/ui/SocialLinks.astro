@@ -1,0 +1,20 @@
+---
+import { social } from '../../data/site';
+---
+<ul>
+  {social.map(({ name, href }) => (
+    <li>
+      <a href={href} target="_blank" rel="noopener" aria-label={name}>
+        {name === 'Instagram' && <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#fff" /><g fill="none" stroke="#000" stroke-width="1.7"><rect x="7" y="7" width="14" height="14" rx="4" /><circle cx="14" cy="14" r="3.3" /></g><circle cx="18" cy="10" r="1" /></svg>}
+        {name === 'Facebook' && <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#fff" /><path d="M12 28V17.8H8.5V14H12v-3c0-3.5 2.1-5.4 5.2-5.4 1.5 0 3 .3 3 .3v3.4h-1.7c-1.7 0-2.2 1-2.2 2.1V14h3.7l-.6 3.8h-3.1V28z" /></svg>}
+        {name === 'LinkedIn' && <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#fff" /><circle cx="9" cy="8.7" r="1.7" /><path d="M7.5 11.7h3V21h-3zM12.3 11.7h2.9V13c.5-.9 1.6-1.6 3-1.6 3 0 3.6 2 3.6 4.5V21h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.9 1.2-1.9 2.4V21h-3.1z" /></svg>}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul { --size: 28px; display: flex; gap: 10px; }
+  a, svg { display: block; width: var(--size); height: var(--size); }
+  @media (max-width: 599px) { ul { --size: calc(28 * var(--u)); gap: calc(10 * var(--u)); } }
+</style>

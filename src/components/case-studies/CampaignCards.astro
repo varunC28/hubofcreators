@@ -1,0 +1,39 @@
+---
+/** A title and three outlined cards on black that slide up into view. */
+interface Props { title: string; cards: { name: string; text: string }[] }
+const { title, cards } = Astro.props;
+---
+<section>
+  <h2>{title}</h2>
+  <div data-animate="slide-up">
+    <ul>{cards.map(({ name, text }) => <li><h3>{name}</h3><p>{text}</p></li>)}</ul>
+  </div>
+</section>
+
+<style>
+  section { padding: 104px 32px 138px; background: var(--black); color: var(--cream); overflow: clip; }
+  h2, ul { max-width: 1108px; margin: 0 auto; }
+  h2 { font: 700 35px/49px var(--font-display); font-stretch: 121%; }
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin-top: 23px; }
+  li { min-height: 192px; padding: 34px 23px 30px; background: rgb(255 252 248 / 0.04); border: 1px solid rgb(255 252 248 / 0.27); border-radius: 25px; box-shadow: 0 14px 17px rgb(0 0 0 / 0.08); }
+  h3 { font: 700 20px/28px var(--font-display); font-stretch: 121%; }
+  p { max-width: 290px; margin-top: 8px; font: 18px/25.2px var(--font-body); color: rgb(204 202 198); }
+
+  @media (max-width: 1023px) {
+    section { padding: 80px 32px; }
+    h2 { font-size: 28px; line-height: 38px; }
+    li { min-height: 0; padding: 26px 20px; }
+    h3 { font-size: 17px; line-height: 24px; }
+    p { font-size: 16px; line-height: 23px; }
+  }
+  @media (max-width: 767px) { ul { grid-template-columns: minmax(0, 1fr); } p { max-width: none; } }
+
+  @media (max-width: 599px) {
+    section { padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(30 * var(--u)); }
+    h2 { font-size: calc(22 * var(--u)); line-height: calc(30.8 * var(--u)); }
+    ul { gap: calc(10 * var(--u)); margin-top: calc(20 * var(--u)); }
+    li { padding: calc(14 * var(--u)) calc(11 * var(--u)) calc(16 * var(--u)); border-radius: calc(25 * var(--u)); }
+    h3 { font-size: calc(18 * var(--u)); line-height: calc(25.2 * var(--u)); }
+    p { margin-top: calc(6 * var(--u)); font-size: calc(17 * var(--u)); line-height: calc(23.8 * var(--u)); }
+  }
+</style>

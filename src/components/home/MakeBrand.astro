@@ -1,0 +1,41 @@
+---
+import poster from '../../assets/home/brand-poster.webp';
+import video from '../../assets/home/brand.mp4';
+import { brandSteps } from '../../data/brand-steps';
+import VideoBackground from '../ui/VideoBackground.astro';
+import BrandStep from './BrandStep.astro';
+---
+<section>
+  <VideoBackground src={video} poster={poster.src} opacity={0.32} dots lazy />
+  <div class="inner">
+    <h2>How can we make you a Brand?</h2>
+    <p>At HoC, we don’t just create content. We build brands through clarity, visibility, and measurable growth.</p>
+    <ul>
+      {brandSteps.map((step) => <li><div data-animate="reveal-up"><BrandStep {...step} /></div></li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  section { position: relative; background: var(--black); color: var(--cream); overflow: hidden; }
+  .inner { position: relative; width: min(971px, 100% - 48px); margin: 0 auto; padding: 163px 0 34px; }
+  h2 { max-width: 623px; font: 700 54px/56px var(--font-display); font-stretch: 119.2%; }
+  p { max-width: 492px; margin-top: 20px; font-size: 17px; line-height: 24px; color: rgb(204 202 198); }
+  ul { margin-top: 64px; padding: 0; list-style: none; }
+  /* The spare height is the gap between cards; an opened card grows into it first. */
+  li { min-height: 435px; padding-bottom: 24px; }
+
+  @media (max-width: 1023px) {
+    .inner { padding-top: 110px; }
+    h2 { font-size: 42px; line-height: 44px; }
+    li { min-height: 0; padding-bottom: 56px; }
+  }
+
+  @media (max-width: 599px) {
+    .inner { width: calc(280 * var(--u)); padding: calc(51 * var(--u)) 0 calc(103 * var(--u)); }
+    h2 { font-size: calc(21 * var(--u)); line-height: calc(22 * var(--u)); }
+    p { margin-top: calc(30 * var(--u)); font-size: calc(16 * var(--u)); line-height: calc(22.4 * var(--u)); }
+    ul { margin-top: calc(18 * var(--u)); }
+    li { min-height: calc(197 * var(--u)); padding-bottom: calc(17 * var(--u)); }
+  }
+</style>

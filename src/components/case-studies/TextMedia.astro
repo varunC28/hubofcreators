@@ -1,0 +1,88 @@
+---
+/**
+ * A title and text with a picture or video beside them, on black (or on cream with light).
+ * Put the paragraphs between the tags. For anything other than one picture, use slot="media";
+ * a VideoPlayer there takes its shape from ratio.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  title: string;
+  picture?: ImageMetadata;
+  alt?: string;
+  /** Width of the picture on a computer, in pixels. */
+  width?: number;
+  /** Picture on the left on larger screens. */
+  reverse?: boolean;
+  /** Dark text on cream. */
+  light?: boolean;
+  /** Bigger title and text, level with the top of the picture; on phones the text comes before the picture. */
+  large?: boolean;
+  /** Shape of what is in the media slot, such as "429 / 607". */
+  ratio?: string;
+  /** data-animate effect for the title and the text, such as "unmask-right". */
+  textEffect?: string;
+  /** data-animate effect for the picture or video, such as "expand-in". */
+  mediaEffect?: string;
+}
+const { title, picture, alt = '', width = 429, reverse, light, large, ratio, textEffect, mediaEffect } = Astro.props;
+---
+<section class:list={{ light, large }}>
+  <div class:list={['inner', { reverse }]} style={`--media: ${width}px; --ratio: ${ratio ?? 'auto'}`}>
+    <h2 data-animate={textEffect}><span>{title}</span></h2>
+    <div class="media" data-animate={mediaEffect}>
+      {picture && <Image src={picture} alt={alt} widths={[430, 640, 860, 1280]} sizes={`(max-width: 599px) 88vw, (max-width: 1023px) 44vw, ${width}px`} quality={85} />}
+      <slot name="media" />
+    </div>
+    <div class="text" data-animate={textEffect}><div><slot /></div></div>
+  </div>
+</section>
+
+<style>
+  section { display: grid; align-items: center; min-height: 713px; background: var(--black); color: var(--cream); }
+  .inner {
+    display: grid; grid-template: '. media' 1fr 'title media' auto 'text media' auto '. media' 1fr / minmax(0, 545px) minmax(0, var(--media));
+    justify-content: space-between; column-gap: 48px;
+    width: min(1100px, 100% - 64px); margin: 0 auto; padding: 100px 0;
+  }
+  .reverse { grid-template: 'media .' 1fr 'media title' auto 'media text' auto 'media .' 1fr / minmax(0, var(--media)) minmax(0, 545px); }
+  h2 { grid-area: title; font: 700 30px/42px var(--font-display); font-stretch: 121%; text-wrap: balance; }
+  h2 span { display: block; }
+  .media { grid-area: media; align-self: center; aspect-ratio: var(--ratio); --video-radius: 0; }
+  .media > :global(img) { display: block; width: 100%; height: auto; }
+  .text { grid-area: text; margin-top: 8px; font: 18px/25.2px var(--font-body); color: rgb(204 202 198); }
+  .text :global(p + p) { margin-top: 25.2px; }
+
+  .light { background: var(--cream); color: var(--black); }
+  .light .text { color: inherit; }
+
+  .large { min-height: 0; }
+  .large .inner { grid-template: 'title media' auto 'text media' 1fr / minmax(0, 400px) minmax(0, var(--media)); justify-content: center; column-gap: 98px; padding: 82px 0 96px; }
+  .large .reverse { grid-template: 'media title' auto 'media text' 1fr / minmax(0, var(--media)) minmax(0, 400px); }
+  .large h2 { font-size: 35px; line-height: 49px; }
+  .large .text { margin-top: 13px; font-size: 20px; line-height: 28px; }
+
+  @media (max-width: 1023px) {
+    section { min-height: 0; }
+    .inner { padding: 80px 0; }
+    h2 { font-size: 26px; line-height: 36px; }
+    .text { font-size: 16px; line-height: 23px; }
+    .large .inner { column-gap: 48px; padding: 72px 0; }
+    .large h2 { font-size: 28px; line-height: 38px; }
+    .large .text { font-size: 17px; line-height: 24px; }
+  }
+
+  @media (max-width: 599px) {
+    .inner { display: block; width: calc(280 * var(--u)); padding: calc(20 * var(--u)) 0 calc(40 * var(--u)); }
+    h2 { font-size: calc(18 * var(--u)); line-height: calc(25.2 * var(--u)); }
+    .media { margin-top: calc(8 * var(--u)); }
+    .text { margin-top: calc(14 * var(--u)); font-size: calc(13 * var(--u)); line-height: calc(18.2 * var(--u)); }
+    .text :global(p + p) { margin-top: 1lh; }
+
+    .large .inner { display: flex; flex-direction: column; padding: calc(20 * var(--u)) 0 calc(36 * var(--u)); }
+    .large h2 { font-size: calc(23 * var(--u)); line-height: calc(32.2 * var(--u)); }
+    .large .text { order: 1; margin-top: calc(9 * var(--u)); font-size: calc(15 * var(--u)); line-height: calc(21 * var(--u)); }
+    .large .media { order: 2; align-self: stretch; margin-top: calc(13 * var(--u)); }
+  }
+</style>

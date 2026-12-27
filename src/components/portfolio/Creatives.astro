@@ -1,0 +1,24 @@
+---
+import PictureGrid from '../ui/PictureGrid.astro';
+import { posts, stories } from '../../data/creatives';
+---
+<div class="creatives">
+  <PictureGrid pictures={posts} ratio="4 / 5" columns={[4, 4, 2, 2]} phoneWidth={137} />
+  <h2>Story Format</h2>
+  <PictureGrid pictures={stories} ratio="9 / 16" columns={[5, 5, 3, 1]} phoneWidth={230} />
+</div>
+
+<style>
+  .creatives { padding: 79px 26px; }
+  h2 { margin: 105px 0 60px; font: 600 30px/42px var(--font-display); font-stretch: 120.5%; }
+
+  @media (max-width: 1023px) {
+    .creatives { padding: 40px 32px 64px; }
+    h2 { margin: 80px 0 40px; }
+  }
+
+  @media (max-width: 599px) {
+    .creatives { padding: calc(28 * var(--u)) 0 calc(52 * var(--u)); }
+    h2 { margin: calc(72 * var(--u)) 0 calc(33 * var(--u)); font-size: calc(21 * var(--u)); line-height: calc(29.4 * var(--u)); text-align: center; }
+  }
+</style>

@@ -1,0 +1,10 @@
+---
+import poster from '../../assets/home/brand-poster.webp';
+import video from '../../assets/home/brand.mp4';
+import VideoBand from './VideoBand.astro';
+---
+<VideoBand video={video} poster={poster.src} opacity={0.47} top={99} bottom={164}>
+  <Fragment slot="title">Our Vision</Fragment>
+  {/* The live site repeats the portfolio text here; replace it with the real vision text. */}
+  <p>We take pride in our diverse portfolio which includes collaborations with some of the most renowned brands in the country. We have had the privilege of working with industry leaders such as Kotak, WazirX, Marriott, Radisson, Starbucks, Red Bull, BMW, Phoenix, Book My Show, Ananta Group of Hotels, One 8 Commune, Dabur and many more.</p>
+</VideoBand>

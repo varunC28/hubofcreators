@@ -1,0 +1,14 @@
+---
+import PictureGrid from '../ui/PictureGrid.astro';
+import { merchandise } from '../../data/merchandise';
+---
+<div class="merchandise">
+  <PictureGrid pictures={merchandise} ratio="413 / 300" columns={[2, 2, 2, 1]} phoneWidth={280} width={930} />
+</div>
+
+<style>
+  .merchandise { --grid-gap: 66px 104px; padding: 103px 26px 115px; }
+
+  @media (max-width: 1023px) { .merchandise { padding: 40px 32px 64px; } }
+  @media (max-width: 599px) { .merchandise { padding: calc(30 * var(--u)) 0 calc(52 * var(--u)); } }
+</style>

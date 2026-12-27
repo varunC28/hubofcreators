@@ -1,0 +1,65 @@
+---
+import clients from '../../assets/home/clip-clients.mp4';
+import clientsPoster from '../../assets/home/clip-clients-poster.webp';
+import paatlidun from '../../assets/home/clip-paatlidun.mp4';
+import paatlidunPoster from '../../assets/home/clip-paatlidun-poster.webp';
+import shelter from '../../assets/home/clip-shelter.mp4';
+import shelterPoster from '../../assets/home/clip-shelter-poster.webp';
+import siolim from '../../assets/home/clip-siolim.mp4';
+import siolimPoster from '../../assets/home/clip-siolim-poster.webp';
+import VideoPlayer from '../ui/VideoPlayer.astro';
+---
+<section>
+  <h2>Because branding isn’t about posting<br />it’s about performance over time.</h2>
+  <div class="clips">
+    <div class="shelter"><VideoPlayer src={shelter} poster={shelterPoster.src} label="Shelter reel" /></div>
+    <p>Every frame is crafted to build attention, trust, and long-term brand value.</p>
+    <div class="clients"><VideoPlayer src={clients} poster={clientsPoster.src} label="Bringing creativity to life for all our clients" /></div>
+    <div class="paatlidun"><VideoPlayer src={paatlidun} poster={paatlidunPoster.src} label="Paatlidun Safari Lodge experience" /></div>
+    <div class="siolim"><VideoPlayer src={siolim} poster={siolimPoster.src} label="Siolim X Gz trailer" /></div>
+  </div>
+</section>
+
+<style>
+  section { padding: 83px 0 115px; background: var(--cream); }
+  h2 { font: 700 37px/42.5px var(--font-display); font-stretch: 123%; text-align: center; }
+  /* Questrial has no bold, and browsers fake one at different widths. The outline looks
+     the same as Wix's bold and keeps the line breaks identical everywhere. */
+  p { padding: 4px 0 20px 25px; max-width: 320px; font-size: 25px; line-height: 35px; -webkit-text-stroke: 0.03em; }
+
+  .clips {
+    display: grid; gap: 0 35px; width: min(1250px, 100% - 48px); margin: 105px auto 0;
+    grid-template: 'shelter text      paatlidun' minmax(133px, auto)
+                   'shelter clients   paatlidun' 151px
+                   'shelter clients   .        ' 34px
+                   'shelter clients   siolim   ' 284px / 292fr 444fr 444fr;
+  }
+  .shelter { grid-area: shelter; }
+  p { grid-area: text; }
+  .clients { grid-area: clients; }
+  .paatlidun { grid-area: paatlidun; }
+  .siolim { grid-area: siolim; }
+
+  @media (max-width: 1023px) {
+    section { padding: 80px 0 90px; }
+    h2 { font-size: 3.9vw; line-height: 1.15; }
+    p { padding: 0 0 24px; font-size: 22px; line-height: 31px; }
+    .clips {
+      gap: 0 24px; margin-top: 56px;
+      grid-template: 'shelter text' auto 'shelter clients' 1fr '. .' 24px 'paatlidun siolim' auto / minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .shelter { aspect-ratio: 292 / 602; }
+    .paatlidun, .siolim { aspect-ratio: 444 / 275; }
+  }
+
+  @media (max-width: 599px) {
+    section { padding: calc(21 * var(--u)) 0 calc(63 * var(--u)); }
+    h2 { width: calc(284 * var(--u)); margin: 0 auto; font-size: calc(21 * var(--u)); line-height: calc(24 * var(--u)); }
+    p { max-width: none; padding: 0; font-size: calc(21 * var(--u)); line-height: calc(29.4 * var(--u)); }
+    .clips { display: grid; grid-template: none; gap: calc(11 * var(--u)); width: calc(280 * var(--u)); margin-top: calc(9.4 * var(--u)); }
+    .clips > * { grid-area: auto; }
+    .shelter { aspect-ratio: 280 / 454; }
+    .clients { aspect-ratio: 280 / 295; }
+    .paatlidun, .siolim { aspect-ratio: 280 / 173; }
+  }
+</style>

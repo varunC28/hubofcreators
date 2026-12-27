@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import type { TeamMember } from '../../data/team';
+interface Props { member: TeamMember; loading?: 'eager' | 'lazy' }
+const { member, loading = 'lazy' } = Astro.props;
+const { name, role, photo } = member;
+---
+<article>
+  {/* The smallest file is twice the card's width, so photos stay crisp on every screen. */}
+  <Image src={photo} widths={[670, 1005, 1340]} sizes="(max-width: 599px) 72vw, 335px" format="webp" quality={88} decoding="auto" alt={name} loading={loading} />
+  <h2>{name}</h2>
+  <p>{role}</p>
+</article>
+
+<style>
+  article :global(img) { width: 100%; height: auto; aspect-ratio: 335 / 435; object-fit: cover; border-radius: 7px; }
+  h2 { margin-top: 20px; font: 900 20px/29px var(--font-display); font-stretch: 112.6%; }
+  p { font-size: 17px; line-height: 24px; color: var(--grey); }
+
+  @media (max-width: 599px) {
+    article { text-align: center; }
+    h2 { margin: calc(10 * var(--u)) calc(-25 * var(--u)) 0; font-size: calc(18 * var(--u)); line-height: calc(26 * var(--u)); }
+    p { font-size: calc(16 * var(--u)); line-height: calc(22 * var(--u)); }
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+/** Four phone screenshots of the client's Instagram numbers. A click opens one at full size. */
+import { Image } from 'astro:assets';
+import { insights } from '../../../data/neon-panda';
+---
+<section>
+  <h2 data-animate="unmask-right"><span>Insights</span></h2>
+  <ul>
+    {insights.map(({ image, alt }) => (
+      <li>
+        <a href={image.src} target="_blank" rel="noopener">
+          <Image src={image} alt={alt} widths={[309, 480, 640, 960]} sizes="(max-width: 599px) 43vw, (max-width: 767px) 309px, (max-width: 1400px) 23vw, 309px" quality={88} />
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  section { padding: 35px 32px 120px; background: var(--black); color: #fff; }
+  h2 { width: fit-content; margin: 0 auto; font: 700 30px/42px var(--font-display); font-stretch: 121%; }
+  h2 span { display: block; }
+  ul { display: grid; grid-template-columns: repeat(4, minmax(0, 309px)); justify-content: center; gap: 32px; margin-top: 53px; }
+  a { display: block; border-radius: 10px; overflow: hidden; }
+  ul :global(img) { width: 100%; height: auto; }
+
+  @media (max-width: 1023px) {
+    section { padding-bottom: 80px; }
+    ul { gap: 16px; margin-top: 40px; }
+  }
+  @media (max-width: 767px) { ul { grid-template-columns: repeat(2, minmax(0, 309px)); } }
+
+  @media (max-width: 599px) {
+    section { padding: calc(18 * var(--u)) calc(20 * var(--u)) calc(40 * var(--u)); }
+    h2 { font-size: calc(21 * var(--u)); line-height: calc(29.4 * var(--u)); }
+    ul { gap: calc(10 * var(--u)); margin-top: calc(12 * var(--u)); }
+  }
+</style>

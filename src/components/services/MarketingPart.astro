@@ -1,0 +1,93 @@
+---
+/** One numbered part of the Social Media Marketing page: large title and a list with icons, over a faint picture. */
+import { Image } from 'astro:assets';
+import type { MarketingPart } from '../../data/social-media';
+type Props = MarketingPart;
+const { title, picture, colour, strength, still, items, bullets } = Astro.props;
+---
+<section style={{ background: colour }}>
+  <div class="background" data-animate={still ? undefined : 'settle'}>
+    <Image src={picture} alt="" widths={[640, 960, 1440, 2160]} sizes="(max-width: 1023px) 200vw, 150vw" quality={75} loading="eager" decoding="sync" style={{ opacity: strength }} />
+  </div>
+  <div class="inner">
+    <h2 data-animate="follow-mouse">{title}</h2>
+    {items && <ul class="items">
+      {items.map(({ icon: Icon, name, text, textBelow, more, links }) => (
+        <li>
+          <Icon class="icon" aria-hidden="true" />
+          <div>
+            <p><b>{name}</b>{textBelow && <br />}{text}</p>
+            {more?.map((paragraph) => <p>{paragraph}</p>)}
+            {links && (
+              <div class="links" data-animate="fade-in-wide">
+                {links.map(({ label, about, href }) => <a href={href} target="_blank" rel="noopener" aria-label={`${label}: ${about}`}>{label}</a>)}
+              </div>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>}
+    {bullets && <ul class="bullets">{bullets.map((bullet) => <li>{bullet}</li>)}</ul>}
+  </div>
+</section>
+
+<style>
+  section { position: relative; isolation: isolate; color: var(--cream); overflow: clip; }
+  .background { position: absolute; inset: 0; z-index: -1; }
+  .background[data-animate] { will-change: transform; }
+  .background :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .inner { width: min(880px, 100% - 64px); margin: 0 auto; padding: 114px 0 102px; }
+  h2 { max-width: 920px; margin-right: -40px; font: 700 85px/88.5px var(--font-display); font-stretch: 123.5%; }
+  ul { margin-top: 76px; font: 17px/23.8px var(--font-body); }
+  .items { display: grid; gap: 26px; }
+  .items li { display: grid; grid-template-columns: 35px minmax(0, 760px); column-gap: 32px; }
+  p + p { margin-top: 23.8px; }
+  /* The text starts in line with the text of the other parts. */
+  .bullets { padding-left: 67px; list-style: disc; }
+  .bullets li { max-width: 760px; }
+  .icon { width: 35px; height: 27px; }
+  /* Questrial has no bold, and Safari's imitation is wider than the real letters. */
+  b { font-weight: 400; -webkit-text-stroke: 0.03em; }
+  .links { display: flex; flex-wrap: wrap; gap: 19px; margin-top: 20px; }
+  a {
+    display: flex; align-items: center; justify-content: center; min-width: 126px; min-height: 39px; padding: 0 13px;
+    font-size: 15px; line-height: 1.4; font-style: italic; background: rgb(8 0 123 / 0.23); border: 1px solid currentColor; border-radius: 10px;
+    transition: background-color 0.4s;
+  }
+  a:hover { background: #000; }
+  a:focus-visible { outline-color: var(--cream); }
+
+  /* The buttons wobble for a second, rest for a second, and hold still under the mouse. */
+  @media (min-width: 600px) and (prefers-reduced-motion: no-preference) {
+    a { animation: wobble 2s linear infinite; }
+    a:hover, a:focus-visible { animation: none; }
+  }
+  @keyframes wobble {
+    12% { transform: skewY(7deg); }
+    19% { transform: skewY(-2deg); }
+    29% { transform: skewY(4deg); }
+    40% { transform: skewY(-2deg); }
+    50%, 100% { transform: none; }
+  }
+
+  @media (max-width: 1023px) {
+    .inner { padding: 80px 0; }
+    h2 { margin-right: 0; font-size: clamp(48px, 8.2vw, 80px); line-height: 1.05; }
+    ul { margin-top: 48px; }
+    .items li { column-gap: 24px; }
+    .bullets { padding-left: 59px; }
+  }
+
+  @media (max-width: 599px) {
+    .inner { width: calc(280 * var(--u)); padding: calc(19 * var(--u)) 0 calc(48 * var(--u)); }
+    h2 { max-width: calc(240 * var(--u)); font-size: calc(22 * var(--u)); line-height: calc(22.5 * var(--u)); }
+    ul { margin-top: calc(38 * var(--u)); font-size: calc(13 * var(--u)); line-height: calc(18.2 * var(--u)); }
+    .items { gap: calc(18.2 * var(--u)); }
+    .items li { grid-template-columns: calc(18 * var(--u)) minmax(0, 1fr); column-gap: calc(15 * var(--u)); }
+    p + p { margin-top: calc(18.2 * var(--u)); }
+    .bullets { padding-left: calc(33 * var(--u)); }
+    .icon { width: calc(18 * var(--u)); height: calc(18.2 * var(--u)); }
+    .links { gap: calc(10 * var(--u)); margin-top: calc(12 * var(--u)); }
+    a { min-width: calc(104 * var(--u)); min-height: calc(35 * var(--u)); padding: 0 calc(9 * var(--u)); border-radius: calc(10 * var(--u)); font-size: calc(13.1 * var(--u)); }
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+import Mail from '../../assets/shapes/mail.svg';
+import Phone from '../../assets/shapes/phone.svg';
+import Pin from '../../assets/shapes/pin.svg';
+import { offices } from '../../data/offices';
+---
+<section aria-label="Our offices">
+  <ul>
+    {offices.map(({ country, Flag, timeZone, phone, email, address }) => (
+      <li>
+        <div class="flag"><Flag aria-hidden="true" /></div>
+        <p class="clock"><strong>{country}:</strong> <time data-clock={timeZone}>--:--:-- --</time></p>
+        <Phone class="icon phone" aria-hidden="true" /><a href={`tel:${phone.replaceAll(' ', '')}`}>{phone}</a>
+        <Mail class="icon" aria-hidden="true" /><a href={`mailto:${email}`}>{email}</a>
+        <Pin class="icon" aria-hidden="true" /><p>{address}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  section { background: rgb(245 245 245); }
+  ul { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; max-width: 1440px; min-height: 397px; margin: 0 auto; padding: 113px 24px 87px; }
+  li { display: grid; grid-template-columns: 31px 1fr; column-gap: 10px; align-content: start; width: min(330px, 100%); font-size: 20px; line-height: 28px; }
+  .flag, .clock { grid-row: 1; }
+  .flag { grid-column: 1 / -1; align-self: center; width: 58px; }
+  .flag :global(svg) { display: block; width: 100%; height: auto; }
+  .clock {
+    grid-column: 1 / -1; justify-self: start; margin-left: 88px; padding: 11px 24px; white-space: nowrap;
+    font: 400 16px/20px Arial, Helvetica, sans-serif; color: rgb(17 17 17); background: #fff; border: 1.5px solid rgb(204 204 204); border-radius: 999px;
+  }
+  strong { margin-right: 4px; font-weight: 700; }
+  time { letter-spacing: 0.03em; }
+  .icon { justify-self: center; width: 22px; height: 22px; margin-top: 3px; color: rgb(33 33 33); }
+  .phone { padding: 2.5px; }
+  .clock ~ * { margin-top: 7px; }
+  .clock ~ .icon { margin-top: 10px; }
+  .clock + .icon, .clock + .icon + a { margin-top: 22px; }
+  .clock + .icon { margin-top: 25px; }
+  li > p:last-child { margin-top: 12px; text-wrap: balance; white-space: pre-line; }
+  li > .icon:nth-last-child(2) { margin-top: 15px; }
+  a:hover { text-decoration: underline; }
+
+  @media (max-width: 1023px) {
+    ul { grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 56px 0; min-height: 0; padding: 72px 24px; }
+  }
+
+  @media (max-width: 719px) {
+    ul { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 599px) {
+    ul { justify-items: start; gap: calc(66 * var(--u)); width: calc(320 * var(--u)); padding: calc(47 * var(--u)) calc(16 * var(--u)) calc(72 * var(--u)) calc(32 * var(--u)); }
+    li { grid-template-columns: calc(38 * var(--u)) 1fr; column-gap: calc(19 * var(--u)); width: 100%; font-size: calc(17 * var(--u)); line-height: calc(23.8 * var(--u)); }
+    .flag { width: calc(38 * var(--u)); }
+    .clock { margin-left: calc(57 * var(--u)); padding: calc(10 * var(--u)) calc(18 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); }
+    .phone { padding: calc(1.5 * var(--u)); }
+    .icon { justify-self: start; width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+    .clock ~ * { margin-top: calc(14 * var(--u)); }
+    .clock ~ .icon, li > .icon:nth-last-child(2) { margin-top: calc(16 * var(--u)); }
+    .clock + .icon + a, li > p:last-child { margin-top: calc(14 * var(--u)); }
+    .clock + .icon { margin-top: calc(16 * var(--u)); }
+  }
+</style>
+
+<script>
+  const clocks = [...document.querySelectorAll<HTMLElement>('[data-clock]')].map((el) => ({
+    el, format: new Intl.DateTimeFormat('en-US', { timeZone: el.dataset.clock, hour: 'numeric', minute: '2-digit', second: '2-digit' }),
+  }));
+  const tick = () => {
+    const now = new Date();
+    clocks.forEach(({ el, format }) => { el.textContent = format.format(now); });
+  };
+  tick();
+  setInterval(tick, 1000);
+</script>

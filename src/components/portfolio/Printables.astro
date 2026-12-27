@@ -1,0 +1,14 @@
+---
+import PictureGrid from '../ui/PictureGrid.astro';
+import { printables } from '../../data/printables';
+---
+<div class="printables">
+  <PictureGrid pictures={printables} ratio="245 / 300" columns={[3, 3, 3, 1]} phoneWidth={255} width={852} />
+</div>
+
+<style>
+  .printables { --grid-gap: 84px 58px; --phone-gap: calc(56 * var(--u)); padding: 83px 26px 100px; }
+
+  @media (max-width: 1023px) { .printables { padding: 40px 32px 64px; } }
+  @media (max-width: 599px) { .printables { padding: calc(47 * var(--u)) 0 calc(62 * var(--u)); } }
+</style>

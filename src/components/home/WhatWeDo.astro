@@ -1,0 +1,67 @@
+---
+import { services } from '../../data/services';
+---
+<section>
+  <div class="inner">
+    <div class="title" data-animate="slide-out-left"><h2>What we do</h2></div>
+    <div class="services">
+      {services.map(({ name, Shape, width, phoneWidth, phoneTitle = 29, spin, items }, i) => (
+        <div class="service" data-animate={i < services.length - 1 ? 'reveal-up-wide' : undefined}>
+          <article style={`--w: ${width}px; --p: ${phoneWidth}; --t: ${phoneTitle}`}>
+            <div class:list={['shape', { spin }]}><Shape aria-hidden="true" /></div>
+            <div>
+              <h3>{name}</h3>
+              <ul>{items.map((item) => <li>{item}</li>)}</ul>
+            </div>
+          </article>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  section { margin-top: 74px; padding: 70px 0 57px; background: #fff; overflow: hidden; }
+  .inner { display: grid; grid-template-columns: 360px 1fr; width: min(980px, 100% - 48px); margin: 0 auto; }
+  h2, h3 { font-family: var(--font-display); font-weight: 600; font-stretch: 120.5%; }
+  .title { align-self: start; margin-top: 21px; }
+  h2 { width: 358px; font-size: 30px; line-height: 43px; }
+  .service + .service { margin-top: 43px; }
+  .service + .service:last-child { margin-top: 57px; }
+  article { display: grid; grid-template-columns: 179px 1fr; padding-bottom: 38px; border-bottom: 1px solid #000; }
+  .service:last-child article { padding-bottom: 0; border: 0; }
+  .shape { width: 168px; padding-top: 8px; }
+  .shape :global(svg) { display: block; width: var(--w); height: auto; margin: 0 auto; }
+  h3 { font-size: 40px; line-height: 57px; white-space: nowrap; }
+  ul { display: grid; grid-template-columns: 173px 1fr; gap: 16px 0; margin: 18px 0 0 6px; font-size: 17px; line-height: 24px; color: var(--grey); }
+
+  @media (max-width: 1023px) {
+    section { margin-top: 0; padding: 72px 0 80px; }
+    .inner { display: block; }
+    .title { margin: 0 0 36px; }
+    .service + .service:last-child { margin-top: 43px; }
+    article { grid-template-columns: 164px 1fr; }
+    .shape { width: 140px; }
+    h3 { font-size: 34px; line-height: 48px; }
+    ul { grid-template-columns: 1fr 1fr; margin-left: 0; }
+  }
+
+  @media (max-width: 599px) {
+    section { padding: calc(52 * var(--u)) 0 calc(81 * var(--u)); }
+    .inner { width: calc(280 * var(--u)); }
+    .title { margin-bottom: calc(45 * var(--u)); }
+    h2 { width: 100%; font-size: calc(22 * var(--u)); line-height: calc(30.8 * var(--u)); }
+    .service + .service, .service + .service:last-child { margin-top: calc(23 * var(--u)); }
+    article { display: block; padding-bottom: calc(40 * var(--u)); }
+    .shape { width: calc(var(--p) * var(--u)); padding: 0; }
+    .shape :global(svg) { width: 100%; }
+    h3 { margin-top: calc(24 * var(--u)); font-size: calc(var(--t) * var(--u)); line-height: 1; }
+    ul { display: block; margin-top: calc(15 * var(--u)); font-size: calc(17 * var(--u)); line-height: calc(23.8 * var(--u)); }
+    li + li { margin-top: calc(9.6 * var(--u)); }
+  }
+
+  @media (max-width: 599px) and (prefers-reduced-motion: no-preference) {
+    .spin { animation: spin 7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  }
+</style>

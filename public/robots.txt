@@ -1,0 +1,15 @@
+User-agent: *
+# Carried over from the old site: tells AI systems not to use these pages in their search answers.
+Content-Signal: search=no
+Allow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: dotbot
+Crawl-delay: 10
+
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+Sitemap: https://www.hubofcreators.com/sitemap.xml

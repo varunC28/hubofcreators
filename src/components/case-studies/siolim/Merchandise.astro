@@ -1,0 +1,17 @@
+---
+/** Two T-shirt pictures, the small one over the lower left corner of the big one. Its parent sets the shape: 564 / 362. */
+import { Image } from 'astro:assets';
+import brown from '../../../assets/case-studies/siolim/merch-brown.jpg';
+import white from '../../../assets/case-studies/siolim/merch-white.jpg';
+---
+<div>
+  <Image class="big" src={brown} alt="Brown Siolim T-shirt, back and front, with How do you like your coffee printed on the back" widths={[320, 480, 870, 1280]} sizes="(max-width: 599px) 68vw, (max-width: 1023px) 35vw, 435px" quality={85} />
+  <Image class="small" src={white} alt="White Siolim T-shirt, back and front, with the Chemistry of coffee poster printed on the back" sizes="240px" quality={95} />
+</div>
+
+<style>
+  div { position: relative; height: 100%; }
+  img { position: absolute; object-fit: cover; }
+  .big { top: 0; right: 0; width: 77.1%; height: 92.3%; }
+  .small { bottom: 0; left: 0; width: 42.6%; height: 47%; }
+</style>

@@ -1,0 +1,84 @@
+---
+import Logo from '../ui/Logo.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
+import { nav } from '../../data/nav';
+const children = (label: string) => nav.find((n) => n.label === label)?.children ?? [];
+const columns = [
+  { title: 'Services', links: children('Services') },
+  { title: 'Case Studies', links: children('Case Studies') },
+  {
+    title: 'Explore HOC',
+    links: [
+      { label: 'Portfolio', href: '/portfolio-1' },
+      { label: 'About us', href: '/about' },
+      { label: 'Our Team', href: '/our-team-1' },
+      { label: 'Contact us', href: '/contact-us' },
+      { label: 'Terms & Condition', href: '/terms-condition' },
+      // Same target as the live site, which has no separate privacy link.
+      { label: 'Privacy Policy', href: '/terms-condition' },
+    ],
+  },
+];
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="inner">
+    <div class="logo" data-animate="reveal-up"><Logo variant="light" loading="lazy" /></div>
+
+    <div class="social"><SocialLinks /></div>
+
+    <hr />
+
+    <nav class="columns" aria-label="Footer">
+      {columns.map((c) => (
+        <div>
+          <h2 data-animate="wipe-right">{c.title}</h2>
+          <ul>{c.links.map((l) => <li data-animate="wipe-right"><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+    </nav>
+
+    <p class="copyright">Copyright © {year} hubofcreators <span>All rights reserved.</span></p>
+  </div>
+</footer>
+
+<style>
+  .footer { overflow: hidden; background: var(--black); color: #fff; }
+  .inner { position: relative; max-width: 980px; height: 730px; margin: 0 auto; }
+  .logo { position: absolute; left: 164px; top: 141px; width: 658px; }
+
+  .social { position: absolute; left: 847px; top: 291px; }
+  hr { position: absolute; left: 5px; right: 6px; top: 361px; margin: 0; border: 0; border-top: 1px solid rgb(255 255 255 / 0.25); }
+
+  .columns { position: absolute; left: 144px; top: 385px; display: grid; grid-template-columns: 263px 236px auto; }
+  h2 { width: max-content; font: 600 23px/29px var(--font-display); font-stretch: 119%; }
+  .columns ul { margin-top: 21px; }
+  .columns li { width: max-content; font-size: 14px; line-height: 24px; color: rgb(204 204 204); }
+  .copyright { position: absolute; inset: 674px 0 auto; font: 400 15px/23px var(--font-nav); text-align: center; color: rgb(204 202 198); }
+
+  @media (max-width: 1023px) {
+    .inner { height: auto; padding: 72px 24px 48px; }
+    .logo, .social, hr, .columns, .copyright { position: static; }
+    .logo { width: min(100%, 440px); margin: 0 auto; }
+    .social { width: max-content; margin-inline: auto; margin-top: 24px; }
+    hr { margin: 32px 0; }
+    .columns { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 16px; }
+    h2 { font-size: 18px; }
+    .copyright { margin-top: 64px; }
+  }
+
+  @media (max-width: 599px) {
+    .inner { display: flex; flex-direction: column; padding: calc(34 * var(--u)) calc(20 * var(--u)) calc(41 * var(--u)); }
+    .logo { width: calc(220 * var(--u)); }
+    .logo :global(a) { padding-block: calc(8 * var(--u)); }
+    hr { order: 1; width: calc(252 * var(--u)); margin: calc(11 * var(--u)) auto calc(15 * var(--u)); }
+    .social { order: 2; margin-top: 0; }
+    .columns { order: 3; display: block; margin-top: calc(27 * var(--u)); }
+    .columns div + div { margin-top: calc(20 * var(--u)); }
+    h2 { font-size: calc(20 * var(--u)); line-height: calc(26 * var(--u)); }
+    .columns ul { margin-top: calc(9 * var(--u)); }
+    .columns li { font-size: calc(14 * var(--u)); line-height: calc(24 * var(--u)); }
+    .copyright { order: 4; margin-top: calc(38 * var(--u)); font-size: calc(11 * var(--u)); line-height: calc(17 * var(--u)); }
+    .copyright span { display: block; }
+  }
+</style>

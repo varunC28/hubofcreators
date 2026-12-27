@@ -1,0 +1,9 @@
+<h1><slot /></h1>
+
+<style>
+  /* The stretch values make Archivo's line widths match Grandis Extended. */
+  h1 { font: 700 60px/86px var(--font-display); font-stretch: 119.2%; text-align: center; }
+  @media (max-width: 599px) {
+    h1 { font-size: calc(24 * var(--u)); line-height: calc(36 * var(--u)); }
+  }
+</style>

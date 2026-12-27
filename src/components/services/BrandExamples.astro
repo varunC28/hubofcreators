@@ -1,0 +1,25 @@
+---
+/** The brand book examples: four cards, each opening its PDF. */
+import CoverCard from '../ui/CoverCard.astro';
+import { brandExamples } from '../../data/brand-examples';
+---
+<ul>
+  {brandExamples.map((example) => (
+    <li><CoverCard {...example} heading="h3" unmask sizes="(max-width: 599px) 90vw, (max-width: 1119px) 50vw, 505px" /></li>
+  ))}
+</ul>
+
+<style>
+  /* align-items: without it, Safari keeps the cards' old height when the window changes size. */
+  ul { --gap: 13.5px; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 45px; margin-top: 64px; }
+
+  @media (max-width: 1023px) { ul { gap: 24px; margin-top: 40px; } }
+
+  @media (max-width: 599px) {
+    ul {
+      --gap: calc(10 * var(--u)); --ratio: 290 / 174; --title: calc(23 * var(--u)); --title-line: calc(29 * var(--u));
+      --button-w: calc(92 * var(--u)); --button-h: calc(32 * var(--u)); --button-font: calc(11.42 * var(--u));
+      grid-template-columns: 1fr; gap: calc(24 * var(--u)); margin-top: calc(23 * var(--u));
+    }
+  }
+</style>

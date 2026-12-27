@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/case-studies/Banner.astro';
+import TextMedia from '../components/case-studies/TextMedia.astro';
+import ReelGrid from '../components/case-studies/ReelGrid.astro';
+import VideoCollage from '../components/case-studies/VideoCollage.astro';
+import Press from '../components/case-studies/ananta/Press.astro';
+import Results from '../components/case-studies/ananta/Results.astro';
+import VideoPlayer from '../components/ui/VideoPlayer.astro';
+import { contentVideo, launchVideo, pushkar, reels } from '../data/ananta';
+import banner from '../assets/case-studies/ananta/banner.jpg';
+import story from '../assets/case-studies/ananta/brand-story.jpg';
+---
+<Base title="Ananta Hotel | HOC" solidHeader>
+  <Banner title="Ananta Group of Hotels" picture={banner} alt="An Ananta resort from above at sunrise: red-roofed villas among trees, and a pool" />
+  <TextMedia title="Brand Story & what we do" picture={story} alt="A row of arched villas on a lawn in front of a mountain, at Ananta's Ajabgarh resort">
+    <p>Ananta group of Hotels is a luxury hotel chain spread all across the nation, they have 20 properties in 18 states of India, it was started by Mr. Mukund Goyal in 2001 and has been growing since, the brand is now handled by the third generation Mr. Ashutosh Goyal and we are in direct contact with him to fulfil his vision of making Ananta Group of Hotels one of the largest Luxury Hotel Chains in the world. Our role as their team is not only to deliver content on time and bring creativity but also to help them achieve their goals and add in to their revenue.</p>
+  </TextMedia>
+  <ReelGrid text="Their grid reflects a quiet, refined luxury. Evoking a sense of calm while subtly communicating what true luxury feels like." items={reels} />
+  <TextMedia title="Content Creation" large ratio="429 / 607">
+    <p>We have created some of the most exceptional content for them and conceptualised ideas which really want people to come in.</p>
+    <VideoPlayer slot="media" {...contentVideo} manual />
+  </TextMedia>
+  <VideoCollage
+    title="Food Festivals"
+    text="For the Pushkar fair festival we created content for them capturing the entire essence of the fair which explains people the entire experience of the Pushkar fair through our lens."
+    note="Every frame is crafted to build attention, trust, and long-term brand value."
+    strong
+    clips={pushkar}
+  />
+  <Results />
+  <TextMedia title="Ajabgarh Resort Launch" light large width={343} ratio="343 / 506" textEffect="unmask-right" mediaEffect="expand-in">
+    <p>We worked on the launch of Ananta Spa and Resort Ajabgarh happened in January of 2025.</p>
+    <VideoPlayer slot="media" {...launchVideo} manual />
+  </TextMedia>
+  <Press />
+</Base>

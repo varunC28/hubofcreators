@@ -1,0 +1,55 @@
+---
+/** "How It Will Help" on the Social Media Marketing page: a title and ten cards with icons. */
+import { benefits } from '../../data/social-media';
+---
+<section>
+  <div class="inner">
+    <h2 data-animate="follow-mouse">How It Will Help</h2>
+    <ul>
+      {benefits.map(({ icon: Icon, name, text }) => (
+        <li>
+          <span class="circle"><Icon class="icon" aria-hidden="true" /></span>
+          <h3 data-animate="fade-in-wide">{name}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  section { overflow: clip; }
+  .inner { width: min(1100px, 100% - 64px); margin: 0 auto; padding: 142px 0 140px; }
+  h2 { font: 700 48px/1 var(--font-display); font-stretch: 122%; text-align: center; }
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 34px 23px; margin-top: 128px; }
+  li {
+    padding: 29px 36px 30px; background: rgb(255 255 254); border: 1px solid rgb(0 0 0 / 0.1); border-radius: 18px;
+    box-shadow: 0 4px 3px rgb(0 0 0 / 0.02); transition: transform 0.3s, border-color 0.3s;
+  }
+  li:hover { transform: scale(1.01); border-color: rgb(206 242 97 / 0.11); }
+  .circle { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 50%; background: rgb(204 202 198 / 0.38); color: rgb(219 148 33); }
+  .icon { width: 26px; height: 24px; }
+  h3 { margin-top: 19px; font: 500 23px/32px var(--font-nav); color: rgb(36 35 35); }
+  p { margin-top: 12px; font: 13px/20px var(--font-nav); color: rgb(102 101 99); }
+
+  @media (max-width: 1023px) {
+    .inner { padding: 90px 0; }
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 60px; }
+  }
+
+  @media (max-width: 767px) {
+    li { padding: 26px 22px; }
+    h3 { font-size: 18px; line-height: 26px; }
+  }
+
+  @media (max-width: 599px) {
+    .inner { width: calc(300 * var(--u)); padding: calc(47 * var(--u)) 0 calc(50 * var(--u)); }
+    h2 { font-size: calc(22 * var(--u)); }
+    ul { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: calc(14 * var(--u)); margin-top: calc(24 * var(--u)); }
+    li { padding: calc(24 * var(--u)) calc(24 * var(--u)) calc(26 * var(--u)); border-radius: calc(18 * var(--u)); }
+    .circle { width: calc(45 * var(--u)); height: calc(45 * var(--u)); }
+    .icon { width: calc(26 * var(--u)); height: calc(23 * var(--u)); }
+    h3 { margin-top: calc(14 * var(--u)); font-size: calc(18 * var(--u)); line-height: calc(26 * var(--u)); }
+    p { margin-top: calc(6 * var(--u)); font-size: calc(13 * var(--u)); line-height: calc(20 * var(--u)); }
+  }
+</style>

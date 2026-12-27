@@ -1,0 +1,61 @@
+---
+/**
+ * A centred title and text on black, above four clips of different shapes with a second text between them.
+ * clips, in order: tall one on the left, big one in the middle, upper right, lower right.
+ *   strong  heavier second text
+ */
+import VideoPlayer from '../ui/VideoPlayer.astro';
+interface Clip { src: string; poster: string; label: string }
+interface Props { title: string; text: string; note: string; strong?: boolean; clips: [Clip, Clip, Clip, Clip] }
+const { title, text, note, strong, clips } = Astro.props;
+---
+<section>
+  <h2>{title}</h2>
+  <p class="text">{text}</p>
+  <div class="clips">
+    <p class:list={['note', { strong }]}>{note}</p>
+    {clips.map((clip, i) => <div class={`clip-${i + 1}`}><VideoPlayer {...clip} /></div>)}
+  </div>
+</section>
+
+<style>
+  section { padding: 51px 24px 120px; background: var(--black); color: var(--cream); }
+  h2 { font: 700 35px/49px var(--font-display); font-stretch: 121%; text-align: center; }
+  .text { max-width: 790px; margin: 20px auto 0; font: 20px/28px var(--font-body); color: rgb(204 202 198); text-align: center; text-wrap: balance; }
+
+  /* The left and middle clips end level with the lower right one. */
+  .clips { display: grid; grid-template: 'a note c' auto 'a b c' auto 'a b d' auto / 314fr 444fr 444fr; gap: 0 35px; max-width: 1272px; margin: 69px auto 0; }
+  .note { grid-area: note; padding: 4px 0 28px 21px; max-width: 390px; font: 20px/28px var(--font-body); color: rgb(204 202 198); }
+  .strong { max-width: 360px; font-size: 25px; line-height: 35px; -webkit-text-stroke: 0.03em; }
+  /* Heights are worked out from the page width: with aspect-ratio, Safari keeps the old ones when a window or tablet turns. */
+  .clips > div { position: relative; }
+  .clips > div > :global(video-player) { position: absolute; inset: 0; height: auto; }
+  .clip-1 { grid-area: a; min-height: 602px; }
+  .clip-2 { grid-area: b; min-height: 469px; }
+  .clip-3, .clip-4 { height: min(275px, (var(--page) - 118px) * 0.2288); }
+  .clip-3 { grid-area: c; align-self: start; }
+  .clip-4 { grid-area: d; align-self: end; margin-top: 35px; }
+
+  @media (max-width: 1023px) {
+    section { padding: 72px 32px 80px; }
+    h2 { font-size: 28px; line-height: 38px; }
+    .text { font-size: 17px; line-height: 24px; }
+    .clips { grid-template: 'a note' auto 'a b' 1fr 'c d' auto / minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; margin-top: 48px; }
+    .note { padding: 0 0 24px; font-size: 17px; line-height: 24px; }
+    .strong { font-size: 22px; line-height: 31px; }
+    .clip-1 { min-height: 0; height: calc((var(--page) - 88px) * 0.9586); }
+    .clip-2 { min-height: 0; }
+    .clip-3, .clip-4 { align-self: auto; height: calc((var(--page) - 88px) * 0.3097); margin-top: 24px; }
+  }
+
+  @media (max-width: 599px) {
+    section { padding: calc(10 * var(--u)) calc(20 * var(--u)) calc(43 * var(--u)); }
+    h2 { font-size: calc(22 * var(--u)); line-height: calc(30.8 * var(--u)); text-align: left; }
+    .text { margin-top: calc(9 * var(--u)); font-size: calc(15 * var(--u)); line-height: calc(21 * var(--u)); text-align: left; text-wrap: wrap; }
+    .clips { grid-template: 'a' auto 'note' auto 'b' auto 'c' auto 'd' auto / minmax(0, 1fr); gap: calc(11 * var(--u)); margin-top: calc(12 * var(--u)); }
+    .note { padding: 0; max-width: none; font-size: calc(15 * var(--u)); line-height: calc(21 * var(--u)); }
+    .clip-1 { height: calc(454 * var(--u)); }
+    .clip-2 { height: calc(295 * var(--u)); }
+    .clip-3, .clip-4 { height: calc(173 * var(--u)); margin: 0; }
+  }
+</style>

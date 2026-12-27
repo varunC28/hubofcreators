@@ -1,0 +1,79 @@
+---
+/**
+ * The six services, two per row, over a dark video. From 768px up the pictures stay
+ * still while the cards scroll past, as if each card were a window.
+ */
+import { Image } from 'astro:assets';
+import poster from '../../assets/content-creation/background-poster.webp';
+import video from '../../assets/content-creation/background.mp4';
+import { contentCreation as cards } from '../../data/content-creation';
+import VideoBackground from '../ui/VideoBackground.astro';
+
+const rows = cards.flatMap((_, i) => (i % 2 ? [] : [cards.slice(i, i + 2)]));
+---
+<section>
+  <VideoBackground src={video} poster={poster.src} opacity={0.38} lazy />
+  <div class="cards">
+    {rows.map((row) => (
+      <div class="row">
+        {row.map(({ name, text, image, href, strength = 0.5, bottom }) => (
+          <article>
+            <div class="window">
+              <Image src={image} alt="" loading="eager" decoding="sync" widths={[640, 960, 1400, 2000]} style={{ opacity: strength, objectPosition: bottom ? '50% 100%' : undefined }}
+                sizes={`(max-width: 767px) 100vw, max(50vw, ${Math.ceil((image.width / image.height) * 100)}vh)`} />
+            </div>
+            <h2>{name}</h2>
+            <p>{text}</p>
+            <a href={href} aria-label={`Check out our ${name} portfolio`}>Check out portfolio</a>
+          </article>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  section { position: relative; background: #000; color: var(--cream); }
+  /* The first row overlaps the banner above. */
+  .cards { --card: calc(min(1060px, var(--page) - 64px) / 2); position: relative; width: calc(var(--card) * 2); margin: 0 auto; top: -62px; padding-bottom: 131px; }
+  /* Title, text and link share rows, so they line up across each pair. */
+  .row { display: grid; grid-template: 1fr auto auto / repeat(2, minmax(0, 1fr)); min-height: 551px; }
+  article { position: relative; isolation: isolate; grid-row: span 3; display: grid; grid-template-rows: subgrid; padding: 40px 24px 47px 48px; background: #000; clip-path: inset(0); }
+
+  /*
+   * The picture is pinned to the screen and the card cuts out its part with clip-path. Don't change this to
+   * position: sticky or overflow: Safari then draws only what shows right now, and black strips appear while scrolling.
+   */
+  .window { position: fixed; z-index: -1; top: 0; left: calc(var(--page) / 2 - var(--card)); width: var(--card); height: 100vh; }
+  article:nth-child(even) .window { left: calc(var(--page) / 2); }
+  .window :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+
+  h2 { align-self: end; font: 600 46px/55px var(--font-display); font-stretch: 120.5%; }
+  p { max-width: 440px; margin-top: 18px; font: 13px/18.2px var(--font-nav); }
+  a { justify-self: start; margin-top: 14px; font: 15px/23px var(--font-nav); color: rgb(219 148 33); text-decoration: underline; transition: color 0.2s; }
+  a:hover { color: #fff; }
+
+  @media (max-width: 1140px) {
+    .row { min-height: 480px; }
+    article { padding-inline: 32px 24px; }
+    h2 { font-size: clamp(28px, 3.7vw, 42px); line-height: 1.2; }
+  }
+
+  /* One card per row. */
+  @media (max-width: 767px) {
+    .cards { top: -40px; padding-bottom: 40px; }
+    .row { display: block; min-height: 0; }
+    article { grid-template-rows: 1fr auto auto; min-height: 400px; }
+    article .window, article:nth-child(even) .window { position: absolute; inset: 0; width: auto; height: auto; }
+    .window :global(img) { will-change: auto; }
+  }
+
+  @media (max-width: 599px) {
+    section > :global(video) { display: none; }
+    .cards { top: 0; width: auto; padding: 0; }
+    article { min-height: calc(318 * var(--u)); padding: calc(23 * var(--u)) calc(24 * var(--u)) calc(40 * var(--u)); }
+    h2 { align-self: start; font-size: calc(20 * var(--u)); line-height: calc(24 * var(--u)); }
+    p { margin-top: calc(12 * var(--u)); font-size: calc(12 * var(--u)); line-height: calc(17.6 * var(--u)); }
+    a { margin-top: calc(16 * var(--u)); font-size: calc(15 * var(--u)); line-height: calc(23 * var(--u)); }
+  }
+</style>

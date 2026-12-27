@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import { logos } from '../../data/site';
+interface Props { variant?: keyof typeof logos; loading?: 'eager' | 'lazy' }
+const { variant = 'dark', loading = 'eager' } = Astro.props;
+---
+{/* Fills its container; the parent sets the width. */}
+<a href="/"><Image src={logos[variant]} format="webp" quality={95} loading={loading} decoding="auto" alt="Hub of Creators – Bringing creativity to life" /></a>
+
+<style>
+  a { display: block; }
+  a :global(img) { width: 100%; height: auto; }
+</style>

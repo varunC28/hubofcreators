@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/case-studies/Banner.astro';
+import TextMedia from '../components/case-studies/TextMedia.astro';
+import ReelGrid from '../components/case-studies/ReelGrid.astro';
+import Launches from '../components/case-studies/mitti/Launches.astro';
+import Campaigns from '../components/case-studies/mitti/Campaigns.astro';
+import VideoPlayer from '../components/ui/VideoPlayer.astro';
+import { awarenessVideo, contentVideo, reels } from '../data/mitti';
+import banner from '../assets/case-studies/mitti/banner.jpg';
+import story from '../assets/case-studies/mitti/story.jpg';
+---
+<Base title="Conceptual Restaurant Mitti | HOC" solidHeader>
+  <Banner title="Mitti Cafe" picture={banner} alt="A sunny corner of Mitti Cafe: plants along the ledge, a round cane ring and a painting of two blue birds" />
+  <div class="story">
+    <TextMedia title="Story of Ankita & our association" picture={story} alt="A smiling woman with long dark hair, in a white shirt" width={392}>
+      <p>Ankita Chaddha is an ambitious entrepreneur. She started Mitti Cafe almost 7 years ago with a vision to make people aware about organic food and building a cafe dining space where people can have organic, healthy yet flavorful food. For the same she wanted to educate the Indore audience about organic healthy eating. Our goal with Mitti Cafe was always to run campaigns which are not only sales centric but also to make people aware about what the brand stands for.</p>
+    </TextMedia>
+  </div>
+  <div class="reels">
+    <ReelGrid text="The grid is thoughtfully centered around Mitti’s brand identity, while seamlessly highlighting the café’s key USPs in a way that feels cohesive and intentional." items={reels} />
+  </div>
+  <TextMedia title="Content Creation" large width={400} ratio="4 / 5">
+    <p>Each piece of content at Mitti is designed to capture the true essence of its theme, where ideation and execution are guided by a deep understanding of the target audience’s psychology, ensuring it resonates with clarity and purpose.</p>
+    <VideoPlayer slot="media" {...contentVideo} manual />
+  </TextMedia>
+  <div class="awareness">
+    <TextMedia title="Awareness Campaigns" light large width={407} ratio="407 / 505">
+      <p>We collaborated closely with Ankita to create a series of content-led awareness campaigns around food focused on educating, engaging, and building a deeper connection with the audience.</p>
+      <VideoPlayer slot="media" {...awarenessVideo} />
+    </TextMedia>
+  </div>
+  <div class="last">
+    <Launches />
+    <Campaigns />
+  </div>
+</Base>
+
+<style>
+  .awareness > :global(section) { background: #fff; }
+  .awareness :global(.media) { --video-radius: 10px; }
+  /* Room for the title on one line. */
+  @media (min-width: 1024px) {
+    .awareness :global(section.large .inner) { column-gap: 150px; }
+    .awareness :global(h2) { margin-right: -80px; }
+  }
+
+  @media (max-width: 599px) {
+    /* Her whole face, in the same shape as on the original phone page. */
+    .story :global(.media img) { aspect-ratio: 280 / 186; object-fit: cover; object-position: 50% 14%; }
+    /* The thali picture is wider than the cell, so all of it is shown, with its own table colours above and below. */
+    .reels :global(li:last-child img) { object-fit: contain; background: linear-gradient(90deg, rgb(209 202 179), rgb(187 178 153), rgb(205 198 175)) bottom / 100% 50% no-repeat rgb(229 226 210); }
+    /* The campaigns come first on phones, as on the original. */
+    .last { display: flex; flex-direction: column-reverse; }
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+import PictureGrid from '../ui/PictureGrid.astro';
+import { menus } from '../../data/menus';
+---
+<div class="menus">
+  <PictureGrid pictures={menus} ratio="5 / 7" columns={[3, 3, 3, 1]} phoneWidth={255} width={896} />
+</div>
+
+<style>
+  .menus { --grid-gap: 74px 80px; padding: 83px 26px; }
+  /* The one menu left over sits in the middle of the last row. */
+  @media (min-width: 600px) { .menus :global(li:last-child:nth-child(3n + 1)) { grid-column: 2; } }
+
+  @media (max-width: 1023px) { .menus { padding: 40px 32px 64px; } }
+  @media (max-width: 599px) { .menus { padding: calc(30 * var(--u)) 0 calc(46 * var(--u)); } }
+</style>

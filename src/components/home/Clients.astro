@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import { clientRows } from '../../data/logos';
+---
+<section>
+  <h2>Our Clients</h2>
+  <div class="rows">
+    {clientRows.map((row) => (
+      <ul>
+        {row.map(({ name, image, width, phoneWidth }) => (
+          <li data-animate="unmask-up" style={`--w: ${width}; --p: ${phoneWidth}`}>
+            <Image src={image} width={image.width} format="webp" quality={92} alt={name} loading="lazy" decoding="auto" />
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</section>
+
+<style>
+  section { padding: 113px 0 145px; background: #fff; }
+  h2 { font: 700 54px/56px var(--font-display); font-stretch: 122%; text-align: center; }
+  .rows { --k: min(1px, var(--page) / 1060); width: calc(1000 * var(--k)); margin: 48px auto 0; }
+  ul { display: flex; align-items: center; justify-content: space-between; height: calc(148 * var(--k)); padding: 0 calc(32 * var(--k)); list-style: none; }
+  ul + ul { border-top: 1px solid rgb(0 0 0 / 0.4); height: calc(122 * var(--k)); }
+  li { width: calc(var(--w) * var(--k)); }
+  li :global(img) { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.1) brightness(0.9); }
+
+  @media (max-width: 1023px) {
+    section { padding: 90px 0 80px; }
+    h2 { font-size: 42px; line-height: 44px; }
+    .rows { margin-top: 36px; }
+  }
+
+  /* Phones: the same logos as one block of 4, 4 and 3, with the line underneath. */
+  @media (max-width: 599px) {
+    section { padding: calc(20 * var(--u)) 0 0; }
+    h2 { font-size: calc(27 * var(--u)); line-height: calc(28 * var(--u)); }
+    .rows {
+      display: grid; grid-template-columns: repeat(20, 1fr); grid-template-rows: calc(46 * var(--u)) calc(50 * var(--u)) calc(52 * var(--u)); place-items: center;
+      width: calc(280 * var(--u)); margin-top: calc(18 * var(--u)); padding-bottom: calc(50 * var(--u)); border-bottom: 1px solid rgb(0 0 0 / 0.4);
+    }
+    ul { display: contents; }
+    li { grid-column: span 5; width: calc(var(--p) * var(--u)); }
+    ul:first-child li:nth-child(5) { grid-column: span 6; }
+    /* The Park and Marriott move up a line, next to Phoenix Citadel. */
+    ul + ul li { grid-column: span 6; order: 3; }
+    ul + ul li:nth-child(4) { grid-column: span 5; order: 1; }
+    ul + ul li:nth-child(3) { grid-column: span 4; order: 2; }
+    ul + ul li:last-child { grid-column: span 8; }
+  }
+</style>

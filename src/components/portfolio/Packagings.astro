@@ -1,0 +1,15 @@
+---
+import PictureGrid from '../ui/PictureGrid.astro';
+import { packagings } from '../../data/packagings';
+---
+<div class="packagings">
+  {/* This ratio leaves the same white border on all four sides of each collage. */}
+  <PictureGrid pictures={packagings} ratio="2481 / 3256" columns={[3, 3, 3, 1]} phoneWidth={255} width={852} />
+</div>
+
+<style>
+  .packagings { --grid-gap: 66px 58px; padding: 83px 26px; }
+
+  @media (max-width: 1023px) { .packagings { padding: 40px 32px 64px; } }
+  @media (max-width: 599px) { .packagings { padding: calc(24 * var(--u)) 0 calc(46 * var(--u)); } }
+</style>

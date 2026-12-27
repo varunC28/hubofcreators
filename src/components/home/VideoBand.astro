@@ -1,0 +1,37 @@
+---
+/** Full-width dark band: a title and paragraphs over a background video that fades out as it leaves the screen.
+ * top and bottom are the space around the text on large screens, in pixels. */
+import VideoBackground from '../ui/VideoBackground.astro';
+interface Props { video: string; poster: string; opacity: number; top?: number; bottom?: number }
+const { video, poster, opacity, top = 83, bottom = 59 } = Astro.props;
+---
+<section>
+  <div class="background" data-animate="fade-out"><VideoBackground src={video} poster={poster} opacity={opacity} lazy /></div>
+  <div class="inner" style={`--top: ${top}px; --bottom: ${bottom}px`}>
+    <div data-animate="slide-up"><h2><slot name="title" /></h2></div>
+    <div class="text"><slot /></div>
+  </div>
+</section>
+
+<style>
+  section { position: relative; color: var(--cream); overflow: hidden; }
+  .background { position: absolute; inset: 0; background: var(--black); }
+  .inner { position: relative; width: min(980px, 100% - 48px); margin: 0 auto; padding: var(--top) 64px var(--bottom) 102px; }
+  h2 { font: 700 54px/56px var(--font-display); font-stretch: 122%; }
+  h2 :global(.phone-break) { display: none; }
+  .text { margin-top: 14px; font-size: 17px; line-height: 23.8px; color: rgb(204 204 204); }
+  .text :global(p + p) { margin-top: 23.8px; }
+
+  @media (max-width: 1023px) {
+    .inner { padding: 72px 0 60px; }
+    h2 { font-size: 42px; line-height: 44px; }
+  }
+
+  @media (max-width: 599px) {
+    .inner { width: calc(280 * var(--u)); padding: calc(22 * var(--u)) 0 calc(19.7 * var(--u)); }
+    h2 { font-size: calc(21 * var(--u)); line-height: calc(22 * var(--u)); }
+    h2 :global(.phone-break) { display: inline; }
+    .text { margin-top: calc(8 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(19.6 * var(--u)); }
+    .text :global(p + p) { margin-top: calc(19.6 * var(--u)); }
+  }
+</style>

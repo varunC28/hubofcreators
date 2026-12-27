@@ -1,0 +1,40 @@
+---
+import { nav } from '../../data/nav';
+interface Props { path: string }
+const { path } = Astro.props;
+---
+<nav aria-label="Main">
+  <ul class="menu">
+    {nav.map((item) => (
+      <li>
+        {item.href
+          ? <a class="top" href={item.href} aria-current={item.href === path ? 'page' : undefined}>{item.label}</a>
+          : <button class="top" type="button" aria-haspopup="true">{item.label}</button>}
+        {item.children && (
+          <ul class="sub">
+            {item.children.map((c) => (
+              <li><a href={c.href} aria-current={c.href === path ? 'page' : undefined}>{c.label}</a></li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  nav { font: 400 15px/50px var(--font-nav); }
+  .menu { display: flex; }
+  li { position: relative; white-space: nowrap; }
+  .top { display: block; padding: 0 15px; line-height: 50px; }
+  a { transition: color 0.4s; }
+  a:hover, a:focus-visible, [aria-current] { color: var(--blue); }
+
+  .sub { position: absolute; left: 0; top: 57px; display: none; background: var(--cream); }
+  /* Keeps the submenu open while the pointer crosses the gap above it. */
+  .sub::before { content: ''; position: absolute; inset: -8px 0 auto; height: 8px; }
+  .sub a { display: block; padding: 0 12px; line-height: 30px; }
+  li:hover > .sub, li:focus-within > .sub { display: block; }
+
+  @media (max-width: 1240px) { .top { padding: 0 10px; } }
+</style>

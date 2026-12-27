@@ -1,0 +1,92 @@
+---
+/** The Brand Audit form. Any element with data-audit opens it. */
+import { contact } from '../../data/site';
+import Button from '../ui/Button.astro';
+const fields = [
+  { name: 'first-name', label: 'First Name', autocomplete: 'given-name', maxlength: 100, required: true },
+  { name: 'last-name', label: 'Last Name', autocomplete: 'family-name', maxlength: 100, required: true },
+  { name: 'email', label: 'Business Email', type: 'email', autocomplete: 'email', maxlength: 250, required: true, pattern: '.+@.+\\.[a-zA-Z]{2,63}', title: 'name@example.com' },
+  { name: 'phone', label: 'Phone', type: 'tel', autocomplete: 'tel', maxlength: 50, required: true },
+  { name: 'company', label: 'Company name', autocomplete: 'organization', maxlength: 100 },
+  { name: 'city', label: 'City', autocomplete: 'address-level2', maxlength: 100, required: true },
+] as const;
+---
+<dialog aria-labelledby="audit-title" data-audit-popup>
+  <div class="box">
+    <button class="close" type="button" aria-label="Close" data-close>
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M1 1l24 24M25 1L1 25" stroke="currentColor" stroke-width="2.2" /></svg>
+    </button>
+    <h2 id="audit-title">Get Free Brand Audit Now!</h2>
+    <p>Fill out our form below or <a href={`mailto:${contact.email}`}>send us an email</a>.</p>
+    <form name="brand-audit" method="post" action={contact.formEndpoint || undefined} data-form data-email={contact.email}>
+      <div class="fields">
+        {fields.map(({ label, ...input }) => (
+          <label><span>{label}{'required' in input && ' *'}</span><input {...{ type: "text", ...input }} /></label>
+        ))}
+      </div>
+      {/* People never see this field; only spam bots fill it in. */}
+      <input class="trap" type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <Button type="submit">Submit</Button>
+      <p class="status" role="status"></p>
+    </form>
+  </div>
+</dialog>
+
+<style>
+  dialog {
+    width: min(726px, 100% - 32px); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow-y: auto; overscroll-behavior: contain;
+    color: var(--black); background: rgb(255 245 240); border: 0;
+  }
+  dialog::backdrop { background: rgb(0 0 0 / 0.42); }
+  /* The page behind stays still, without jumping sideways on computers that always show a scroll bar. */
+  :global(html:has(dialog[open])) { overflow: hidden; scrollbar-gutter: stable; }
+  dialog[open], dialog[open]::backdrop { animation: appear 0.3s; }
+  @keyframes appear { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { dialog[open], dialog[open]::backdrop { animation: none; } }
+
+  .box { position: relative; padding: 48px 65px 40px 63px; }
+  .close { position: absolute; right: 40px; top: 48px; display: grid; place-items: center; width: 46px; height: 46px; transition: transform 0.3s; }
+  .close:hover { transform: rotate(90deg); }
+  .close svg { width: 26px; }
+  h2 { padding-right: 60px; font: 400 30px/42px var(--font-display); font-stretch: 122.8%; }
+  p { margin-top: 6px; font: 16px/22px var(--font-body); }
+  p a, .status :global(a) { text-decoration: underline; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0 26px; }
+  label span { display: block; font-size: 14px; line-height: 14px; }
+  input {
+    display: block; width: 100%; height: 53px; margin: 10px 0 0; padding: 3px 16px;
+    font: 400 16px/22px var(--font-body); color: var(--black); background: var(--cream);
+    border: 1px solid var(--black); border-radius: 10px; appearance: none;
+  }
+  input:hover { box-shadow: inset 0 0 0 1px var(--black); }
+  input:focus { box-shadow: inset 0 0 0 2px var(--black); outline: none; }
+  form { position: relative; --button-w: 100%; --button-h: 52px; }
+  form :global(button:disabled) { cursor: progress; opacity: 0.6; }
+  .trap { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; margin: 0; padding: 0; opacity: 0; pointer-events: none; }
+  .status { min-height: 22px; margin-top: 12px; text-align: center; }
+
+  @media (max-width: 599px) {
+    dialog { width: calc(304 * var(--u)); }
+    .box { padding: calc(40 * var(--u)) calc(23 * var(--u)) calc(16 * var(--u)); }
+    .close { right: calc(20 * var(--u)); top: calc(34 * var(--u)); }
+    h2 { max-width: calc(170 * var(--u)); padding: 0; font-size: calc(16 * var(--u)); line-height: calc(20 * var(--u)); }
+    p { max-width: calc(170 * var(--u)); margin-top: calc(8 * var(--u)); font-size: calc(13 * var(--u)); line-height: calc(18.2 * var(--u)); }
+    .fields { grid-template-columns: 1fr; gap: calc(14 * var(--u)); margin: calc(16 * var(--u)) 0 calc(20 * var(--u)); }
+    label span { font-size: calc(14 * var(--u)); line-height: calc(14 * var(--u)); }
+    /* iPhones zoom in on fields with text smaller than 16px. */
+    input { height: calc(32 * var(--u)); margin-top: calc(7 * var(--u)); padding-inline: calc(10 * var(--u)); font-size: max(16px, 14 * var(--u)); }
+    form { --button-h: calc(42 * var(--u)); --button-font: calc(15.87 * var(--u)); }
+    .status { max-width: none; min-height: calc(18 * var(--u)); }
+  }
+</style>
+
+<script>
+  import '../../scripts/forms';
+  const popup = document.querySelector<HTMLDialogElement>('[data-audit-popup]')!;
+  document.querySelectorAll('[data-audit]').forEach((button) => button.addEventListener('click', () => popup.showModal()));
+  popup.querySelector('[data-close]')!.addEventListener('click', () => popup.close());
+  // A click beside the box lands on the dialog itself. Only when it also started there, so selecting text can't close it.
+  let outside = false;
+  popup.addEventListener('pointerdown', (e) => { outside = e.target === popup; });
+  popup.addEventListener('click', (e) => { if (outside && e.target === popup) popup.close(); });
+</script>

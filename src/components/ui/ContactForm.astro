@@ -1,0 +1,90 @@
+---
+import { contact } from '../../data/site';
+import Button from './Button.astro';
+/**
+ * The contact form with its intro line. Entries go to contact.formEndpoint in data/site.ts.
+ *   variant  centered (About page), or left: Poppins labels with the button on the left (Contact page)
+ */
+interface Props { variant?: 'centered' | 'left' }
+const { variant = 'centered' } = Astro.props;
+const fields = [
+  { name: 'first-name', label: 'First Name', autocomplete: 'given-name', maxlength: 100 },
+  { name: 'last-name', label: 'Last Name', autocomplete: 'family-name', maxlength: 100 },
+  { name: 'email', label: 'Email', type: 'email', autocomplete: 'email', maxlength: 250, required: true, pattern: '.+@.+\\.[a-zA-Z]{2,63}', title: 'name@example.com' },
+  { name: 'phone', label: 'Phone', type: 'tel', autocomplete: 'tel', maxlength: 50 },
+] as const;
+---
+<form class={variant} name="contact" method="post" action={contact.formEndpoint || undefined} data-form data-email={contact.email}>
+  <p class="intro">Drop us a line with any questions, inquiries or business proposals</p>
+  <div class="fields">
+    {fields.map(({ label, ...input }) => (
+      <label><span>{label}{'required' in input && ' *'}</span><input {...{ type: "text", ...input }} /></label>
+    ))}
+    <label class="message"><span>Leave us a message...</span><textarea name="message" maxlength="5000"></textarea></label>
+  </div>
+  {/* People never see this field; only spam bots fill it in. */}
+  <input class="trap" type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <div class="submit"><Button type="submit">Submit</Button></div>
+  <p class="status" role="status"></p>
+</form>
+
+<style>
+  form { position: relative; width: min(876px, 100%); margin: 0 auto; }
+  .intro { max-width: 646px; margin: 0 auto; font-size: 30px; line-height: 42px; text-align: center; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 27px 16px; margin-top: 34px; }
+  label { display: block; }
+  label span { display: block; padding-left: 1px; font-size: 14px; line-height: 14px; }
+  .message { grid-column: 1 / -1; margin-top: 7px; }
+  input, textarea {
+    display: block; width: 100%; margin: 10px 0 0; padding: 3px 3px 3px 24px;
+    font: 400 17px/23.8px var(--font-body); color: var(--black); background: var(--cream);
+    border: 1px solid var(--black); border-radius: 10px; appearance: none;
+  }
+  input { height: 49px; }
+  textarea { height: 126px; min-height: 126px; padding: 12px 10px 3px 24px; resize: vertical; }
+  /* The border thickens on hover and while typing, without moving anything. */
+  input:hover, textarea:hover { box-shadow: inset 0 0 0 1px var(--black); }
+  input:focus, textarea:focus { box-shadow: inset 0 0 0 2px var(--black); outline: none; }
+  .trap { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; margin: 0; padding: 0; opacity: 0; pointer-events: none; }
+  .submit { --button-w: 278px; --button-h: 52px; margin-top: 32px; text-align: center; }
+  .submit :global(button) { vertical-align: top; }
+  .submit :global(button:disabled) { cursor: progress; opacity: 0.6; }
+  .status { min-height: 24px; margin-top: 11px; font-size: 17px; line-height: 24px; text-align: center; }
+  .status :global(a) { text-decoration: underline; }
+
+  .left .intro { max-width: 580px; font: 400 25px/35.5px var(--font-nav); }
+  .left .fields { margin-top: 35px; }
+  .left label span { font-family: var(--font-nav); }
+  .left .submit { margin-top: 28px; text-align: left; }
+  @media (min-width: 600px) {
+    /* The message shows beside the button, so nothing below moves. */
+    .left .status { position: absolute; left: 298px; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; height: 52px; margin: 0; }
+    .left .status:has(a) { display: block; height: auto; min-height: 48px; }
+  }
+
+  @media (max-width: 1023px) {
+    .intro { font-size: 26px; line-height: 36px; text-wrap: balance; }
+  }
+
+  @media (max-width: 599px) {
+    form { width: calc(260 * var(--u)); }
+    .intro { font-size: calc(15 * var(--u)); line-height: calc(21 * var(--u)); }
+    .fields { grid-template-columns: 1fr; gap: calc(23 * var(--u)); margin-top: calc(34 * var(--u)); }
+    label span { padding: 0; font-size: calc(16 * var(--u)); line-height: calc(16 * var(--u)); text-align: center; }
+    .message { margin-top: 0; }
+    .message span { font-size: calc(14 * var(--u)); line-height: calc(14 * var(--u)); }
+    /* iPhones zoom in on fields with text smaller than 16px. */
+    input, textarea { margin-top: calc(10 * var(--u)); padding: 3px; font-size: max(16px, 14 * var(--u)); line-height: 1.4; text-align: center; }
+    input { height: calc(39 * var(--u)); }
+    textarea { height: calc(59 * var(--u)); min-height: calc(59 * var(--u)); padding: calc(12 * var(--u)) calc(10 * var(--u)) 3px; }
+    .submit { --button-w: calc(160 * var(--u)); --button-h: calc(42 * var(--u)); --button-font: calc(13.87 * var(--u)); margin-top: calc(31 * var(--u)); }
+    .left .intro { max-width: calc(240 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(20.3 * var(--u)); }
+    .left .fields { margin-top: calc(35.6 * var(--u)); }
+    .left label span { font-size: calc(16 * var(--u)); line-height: calc(16 * var(--u)); text-align: left; }
+    .left input, .left textarea { padding-left: calc(24 * var(--u)); text-align: left; }
+    .left .submit { margin-top: calc(29 * var(--u)); }
+    .status { min-height: calc(20 * var(--u)); margin-top: calc(25 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); }
+  }
+</style>
+
+<script>import '../../scripts/forms';</script>

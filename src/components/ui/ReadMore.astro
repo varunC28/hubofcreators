@@ -1,0 +1,43 @@
+---
+/**
+ * Text cut to a few lines with a Read more / Read less button.
+ * The button only shows when something is actually cut off.
+ */
+interface Props { text: string; lines?: number; label: string }
+const { text, lines = 3, label } = Astro.props;
+---
+<read-more style={`--lines: ${lines}`}>
+  <p>{text}</p>
+  <button type="button" aria-expanded="false" hidden><span>Read more</span><span class="sr"> about {label}</span></button>
+</read-more>
+
+<style>
+  read-more { display: block; font: 400 14px/21px var(--font-nav); color: #fff; }
+  p { white-space: pre-line; }
+  :global(.js) read-more:not(.open) p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines); overflow: hidden; }
+  button { margin-top: 10px; color: rgb(255 255 255 / 0.7); }
+
+  @media (max-width: 599px) {
+    read-more { font-size: calc(14 * var(--u)); line-height: calc(21 * var(--u)); }
+    button { margin-top: calc(10 * var(--u)); }
+  }
+</style>
+
+<script>
+  class ReadMore extends HTMLElement {
+    connectedCallback() {
+      const text = this.querySelector('p')!;
+      const button = this.querySelector('button')!;
+      const label = button.querySelector('span')!;
+      new ResizeObserver(() => {
+        if (!this.classList.contains('open')) button.hidden = text.scrollHeight <= text.clientHeight + 1;
+      }).observe(text);
+      button.addEventListener('click', () => {
+        const open = this.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(open));
+        label.textContent = open ? 'Read less' : 'Read more';
+      });
+    }
+  }
+  customElements.define('read-more', ReadMore);
+</script>

@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import chart from '../../assets/home/icon-chart.png';
+import search from '../../assets/home/icon-search.png';
+import poster from '../../assets/home/hero-poster.webp';
+import video from '../../assets/home/hero.mp4';
+import Button from '../ui/Button.astro';
+import VideoBackground from '../ui/VideoBackground.astro';
+---
+<section>
+  <VideoBackground src={video} poster={poster.src} opacity={0.38} />
+  <div class="inner">
+    <h1><span>People expect more of</span> <span>Brands than ever before!</span> <span>So let us make you one!</span></h1>
+    <p>Bringing creativity to life!</p>
+    {/* Opens the same popup form as the header button; the popup is not built yet. */}
+    <div class="cta"><Button data-audit>Get a free Brand Consultation!</Button></div>
+    <div class="icon chart" data-animate="reveal-right"><Image src={chart} width={280} alt="" loading="eager" decoding="auto" /></div>
+    <div class="icon search" data-animate="reveal-right"><Image src={search} width={308} alt="" loading="eager" decoding="auto" /></div>
+  </div>
+</section>
+
+<style>
+  section { position: relative; height: 830px; background: var(--cream); overflow: hidden; }
+  .inner { position: relative; width: min(980px, 100% - 48px); margin: 0 auto; padding-top: 217px; text-align: center; }
+  h1 { font: 600 50px/62px var(--font-display); font-stretch: 119%; }
+  h1 span { display: block; white-space: nowrap; }
+  p { margin-top: 18px; font-size: 30px; line-height: 31px; }
+  .cta { --button-w: 309px; --button-h: 50px; margin-top: 21px; }
+  .icon { position: absolute; }
+  .icon :global(img) { width: 100%; height: auto; }
+  .chart { right: 39px; top: 194px; width: 70px; }
+  .search { left: 72px; top: 414px; width: 77px; }
+
+  @media (max-width: 1023px) {
+    section { height: 640px; }
+    .inner { padding-top: 160px; }
+    h1 { font-size: 5vw; line-height: 1.24; }
+    .chart { right: 0; top: 110px; }
+    .search { left: 0; top: 380px; }
+  }
+
+  @media (max-width: 599px) {
+    section { height: calc(314 * var(--u)); }
+    .inner { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: calc(320 * var(--u)); padding-top: calc(52 * var(--u)); }
+    p { order: -1; margin: 0; font-size: calc(15 * var(--u)); line-height: calc(15 * var(--u)); }
+    h1 { width: calc(236 * var(--u)); margin-top: calc(10 * var(--u)); font-size: calc(20 * var(--u)); line-height: calc(25 * var(--u)); }
+    h1 span { display: inline; white-space: normal; }
+    .cta { --button-w: calc(205 * var(--u)); --button-h: calc(42 * var(--u)); --button-font: calc(12.9 * var(--u)); margin-top: calc(17 * var(--u)); }
+    .chart { left: calc(9 * var(--u)); right: auto; top: calc(145 * var(--u)); width: calc(38 * var(--u)); }
+    .search { left: auto; right: calc(10 * var(--u)); top: calc(42 * var(--u)); width: calc(40 * var(--u)); }
+  }
+</style>

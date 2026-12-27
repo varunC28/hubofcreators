@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import profile from '../../../assets/case-studies/ananta/instagram.jpg';
+import { results } from '../../../data/ananta';
+---
+<section>
+  <h2>Results & Impact</h2>
+  <div class="inner">
+    <Image src={profile} alt="Ananta Hotels and Resorts on Instagram: 2,084 posts and 74.9K followers" widths={[286, 414]} sizes="(max-width: 599px) 63vw, 286px" quality={90} />
+    <ul>{results.map(({ number, text }) => <li><strong>{number}</strong><p>{text}</p></li>)}</ul>
+  </div>
+</section>
+
+<style>
+  section { padding: 69px 32px 120px; background: var(--cream); }
+  h2 { font: 700 35px/49px var(--font-display); font-stretch: 121%; text-align: center; }
+  .inner { display: flex; justify-content: center; align-items: center; gap: 110px; margin-top: 84px; }
+  .inner > :global(img) { width: 286px; height: auto; }
+  ul { display: grid; gap: 47px; width: 250px; }
+  li { text-align: center; }
+  strong { display: block; font: 600 55px/66px var(--font-display); font-stretch: 120.5%; }
+  p { font: 17px/23.8px var(--font-body); }
+
+  @media (max-width: 1023px) {
+    section { padding: 64px 32px 72px; }
+    h2 { font-size: 28px; line-height: 38px; }
+    .inner { gap: 64px; margin-top: 48px; }
+  }
+
+  @media (max-width: 599px) {
+    section { padding: calc(27 * var(--u)) calc(20 * var(--u)) calc(30 * var(--u)); }
+    h2 { font-size: calc(22 * var(--u)); line-height: calc(30.8 * var(--u)); }
+    .inner { flex-direction: column; gap: calc(22 * var(--u)); margin-top: calc(10 * var(--u)); }
+    .inner > :global(img) { width: calc(200 * var(--u)); }
+    ul { gap: calc(20 * var(--u)); width: 100%; }
+    strong { font-size: calc(35 * var(--u)); line-height: calc(42 * var(--u)); }
+    p { font-size: calc(17 * var(--u)); line-height: calc(23.8 * var(--u)); }
+  }
+</style>

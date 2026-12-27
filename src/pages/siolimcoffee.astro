@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/case-studies/Banner.astro';
+import TextMedia from '../components/case-studies/TextMedia.astro';
+import ReelGrid from '../components/case-studies/ReelGrid.astro';
+import Merchandise from '../components/case-studies/siolim/Merchandise.astro';
+import Results from '../components/case-studies/siolim/Results.astro';
+import VideoPlayer from '../components/ui/VideoPlayer.astro';
+import { launchVideo, reels } from '../data/siolim';
+import banner from '../assets/case-studies/siolim/banner.jpg';
+import story from '../assets/case-studies/siolim/brand-story.jpg';
+---
+<Base title="Siolim coffee | HOC" solidHeader>
+  <Banner title="Siolim Specialty Coffee Roasters" picture={banner} alt="A barista working behind the rough stone counter of Siolim's coffee bar" />
+  <TextMedia title="Brand Story & what we do" picture={story} alt="Illustration of a wooden Siolim sign, seraphic experiences, on a tree full of green leaves" width={469} reverse>
+    <p>Siolim started as a co-working space in a calm and cozy space, then it turned into a cafe. As the cafe grew, Siolim started with their coffee roastery and became the first coffee roastery in Indore. Today Siolim is a renowned coffee brand of the country, they have done collaborations with brands like Mokobara, Ratnagiri estate, One half coffee roasters and many more and we have been working with Siolim from day one. We have helped them grow as a coffee brand across the country and even beyond that.</p>
+  </TextMedia>
+  <div class="reels">
+    <ReelGrid text="The ideology behind each shoot, packaging, or merch is to highlight the story behind each product, the effort put into it and what emotion it holds. At Siolim, we believe in not selling the product or bringing in footfall but we believe in selling an experience to each and every customer." items={reels} />
+  </div>
+  <TextMedia title="Content Creation: Merchandising" large width={564} ratio="564 / 362">
+    <p>The ideology behind each shoot, packaging or merch is to highlight the story behind each product, the effort put into it and what emotion it holds. At Siolim, we believe in not selling the product or bringing in footfall but we believe in selling an experience to each and every customer.</p>
+    <Merchandise slot="media" />
+  </TextMedia>
+  <Results />
+  <TextMedia title="Product Launch Campaigns" light large width={300} ratio="300 / 520" textEffect="unmask-right" mediaEffect="expand-in">
+    <p>One of the coffee launches we did for them was one of the most exclusive coffees of the world from Panama called Geisha. It was a limited coffee drop with only 50 boxes available. It was priced at 4200 Rs. per box containing 6 vials of coffee of 3 different notes. The coffee was sold out within the 15 minutes of launching because of the FOMO we created through social media.</p>
+    <VideoPlayer slot="media" {...launchVideo} manual />
+  </TextMedia>
+</Base>
+
+<style>
+  /* The poster is full of text, so show all of it. */
+  .reels :global(li img) { object-fit: contain; background: #fff; }
+</style>

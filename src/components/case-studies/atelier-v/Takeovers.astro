@@ -1,0 +1,45 @@
+---
+/** A centred title and text over one wide film, which slowly zooms in while the page scrolls (not on phones). */
+import VideoPlayer from '../../ui/VideoPlayer.astro';
+import { takeoverVideo } from '../../../data/atelier-v';
+---
+<section>
+  <h2>Bar Takeovers</h2>
+  <p>Atelier V has been doing international bar takeovers for a while now, it started with Stir bar from Vietnam and from then we have done 4 international bar takeovers and we have made sure we build up the hype in Indore and bring in people to taste the international flavors</p>
+  <div class="takeover-film"><VideoPlayer {...takeoverVideo} /></div>
+</section>
+
+<style>
+  section { padding: 59px 32px 58px; background: var(--black); color: var(--cream); }
+  h2 { font: 700 35px/49px var(--font-display); font-stretch: 121%; text-align: center; }
+  p { max-width: 854px; margin: 19px auto 0; font: 20px/28px var(--font-body); color: rgb(204 202 198); text-align: center; }
+  /* isolation: Safari otherwise forgets the round corners while the film zooms. */
+  .takeover-film { isolation: isolate; max-width: 1101px; aspect-ratio: 1101 / 629; margin: 24px auto 0; }
+
+  @media (max-width: 1023px) {
+    h2 { font-size: 28px; line-height: 38px; }
+    p { font-size: 17px; line-height: 24px; text-wrap: balance; }
+  }
+
+  @media (max-width: 599px) {
+    section { padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(37 * var(--u)); }
+    h2 { font-size: calc(23 * var(--u)); line-height: calc(32.2 * var(--u)); }
+    p { margin-top: calc(11 * var(--u)); font-size: calc(15 * var(--u)); line-height: calc(21 * var(--u)); text-wrap: wrap; }
+    .takeover-film { aspect-ratio: 280 / 173; margin-top: calc(10 * var(--u)); --video-radius: calc(10 * var(--u)); }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.matchMedia().add('(min-width: 600px) and (prefers-reduced-motion: no-preference)', () => {
+    const film = document.querySelector('.takeover-film')!;
+    gsap.fromTo(film.querySelector('video'), { scale: 1 }, {
+      // Comes nearer at a steady pace, so it grows faster towards the end.
+      scale: 1 / 0.76, ease: (p) => (0.76 * p) / (1 - 0.24 * p),
+      scrollTrigger: { trigger: film, start: 'top bottom', end: 'bottom top', scrub: true },
+    });
+  });
+</script>

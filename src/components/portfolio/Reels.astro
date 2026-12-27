@@ -1,0 +1,19 @@
+---
+import VideoPlayer from '../ui/VideoPlayer.astro';
+import { reels } from '../../data/reels';
+---
+<ul>
+  {reels.map((reel) => <li><VideoPlayer {...reel} /></li>)}
+</ul>
+
+<style>
+  ul { --video-radius: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 283px)); justify-content: space-between; gap: 66px 32px; padding: 65px 58px; }
+  li { aspect-ratio: 283 / 434; }
+
+  @media (max-width: 1023px) { ul { gap: 32px; padding: 32px; } }
+  @media (max-width: 767px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 24px; } }
+  @media (max-width: 599px) {
+    ul { grid-template-columns: calc(280 * var(--u)); justify-content: center; gap: calc(10.4 * var(--u)); padding: calc(13 * var(--u)) 0; }
+    li { aspect-ratio: 280 / 429; }
+  }
+</style>

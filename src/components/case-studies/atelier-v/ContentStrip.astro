@@ -1,0 +1,148 @@
+---
+/**
+ * Pictures in one row that moves on by a picture every three seconds, round and round.
+ * It can also be swiped or scrolled, and a click opens the picture large. It waits while someone
+ * points at it, uses the keyboard in it or has just touched it, and never moves by itself for
+ * visitors who prefer less motion.
+ */
+import { getImage, Image } from 'astro:assets';
+import { content } from '../../../data/atelier-v';
+const pictures = await Promise.all(content.map(async ({ image, alt }) => ({ image, alt, large: (await getImage({ src: image, width: Math.min(image.width, 1800), quality: 82 })).src })));
+---
+<section>
+  <h2>Content Creation</h2>
+  <content-strip>
+    <div class="row" role="region" aria-label="Pictures made for Atelier V">
+      {/* The second list is a copy, so the row can go round without a jump. */}
+      {[false, true].map((copy) => (
+        <ul aria-hidden={copy ? 'true' : undefined}>
+          {pictures.map(({ image, alt, large }, i) => (
+            <li style={`--shape: ${image.width / image.height}`}>
+              <button type="button" data-picture={i} data-large={large} tabindex={copy ? -1 : undefined} aria-label={`Open picture: ${alt}`}>
+                <Image src={image} alt={copy ? '' : alt} height={337} width={Math.round((337 * image.width) / image.height)} densities={[1, 2]} quality={82} loading="lazy" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+    <dialog aria-label="Picture">
+      <img alt="" />
+      <button type="button" class="close" aria-label="Close"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 2l22 22M24 2L2 24" /></svg></button>
+      <button type="button" class="previous" aria-label="Previous picture"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M18 2 7 13l11 11" /></svg></button>
+      <button type="button" class="next" aria-label="Next picture"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="m8 2 11 11L8 24" /></svg></button>
+    </dialog>
+  </content-strip>
+</section>
+
+<style>
+  section { padding: 124px 32px 91px; background: var(--cream); }
+  h2, content-strip { display: block; max-width: 1080px; margin: 0 auto; }
+  h2 { font: 700 35px/49px var(--font-display); font-stretch: 121%; }
+  .row { --gap: 8px; --height: 337px; position: relative; display: flex; gap: var(--gap); margin-top: 45px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .row::-webkit-scrollbar { display: none; }
+  ul { flex: none; display: flex; gap: var(--gap); }
+  li { flex: none; width: calc(var(--height) * var(--shape)); height: var(--height); background: rgb(0 0 0 / 0.06); }
+  li button { display: block; width: 100%; height: 100%; }
+  li button:focus-visible { outline-offset: -4px; outline-width: 4px; }
+  li :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  dialog { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 64px 88px; background: var(--cream); color: var(--black); border: 0; }
+  dialog[open] { display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  dialog > img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+  dialog button { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; }
+  dialog svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .close { top: 24px; right: 24px; }
+  .previous { left: 20px; top: calc(50% - 24px); }
+  .next { right: 20px; top: calc(50% - 24px); }
+
+  @media (max-width: 1023px) {
+    section { padding-block: 80px; }
+    h2 { font-size: 28px; line-height: 38px; }
+    .row { --height: 280px; margin-top: 28px; }
+  }
+
+  @media (max-width: 599px) {
+    section { padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u)); }
+    h2 { font-size: calc(22 * var(--u)); line-height: calc(30.8 * var(--u)); }
+    .row { --height: calc(107 * var(--u)); margin-top: calc(20 * var(--u)); }
+    dialog { padding: 76px 12px; }
+    .close { top: 14px; right: 12px; }
+    .previous, .next { top: auto; bottom: 14px; }
+    .previous { left: calc(50% - 60px); }
+    .next { right: calc(50% - 60px); }
+  }
+
+  /* Nothing goes round, so the copy isn't needed. */
+  @media (prefers-reduced-motion: reduce) { ul[aria-hidden='true'] { display: none; } }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  class ContentStrip extends HTMLElement {
+    connectedCallback() {
+      const row = this.querySelector<HTMLElement>('.row')!;
+      const [list, copy] = row.querySelectorAll('ul');
+      const dialog = this.querySelector('dialog')!;
+      const buttons = [...list.querySelectorAll('button')];
+
+      // Pictures load a little before they come into the row, so none slides in empty.
+      const soon = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.querySelector('img')!.loading = 'eager';
+        soon.unobserve(target);
+      }), { root: row, rootMargin: '0px 900px' });
+      const near = new IntersectionObserver(([{ isIntersecting }]) => {
+        if (!isIntersecting) return;
+        row.querySelectorAll('li').forEach((item) => soon.observe(item));
+        near.disconnect();
+      }, { rootMargin: '600px' });
+      near.observe(row);
+
+      let onScreen = false;
+      new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; }, { threshold: 0.3 }).observe(row);
+      let handled = 0; // when a visitor last moved the row
+      let step: gsap.core.Tween | undefined;
+      const hands = () => { handled = Date.now(); step?.kill(); };
+      ['wheel', 'touchstart', 'touchmove', 'keydown'].forEach((name) => row.addEventListener(name, hands, { passive: true }));
+
+      const waiting = () => !onScreen || document.hidden || dialog.open || Date.now() - handled < 5000
+        || row.querySelector(':focus-visible') || (matchMedia('(hover: hover)').matches && row.matches(':hover'));
+      const move = () => {
+        if (waiting()) return;
+        const round = copy.offsetLeft - list.offsetLeft;
+        if (row.scrollLeft >= round - 1) row.scrollLeft -= round;
+        const next = [...row.querySelectorAll('li')].find((item) => item.offsetLeft > row.scrollLeft + 4);
+        if (next) step = gsap.to(row, { scrollLeft: next.offsetLeft, duration: 0.8, ease: 'power2.inOut' });
+      };
+      gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+        const timer = setInterval(move, 3000);
+        return () => { clearInterval(timer); step?.kill(); };
+      });
+
+      let shown = 0;
+      const show = (index: number) => {
+        shown = (index + buttons.length) % buttons.length;
+        const picture = dialog.querySelector('img')!;
+        picture.src = buttons[shown].dataset.large!;
+        picture.alt = buttons[shown].querySelector('img')!.alt;
+      };
+      row.addEventListener('click', ({ target }) => {
+        const button = (target as Element).closest<HTMLElement>('[data-picture]');
+        if (!button) return;
+        show(Number(button.dataset.picture));
+        dialog.showModal();
+      });
+      dialog.querySelector('.previous')!.addEventListener('click', () => show(shown - 1));
+      dialog.querySelector('.next')!.addEventListener('click', () => show(shown + 1));
+      dialog.addEventListener('keydown', ({ key }) => {
+        if (key === 'ArrowLeft') show(shown - 1);
+        if (key === 'ArrowRight') show(shown + 1);
+      });
+      // The close button, or a click beside the picture.
+      dialog.addEventListener('click', ({ target }) => { if (target === dialog || (target as Element).closest('.close')) dialog.close(); });
+    }
+  }
+  customElements.define('content-strip', ContentStrip);
+</script>

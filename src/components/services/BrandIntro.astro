@@ -1,0 +1,33 @@
+---
+/** Dark section of the Logos, Brand Book and Packaging page: title and texts over a video that also runs behind the example cards (put those between the tags). */
+import poster from '../../assets/logos-brandbook-packaging/background-poster.webp';
+import video from '../../assets/logos-brandbook-packaging/background.mp4';
+import VideoBackground from '../ui/VideoBackground.astro';
+import IntroText from './IntroText.astro';
+---
+<section>
+  <VideoBackground src={video} poster={poster.src} opacity={0.4} />
+  <div class="inner">
+    <IntroText title="Logos | Brand Book | Packaging" lead="Here are some of the examples for the Brandbooks we have recently created:" leadIs="h2" leadWidth={765}>
+      <p>A logo represents the entire brand with only one symbol, typography or abstract art. A logo is the most important aspect of branding and creating a logo for a brand is the most important step in branding and marketing. Creating a logo and a brand book is like giving a personality to the brand, bringing it to life.</p>
+      <p>We at HoC treat a brand like a person, a person who is trying to evolve and grow. With this mindset we plan the entire brand book and the logo which really capture the essence of the entire brand. Every brand book has a personality of its own which helps the brand to move forward in a particular direction.</p>
+    </IntroText>
+    <slot />
+  </div>
+</section>
+
+<style>
+  section { position: relative; isolation: isolate; background: var(--black); color: var(--cream); overflow: hidden; }
+  section > :global(video) { z-index: -1; }
+  .inner { --text-gap: 39.8px; --lead-gap: 49.4px; width: min(1055px, 100% - 64px); margin: 0 auto; padding: 138px 0 141px; }
+
+  @media (max-width: 1023px) { .inner { --text-gap: 24px; --lead-gap: 40px; padding: 80px 0 96px; } }
+
+  @media (max-width: 599px) {
+    .inner {
+      --text-gap: calc(10 * var(--u)); --text: calc(14 * var(--u)); --text-line: calc(19.6 * var(--u));
+      --lead-gap: calc(22 * var(--u)); --lead: calc(17 * var(--u)); --lead-line: calc(20 * var(--u));
+      width: calc(280 * var(--u)); padding: calc(20 * var(--u)) 0 calc(105 * var(--u));
+    }
+  }
+</style>

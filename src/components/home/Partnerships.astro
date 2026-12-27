@@ -1,0 +1,30 @@
+---
+import { partners } from '../../data/logos';
+import LogoStrip from '../ui/LogoStrip.astro';
+---
+<section>
+  <div data-animate="slide-up"><h2>Our Partnerships</h2></div>
+  <p>We collaborate with trusted platforms and technologies to deliver efficient workflows, creative excellence, and scalable digital solutions.</p>
+  <div class="logos"><LogoStrip logos={partners} /></div>
+</section>
+
+<style>
+  section { padding: 33px 0 165px; background: #fff; }
+  h2 { font: 700 54px/56px var(--font-display); font-stretch: 122%; text-align: center; }
+  p { width: min(616px, 100% - 48px); margin: 64px auto 0; font-size: 18px; line-height: 19px; color: var(--grey); text-align: center; }
+  .logos { width: min(985px, 100% - 48px); margin: 66px auto 0; }
+
+  @media (max-width: 1023px) {
+    section { padding: 0 0 100px; }
+    h2 { font-size: 42px; line-height: 44px; }
+    p { margin-top: 32px; line-height: 23px; }
+    .logos { margin-top: 44px; }
+  }
+
+  @media (max-width: 599px) {
+    section { padding: calc(51 * var(--u)) 0 calc(140 * var(--u)); }
+    h2 { font-size: calc(27 * var(--u)); line-height: calc(28 * var(--u)); }
+    p { width: calc(270 * var(--u)); margin-top: calc(29 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(14 * var(--u)); }
+    .logos { width: calc(300 * var(--u)); margin-top: calc(29 * var(--u)); }
+  }
+</style>

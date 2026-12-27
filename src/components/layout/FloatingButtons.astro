@@ -1,0 +1,69 @@
+---
+/** "Let's Chat!" with the ways to reach us, and on phones an arrow back to the top. */
+import { offices } from '../../data/offices';
+import { contact } from '../../data/site';
+const phones = [...new Map(offices.map(({ phone, country }) => [phone, country]))];
+---
+<div class="chat" data-chat>
+  <div class="panel" id="chat-panel" hidden>
+    <h2>Let's Chat!</h2>
+    <ul>
+      {phones.map(([phone]) => {
+        const countries = offices.filter((o) => o.phone === phone).map((o) => o.country).join(' & ');
+        return <li><a href={`tel:${phone.replaceAll(' ', '')}`}><span>Call {countries}</span>{phone}</a></li>;
+      })}
+      <li><a href={`mailto:${contact.email}`}><span>Email</span>{contact.email}</a></li>
+      <li><a href="/contact-us"><span>Write to us</span>Contact form</a></li>
+    </ul>
+  </div>
+  <button class="open" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Let's Chat!">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1a11 11 0 1 1-4.6 21L1.6 23l1-5.4A11 11 0 0 1 12 1zM7.5 8.5v2h9v-2zm0 4.5v2h9v-2z" fill-rule="evenodd" /></svg>
+    <span>Let's Chat!</span>
+  </button>
+</div>
+<button class="top" type="button" aria-label="Back to top" data-top>
+  <svg viewBox="0 0 26 16" aria-hidden="true"><path d="M2.5 13.5L13 3l10.5 10.5" fill="none" stroke="currentColor" stroke-width="4.5" /></svg>
+</button>
+
+<style>
+  .chat { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: grid; justify-items: end; gap: 12px; pointer-events: none; }
+  .chat > * { pointer-events: auto; }
+  .open, .top { color: var(--cream); background: var(--black); box-shadow: 0 0 0 1px rgb(255 252 248 / 0.25), 0 4px 14px rgb(0 0 0 / 0.2); transition: color 0.4s, background-color 0.4s, opacity 0.3s, visibility 0.3s; }
+  .open { display: flex; align-items: center; justify-content: center; gap: 11px; width: 200px; height: 56px; border-radius: 28px; font: 17px/24px var(--font-body); }
+  .open svg { width: 24px; }
+  .open:hover, .top:hover { color: var(--black); background: var(--lime); }
+  .panel { width: 270px; padding: 20px 22px 14px; color: var(--black); background: var(--cream); border: 1px solid var(--black); border-radius: 20px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.2); }
+  h2 { font: 700 18px/25px var(--font-display); font-stretch: 121%; }
+  ul { margin-top: 6px; }
+  li + li { border-top: 1px solid rgb(0 0 0 / 0.15); }
+  li a { display: block; padding: 10px 0; font: 16px/22px var(--font-body); overflow-wrap: anywhere; }
+  li a:hover { text-decoration: underline; }
+  li span { display: block; font-size: 13px; line-height: 17px; color: rgb(90 90 90); }
+  .top { position: fixed; right: calc(13 * var(--u)); bottom: calc(26 * var(--u)); z-index: 40; display: none; place-items: center; width: calc(50 * var(--u)); height: calc(50 * var(--u)); border-radius: 50%; }
+  .top svg { width: 50%; }
+  .top:not(.shown) { opacity: 0; visibility: hidden; }
+
+  @media (max-width: 599px) {
+    .chat { left: calc(16 * var(--u)); right: auto; bottom: calc(16 * var(--u)); justify-items: start; }
+    .open { width: calc(50 * var(--u)); height: calc(50 * var(--u)); border-radius: 50%; }
+    .open svg { width: 48%; }
+    .open span { display: none; }
+    .top { display: grid; bottom: calc(16 * var(--u)); }
+  }
+</style>
+
+<script>
+  const chat = document.querySelector<HTMLElement>('[data-chat]')!;
+  const button = chat.querySelector<HTMLButtonElement>('.open')!;
+  const panel = chat.querySelector<HTMLElement>('.panel')!;
+  const show = (open: boolean) => { panel.hidden = !open; button.setAttribute('aria-expanded', String(open)); };
+  button.addEventListener('click', () => show(panel.hidden));
+  addEventListener('click', (e) => { if (!chat.contains(e.target as Node)) show(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { show(false); button.focus(); } });
+
+  const top = document.querySelector<HTMLButtonElement>('[data-top]')!;
+  const onScroll = () => top.classList.toggle('shown', scrollY > innerHeight);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  top.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+</script>

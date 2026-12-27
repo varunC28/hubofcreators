@@ -1,0 +1,53 @@
+:root {
+  --cream: rgb(255 252 248);
+  --black: #000;
+  --grey: rgb(102 101 99);
+  --lime: rgb(206 242 97);
+  --blue: rgb(0 119 184);
+  --red: rgb(255 64 64);
+
+  /* The Wix site uses Grandis Extended (Bold for titles, Black for names).
+     Archivo at full width stands in until the licensed files are added. */
+  --font-display: 'Grandis Extended', 'Archivo Variable', sans-serif;
+  --font-body: 'Questrial', sans-serif;
+  --font-nav: 'Poppins', sans-serif;
+
+  --header-h: 84px;
+  /* Page width without the scroll bar; Base.astro sets the exact value. Use it in place of 100vw. */
+  --page: 100vw;
+  /* Phone sizes come from Wix's 320px canvas, which scales with the screen. */
+  --u: calc(min(var(--page), 480px) / 320);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--cream); color: var(--black); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+@media (max-width: 599px) {
+  :root { --header-h: calc(82 * var(--u)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+/* See scripts/animations.ts. */
+@media (min-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .js [data-animate='reveal-right'] { clip-path: polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%); }
+  .js [data-animate='unmask-down-wide'] > * { clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%); }
+  .js [data-animate='slide-up-wide'] > * { clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js :is([data-animate='float-in'], [data-animate='expand-in']) > * { opacity: 0; }
+  .js [data-animate='unmask-right'] > * { clip-path: polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%); }
+  .js [data-animate='unmask-up-slow'] > * { clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%); }
+}
+
+/* Text for screen readers and search engines only. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

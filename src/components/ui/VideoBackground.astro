@@ -1,0 +1,28 @@
+---
+/**
+ * Muted looping background video that fills its (positioned) parent.
+ * Phones and visitors with reduced motion get the poster only.
+ *   dots  covers the video with a fine dark mesh
+ *   lazy  for videos further down the page: downloads and plays only while on screen
+ */
+interface Props { src: string; poster: string; opacity?: number; dots?: boolean; lazy?: boolean }
+const { src, poster, opacity = 1, dots = false, lazy = false } = Astro.props;
+---
+<video poster={poster} style={{ opacity }} autoplay={!lazy} preload={lazy ? 'none' : undefined} data-lazy-video={lazy} muted loop playsinline disablepictureinpicture aria-hidden="true" tabindex="-1">
+  <source src={src} type="video/mp4" media="(min-width: 600px) and (prefers-reduced-motion: no-preference)" />
+</video>
+{dots && <div class="dots"></div>}
+
+<style>
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .dots {
+    --line: transparent 33.3%, rgb(0 0 0 / 0.35) 33.3% 66.6%, transparent 66.6%;
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, var(--line)) 0 0 / 3px 3px, linear-gradient(var(--line)) 0 0 / 3px 3px;
+  }
+</style>
+
+<script>
+  import { playOnScreen } from '../../scripts/play-on-screen';
+  playOnScreen(document.querySelectorAll<HTMLVideoElement>('[data-lazy-video]'));
+</script>

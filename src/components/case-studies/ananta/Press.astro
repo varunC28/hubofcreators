@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import bwHotelier from '../../../assets/case-studies/ananta/press-bw-hotelier.jpg';
+import elleDecor from '../../../assets/case-studies/ananta/press-elle-decor.jpg';
+const articles = [{ name: 'Elle Decor', image: elleDecor }, { name: 'BW Hotelier', image: bwHotelier }];
+---
+<section>
+  <h2>PR Articles</h2>
+  <p>Ananta group of hotels has been covered by a lot of magazines and newspapers. Some of them are</p>
+  <ul>
+    {articles.map(({ name, image }) => (
+      <li data-animate="expand-in">
+        <figure>
+          <Image src={image} alt={`${name} article about Ananta's Ajabgarh resort`} widths={[282, 564, 846]} sizes="(max-width: 599px) 63vw, 282px" quality={85} />
+          <figcaption>{name}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  section { padding: 51px 32px 120px; background: var(--black); color: var(--cream); overflow: clip; }
+  h2 { font: 700 30px/42px var(--font-display); font-stretch: 121%; text-align: center; }
+  p { max-width: 640px; margin: 9px auto 0; font: 20px/28px var(--font-body); color: rgb(204 202 198); text-align: center; text-wrap: balance; }
+  ul { display: flex; justify-content: center; gap: 148px; margin-top: 104px; }
+  li { width: 282px; }
+  figure { display: grid; margin: 0; }
+  figure > * { grid-area: 1 / 1; }
+  figure :global(img) { width: 100%; height: auto; }
+  figcaption { place-self: center; font: 600 20px/26px var(--font-display); font-stretch: 120.5%; letter-spacing: 2px; text-align: center; }
+
+  @media (max-width: 1023px) {
+    section { padding: 64px 32px 80px; }
+    p { font-size: 17px; line-height: 24px; }
+    ul { gap: 48px; margin-top: 48px; }
+  }
+
+  @media (max-width: 599px) {
+    section { padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(40 * var(--u)); }
+    h2 { font-size: calc(22 * var(--u)); line-height: calc(30.8 * var(--u)); text-align: left; }
+    p { margin-top: calc(9 * var(--u)); font-size: calc(15 * var(--u)); line-height: calc(21 * var(--u)); text-align: left; text-wrap: wrap; }
+    ul { flex-direction: column; align-items: center; gap: calc(20 * var(--u)); margin-top: calc(16 * var(--u)); }
+    li { width: calc(200 * var(--u)); }
+    figcaption { font-size: calc(17 * var(--u)); line-height: calc(24 * var(--u)); }
+  }
+</style>

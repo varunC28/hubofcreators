@@ -1,0 +1,36 @@
+---
+/** Top of every Services page: the title and a short text (put it between the tags) over the soft colour video. */
+import poster from '../../assets/home/hero-poster.webp';
+import video from '../../assets/home/hero.mp4';
+import VideoBackground from '../ui/VideoBackground.astro';
+
+interface Props { title: string }
+---
+<section>
+  <VideoBackground src={video} poster={poster.src} opacity={0.4} />
+  <div data-animate="slide-up-wide"><h1>{Astro.props.title}</h1></div>
+  <p><slot /></p>
+</section>
+
+<style>
+  /* On larger screens the banner starts behind the see-through header. */
+  section { position: relative; isolation: isolate; margin-top: calc(-1 * var(--header-h)); padding: calc(var(--header-h) + 92px) 32px 135px; text-align: center; overflow: hidden; }
+  section > :global(video) { z-index: -1; }
+  h1 { font: 600 50px/60px var(--font-display); font-stretch: 122.4%; }
+  p { max-width: 744px; margin: 18px auto 0; font: 20px/24px var(--font-body); }
+
+  @media (max-width: 1023px) {
+    section { padding-top: calc(var(--header-h) + 64px); padding-bottom: 96px; }
+    h1 { font-size: 44px; line-height: 54px; }
+    p { font-size: 18px; line-height: 24px; text-wrap: balance; }
+  }
+
+  /* Browsers only balance up to six lines; this keeps the last word from standing alone. */
+  @media (max-width: 767px) { p { text-wrap: pretty; } }
+
+  @media (max-width: 599px) {
+    section { margin-top: 0; padding: calc(32 * var(--u)) calc(20 * var(--u)) calc(40 * var(--u)); }
+    h1 { font-size: calc(22 * var(--u)); line-height: calc(26.4 * var(--u)); }
+    p { margin-top: calc(9.4 * var(--u)); text-wrap: wrap; font-size: calc(13 * var(--u)); line-height: calc(15.6 * var(--u)); }
+  }
+</style>

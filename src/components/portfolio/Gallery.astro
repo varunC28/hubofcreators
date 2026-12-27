@@ -1,0 +1,97 @@
+---
+/** The portfolio's tabs. To add one, write its component and add a line below. */
+import BrandBooks from './BrandBooks.astro';
+import Creatives from './Creatives.astro';
+import LandscapeVideos from './LandscapeVideos.astro';
+import Logos from './Logos.astro';
+import Menus from './Menus.astro';
+import Merchandise from './Merchandise.astro';
+import Packagings from './Packagings.astro';
+import Printables from './Printables.astro';
+import Reels from './Reels.astro';
+
+const tabs = [
+  { id: 'reels', label: 'Reels', Panel: Reels },
+  { id: 'logo', label: 'Logo', Panel: Logos },
+  { id: 'creatives', label: 'Creatives', Panel: Creatives },
+  { id: 'brandbook', label: 'Brandbook', Panel: BrandBooks },
+  { id: 'packagings', label: 'Packagings', Panel: Packagings },
+  { id: 'merchandise', label: 'Merchandise', Panel: Merchandise },
+  { id: 'menu', label: 'Menu', Panel: Menus },
+  { id: 'landscape-videos', label: 'Landscape Videos', Panel: LandscapeVideos },
+  { id: 'printables', label: 'Printables', Panel: Printables },
+];
+---
+<section>
+  <h1 class="sr">Portfolio</h1>
+  <tab-set>
+    <div class="tabs" role="tablist" aria-label="Portfolio">
+      {tabs.map(({ id, label }, i) => (
+        <button type="button" role="tab" id={`tab-${id}`} aria-controls={id} aria-selected={String(i === 0)} tabindex={i === 0 ? 0 : -1}>{label}</button>
+      ))}
+    </div>
+    {tabs.map(({ id, Panel }, i) => (
+      <div class="panel" role="tabpanel" id={id} aria-labelledby={`tab-${id}`} hidden={i !== 0}>
+        <Panel />
+      </div>
+    ))}
+  </tab-set>
+</section>
+
+<style>
+  section { padding: 93px 0 68px; background: #fff; }
+  tab-set { display: block; width: min(1148px, 100% - 48px); margin: 0 auto; }
+
+  /* All nine fit on one line from 1024px up; below that they wrap. */
+  .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px clamp(8px, (var(--page) - 980px) / 8, 28px); margin-bottom: 20px; }
+  .tabs button {
+    height: 36px; padding: 0 16px; font: 500 14px/18px 'DM Sans', sans-serif; white-space: nowrap;
+    background: rgb(255 255 255 / 0.32); border: 2px solid rgb(211 211 218); border-radius: 99px; transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .tabs button:hover { color: #fff; background: rgb(102 101 99); border-color: #fff; }
+  .tabs button[aria-selected='true'] { color: var(--black); background: rgb(206 242 97); border-color: rgb(206 242 97); }
+
+  .panel { border: 1px solid rgb(0 0 0 / 0.3); border-radius: 30px; animation: show 0.35s ease-out; }
+  @keyframes show { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
+
+  @media (max-width: 1023px) {
+    section { padding-top: 56px; }
+    .tabs { column-gap: 12px; }
+  }
+
+  @media (max-width: 599px) {
+    section { padding: calc(21 * var(--u)) 0 calc(10 * var(--u)); }
+    tab-set { width: calc(309 * var(--u)); }
+    .tabs { gap: calc(2 * var(--u)) calc(8 * var(--u)); margin-bottom: calc(23 * var(--u)); }
+    .tabs button { height: calc(42 * var(--u)); padding: 0 calc(15 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(18 * var(--u)); border-width: calc(2 * var(--u)); }
+    .panel { border-radius: calc(30 * var(--u)); }
+  }
+</style>
+
+<script>
+  class TabSet extends HTMLElement {
+    connectedCallback() {
+      const tabs = [...this.querySelectorAll<HTMLElement>('[role=tab]')];
+      const select = (chosen: HTMLElement) => tabs.forEach((tab) => {
+        const on = tab === chosen;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')!)!.hidden = !on;
+      });
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => select(tab));
+        // Arrow keys move between tabs, as keyboard users expect.
+        tab.addEventListener('keydown', (event) => {
+          const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          const target = tabs.at(next % tabs.length)!;
+          select(target);
+          target.focus();
+        });
+      });
+    }
+  }
+  customElements.define('tab-set', TabSet);
+</script>

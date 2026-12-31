@@ -1,0 +1,16 @@
+---
+/**
+ * A still line drawing in the style of the home hero, drawn while the site is built. Its feet stand on the bottom edge of this element.
+ *   name  one of the scenes in scripts/rabbit/still.js
+ *   --k   (css) its size: how wide one step of the drawing is
+ */
+import { still } from '../../scripts/rabbit/still.js';
+interface Props { name: 'maker' | 'crew' | 'talent' | 'post' }
+const { svg, width, height, ground, view } = still(Astro.props.name, '#fff', 2.8);
+---
+<svg viewBox={view} aria-hidden="true" style={`--w: ${width}; --h: ${height}; --below: ${ground}`} set:html={svg} />
+
+<style>
+  svg { display: block; flex: none; width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); margin-bottom: calc(var(--below) * -1 * var(--k)); fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  svg :global(text) { font-family: var(--font-display); font-weight: 800; font-stretch: 118%; }
+</style>

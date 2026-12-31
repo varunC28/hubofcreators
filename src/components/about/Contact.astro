@@ -1,24 +1,29 @@
 ---
 import ContactForm from '../ui/ContactForm.astro';
+import Scene from '../ui/Scene.astro';
 ---
 <section>
   <h2>Contact us</h2>
   <div class="form"><ContactForm /></div>
+  <div class="art"><Scene name="post" /></div>
 </section>
 
 <style>
-  section { width: min(980px, 100% - 48px); margin: 0 auto; padding-bottom: 203px; }
+  section { width: min(980px, 100% - 48px); margin: 0 auto; }
   h2 { font-size: 70px; font-weight: 400; line-height: 72px; text-align: center; }
   .form { margin-top: 26px; }
+  /* The rabbit runs off with your message, on top of the footer. */
+  .art { --k: 0.44px; display: grid; justify-content: end; margin-top: -24px; }
 
   @media (max-width: 1023px) {
-    section { padding-bottom: 96px; }
+    .art { --k: 0.38px; margin-top: 16px; }
     h2 { font-size: 52px; line-height: 56px; }
   }
 
   @media (max-width: 599px) {
-    section { width: calc(280 * var(--u)); padding-bottom: calc(84 * var(--u)); }
+    section { width: calc(280 * var(--u)); }
     h2 { font-size: calc(29 * var(--u)); line-height: calc(30 * var(--u)); }
     .form { margin-top: calc(22 * var(--u)); }
+    .art { --k: calc(0.26 * var(--u)); justify-content: center; margin-top: calc(20 * var(--u)); }
   }
 </style>

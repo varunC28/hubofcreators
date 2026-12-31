@@ -1,23 +1,46 @@
 ---
-import BrandBackground from '../ui/BrandBackground.astro';
+/** Top of About: who HoC is, next to a drawing of what the tagline says. The tortoise draws the rabbit, and it leaps off the paper. */
+import Scene from '../ui/Scene.astro';
 ---
 <section>
-  <BrandBackground />
-  <div data-animate="slide-up-wide"><h1>About</h1></div>
+  <div class="inner">
+    <div class="title" data-animate="slide-up-wide"><h1>About</h1></div>
+    <div class="art"><Scene name="maker" /></div>
+    <div class="text">
+      <p class="tagline">Bringing creativity to life!</p>
+      <p>Welcome to Hub of Creators, where digital marketing and branding creativity come together. Our team of experts understands what it takes to curate a strong brand identity in a crowded marketplace.</p>
+      <p>We pride ourselves on crafting custom campaigns that speak directly to your target audience, using the latest industry developments and trends. Let us help you develop a winning digital marketing strategy, today!</p>
+    </div>
+  </div>
 </section>
 
 <style>
-  /* On larger screens the banner starts behind the see-through header. */
-  section { --o-bottom: 14%; position: relative; isolation: isolate; display: grid; place-items: center; height: 475px; margin-top: calc(-1 * var(--header-h)); overflow: hidden; }
-  h1 { font: 600 50px/62px var(--font-display); font-stretch: 123%; text-align: center; }
+  /* On larger screens the page starts behind the see-through header. The line along the bottom is the ground of the drawing. */
+  section { margin-top: calc(-1 * var(--header-h)); padding-top: calc(var(--header-h) + 44px); border-bottom: 2px solid #000; overflow: hidden; }
+  .inner { --k: min(0.72px, 0.05 * var(--page) / 100); display: grid; grid-template: auto 1fr / minmax(0, 1fr) auto; column-gap: 40px; width: min(1180px, 100% - 80px); margin: 0 auto; }
+  .title { align-self: end; }
+  .art { grid-area: 1 / 2 / 3 / 3; align-self: end; margin-right: -20px; }
+  h1 { font: 600 72px/80px var(--font-display); font-stretch: 123%; }
+  .text { padding-bottom: 56px; font: 16px/25px var(--font-nav); }
+  .tagline { margin: 10px 0 22px; font: 26px/34px var(--font-body); }
+  p + p { margin-top: 16px; }
 
   @media (max-width: 1023px) {
-    section { height: 380px; }
-    h1 { font-size: 44px; line-height: 54px; }
+    section { padding-top: calc(var(--header-h) + 36px); border: 0; }
+    .inner { --k: min(0.72px, 0.095 * var(--page) / 100); display: block; width: auto; max-width: none; margin: 0; }
+    .title { text-align: center; }
+    h1 { font-size: 54px; line-height: 62px; }
+    .art { display: grid; justify-content: center; margin: 20px 0 0; border-bottom: 2px solid #000; }
+    .text { width: min(640px, 100% - 64px); margin: 0 auto; padding: 40px 0 16px; }
   }
 
   @media (max-width: 599px) {
-    section { --o-bottom: calc(4 * var(--u)); height: calc(62.4 * var(--u)); margin-top: 0; }
-    h1 { font-size: calc(17 * var(--u)); line-height: calc(20.4 * var(--u)); }
+    section { margin-top: 0; padding-top: calc(10 * var(--u)); }
+    .inner { --k: calc(0.316 * var(--u)); }
+    h1 { font-size: calc(24 * var(--u)); line-height: calc(29 * var(--u)); }
+    .art { margin-top: calc(8 * var(--u)); border-width: 1.2px; }
+    .text { width: calc(280 * var(--u)); padding: calc(26 * var(--u)) 0 0; font-size: calc(14 * var(--u)); line-height: calc(20.6 * var(--u)); }
+    .tagline { margin: 0 0 calc(12 * var(--u)); font-size: calc(19 * var(--u)); line-height: calc(24 * var(--u)); }
+    p + p { margin-top: calc(14 * var(--u)); }
   }
 </style>

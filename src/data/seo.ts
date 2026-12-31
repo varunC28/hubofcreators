@@ -5,7 +5,7 @@ import mitti from '../assets/case-studies/mitti/banner.jpg';
 import neonPanda from '../assets/case-studies/neon-panda/banner.jpg';
 import siolim from '../assets/case-studies/siolim/banner.jpg';
 import photography from '../assets/content-creation/photography.jpg';
-import hero from '../assets/home/hero-wide.png';
+import hero from '../assets/home/hero-share.png';
 
 export interface PageInfo {
   /** Short name, for the path Google shows and for llms.txt. */

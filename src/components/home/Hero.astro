@@ -1,96 +1,77 @@
 ---
 /**
- * Our own 3D film: plain white products go in one side of HoC and jump out the other as colourful brands.
- * It loops without a seam and starts from its poster picture, so nothing jumps while it loads.
- * Upright screens get their own version. Visitors who asked for less motion see the picture only.
+ * The race from Hub Of Creators' own banner, drawn live in black lines: the rabbit falls asleep, HoC wakes it, and it never stops again.
+ * The story plays once, then the tagline appears and the rabbit keeps running. It isn't a video, so it stays sharp on every screen.
+ * Visitors who asked for less motion, or who come back from another page, start at the ending.
  */
-import type { ImageMetadata } from 'astro';
-import { getImage } from 'astro:assets';
-import tallPoster from '../../assets/home/hero-tall.png';
-import tallFilm from '../../assets/home/hero-tall.mp4';
-import widePoster from '../../assets/home/hero-wide.png';
-import wideFilm from '../../assets/home/hero-wide.mp4';
 import Button from '../ui/Button.astro';
-
-const UPRIGHT = '(max-aspect-ratio: 11/10), (max-width: 599px)'; // the same as in the styles below
-const make = (src: ImageMetadata, widths: number[], format: 'avif' | 'webp') => getImage({ src, widths, format, quality: 90 });
-const [wide, wideNew, tall, tallNew] = await Promise.all([
-  make(widePoster, [1280, 1920, 2560], 'webp'), make(widePoster, [1280, 1920, 2560], 'avif'),
-  make(tallPoster, [540, 810, 1080], 'webp'), make(tallPoster, [540, 810, 1080], 'avif'),
-]);
-const WIDE_SIZES = 'max(100vw, 222svh - 187px)';
 ---
-<section>
-  <div class="film" aria-hidden="true">
-    <picture>
-      <source media={UPRIGHT} type="image/avif" srcset={tallNew.srcSet.attribute} sizes="100vw" width="1080" height="1240" />
-      <source media={UPRIGHT} srcset={tall.srcSet.attribute} sizes="100vw" width="1080" height="1240" />
-      <source type="image/avif" srcset={wideNew.srcSet.attribute} sizes={WIDE_SIZES} />
-      <img src={wide.src} srcset={wide.srcSet.attribute} sizes={WIDE_SIZES} width="2560" height="1152" alt="" fetchpriority="high" />
-    </picture>
-    <video data-film data-wide={wideFilm} data-tall={tallFilm} data-upright={UPRIGHT} muted loop playsinline disablepictureinpicture preload="none" tabindex="-1"></video>
-  </div>
+<section data-hero>
+  <canvas aria-hidden="true"></canvas>
   <div class="inner">
-    <p>Bringing creativity to life!</p>
-    <h1><span>People expect more of Brands than ever before!</span> <span>So let us make you one!</span></h1>
+    <h1><span>We make sure </span><span>your Rabbit never </span><span>sleeps.</span></h1>
     <div class="cta"><Button data-audit>Get a free Brand Consultation!</Button></div>
   </div>
 </section>
+<script is:inline>
+  // Runs before the first picture, so the tagline doesn't flash up ahead of the story.
+  (() => {
+    let seen = false; try { seen = sessionStorage.getItem('race') === 'seen' && performance.getEntriesByType('navigation')[0]?.type !== 'reload'; } catch {}
+    if (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('[data-hero]').classList.add('waiting');
+  })();
+</script>
 
 <style>
-  section { position: relative; isolation: isolate; height: max(540px, 100svh - var(--header-h)); background: var(--cream); overflow: hidden; }
-  .film { position: absolute; inset: 0; z-index: -1; }
-  .film :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-  video { opacity: 0; pointer-events: none; }
-  video.playing { opacity: 1; }
-  /* The film melts into the page colour at the top, whatever the screen makes of video colours. */
-  .film::after { content: ''; position: absolute; inset: 0 0 auto; height: 24%; background: linear-gradient(var(--cream), rgb(255 252 248 / 0)); }
-
-  /* --s follows both the width and the height of the window, so the text always ends above the letters. */
-  .inner { --s: clamp(22px, min(2.25vw, 4.2svh), 42px); display: flex; flex-direction: column; align-items: center; padding: calc(var(--s) * 1.1) 24px 0; text-align: center; }
-  p { font-size: max(16px, calc(var(--s) * 0.54)); line-height: 1.2; }
-  h1 { margin-top: calc(var(--s) * 0.3); font: 600 var(--s)/1.22 var(--font-display); font-stretch: 119%; }
+  section { position: relative; isolation: isolate; height: max(340px, 100svh - var(--header-h)); overflow: hidden; }
+  canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+  .inner { --s: min(var(--page) * 0.051, 9.6svh, 104px); display: flex; flex-direction: column; align-items: flex-start; padding: 5.5svh 6% 0; }
+  h1 { font: 400 var(--s)/1.12 var(--font-body); -webkit-text-stroke: 0.022em; }
   h1 span { display: block; }
-  .cta { --button-w: 309px; --button-h: 50px; margin-top: calc(var(--s) * 0.62); }
+  .cta { --button-w: 309px; --button-h: 50px; margin-top: calc(var(--s) * 0.36); }
 
   @media (max-aspect-ratio: 11/10), (max-width: 599px) {
-    section { display: flex; flex-direction: column; justify-content: space-between; height: auto; min-height: calc(100svh - var(--header-h)); }
-    .film { position: relative; inset: auto; order: 1; width: 100%; aspect-ratio: 1080 / 1240; margin-top: -9%; }
-    .film::after { height: 14%; }
-    .inner { --s: 3.9vw; padding-top: calc(var(--s) * 1.2); }
-    h1 { text-wrap: balance; }
+    .inner { --s: min(var(--page) * 0.104, 7.4svh); padding-top: 3svh; }
+    .cta { margin-top: calc(var(--s) * 0.5); }
   }
-
   @media (max-width: 599px) {
-    .inner { padding: calc(14 * var(--u)) calc(12 * var(--u)) 0; }
-    p { font-size: calc(13.5 * var(--u)); }
-    h1 { max-width: calc(292 * var(--u)); margin-top: calc(8 * var(--u)); font-size: calc(16.5 * var(--u)); line-height: calc(21.5 * var(--u)); }
-    .cta { --button-w: calc(205 * var(--u)); --button-h: calc(42 * var(--u)); --button-font: calc(12.9 * var(--u)); margin-top: calc(14 * var(--u)); }
+    .cta { --button-w: calc(205 * var(--u)); --button-h: calc(42 * var(--u)); --button-font: calc(12.9 * var(--u)); }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .inner > * { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-    h1 { animation-delay: 0.08s; }
-    .cta { animation-delay: 0.16s; }
-    @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+    h1 span, .cta { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+    h1 span:nth-child(2) { animation-delay: 0.12s; }
+    h1 span:nth-child(3) { animation-delay: 0.24s; }
+    .cta { animation-delay: 0.45s; }
+    /* If the drawing can't start for any reason, the text comes anyway. */
+    .waiting :is(h1 span, .cta) { animation-name: wait; animation-delay: 24s; pointer-events: none; }
+    @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+    @keyframes wait { from { opacity: 0; } }
   }
 </style>
 
 <script>
-  import { playOnScreen } from '../../scripts/play-on-screen';
-  const film = document.querySelector<HTMLVideoElement>('[data-film]')!;
-  const upright = matchMedia(film.dataset.upright!), calm = matchMedia('(prefers-reduced-motion: reduce)');
-  // Also runs when a tablet is turned or the window changes shape.
-  const choose = () => {
-    film.classList.remove('playing');
-    if (calm.matches) return film.pause();
-    film.src = upright.matches ? film.dataset.tall! : film.dataset.wide!;
-    if (film.getBoundingClientRect().bottom > 0) film.play().catch(() => {}); // blocked, for example by a phone's battery saver: the picture stays
+  import { createRace, END, WIN } from '../../scripts/rabbit/race.js';
+  const hero = document.querySelector<HTMLElement>('[data-hero]')!, canvas = hero.querySelector('canvas')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), race = createRace(canvas, { paper: getComputedStyle(document.body).backgroundColor, display: "'Archivo Variable'", body: 'Questrial' });
+  const STILL = END + 0.5; // the moment shown when nothing may move
+  let time = hero.classList.contains('waiting') ? 0 : END, last = 0, frame = 0, visible = true;
+  document.fonts.load("800 expanded 40px 'Archivo Variable'"); document.fonts.load('400 20px Questrial');
+
+  const win = () => { hero.classList.remove('waiting'); try { sessionStorage.setItem('race', 'seen'); } catch {} };
+  const tick = (now: number) => {
+    time += Math.min(0.1, (now - last) / 1000); last = now;
+    if (time >= WIN && hero.classList.contains('waiting')) win();
+    race.draw(time); frame = requestAnimationFrame(tick);
   };
-  film.addEventListener('playing', () => film.classList.add('playing'));
-  upright.addEventListener('change', choose);
-  calm.addEventListener('change', choose);
-  // The film waits until the page itself is there; the picture is its first frame.
-  const start = () => { choose(); playOnScreen([film], () => !calm.matches); };
-  if (document.readyState === 'complete') start(); else addEventListener('load', start);
+  // It rests while it is off screen or the tab is hidden.
+  const update = () => {
+    cancelAnimationFrame(frame);
+    if (calm.matches) { win(); race.draw(STILL); return; }
+    if (visible && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(tick); }
+  };
+  new ResizeObserver(() => { race.size(canvas.clientWidth, canvas.clientHeight, devicePixelRatio); race.draw(calm.matches ? STILL : time); }).observe(canvas);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(hero);
+  document.addEventListener('visibilitychange', update);
+  calm.addEventListener('change', update);
+  hero.addEventListener('focusin', win); // someone moving through the page with the keyboard
 </script>

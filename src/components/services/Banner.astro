@@ -1,33 +1,64 @@
 ---
-/** Top of every Services page: the title and a short text (put it between the tags) over the brand background. */
-import BrandBackground from '../ui/BrandBackground.astro';
+/** Top of Content Creation: a photo studio. The title and a short text (put it between the tags) are on the backdrop paper, and the cards below are the floor. */
+import Scene from '../ui/Scene.astro';
 
 interface Props { title: string }
 ---
 <section>
-  <BrandBackground />
-  <div data-animate="slide-up-wide"><h1>{Astro.props.title}</h1></div>
-  <p><slot /></p>
+  <div class="set">
+    <div class="paper">
+      <div data-animate="slide-up-wide"><h1>{Astro.props.title}</h1></div>
+      <p><slot /></p>
+      <svg class="foot" viewBox="0 0 70 90" aria-hidden="true"><path d="M69 0C69 52 48 82 2 90H72V0Z" fill="#fff" stroke="none" /><path d="M69 0C69 52 48 82 2 89" /></svg>
+      <svg class="foot right" viewBox="0 0 70 90" aria-hidden="true"><path d="M69 0C69 52 48 82 2 90H72V0Z" fill="#fff" stroke="none" /><path d="M69 0C69 52 48 82 2 89" /></svg>
+    </div>
+    <div class="crew"><Scene name="crew" /></div>
+    <div class="talent"><Scene name="talent" /></div>
+  </div>
 </section>
 
 <style>
-  /* On larger screens the banner starts behind the see-through header. */
-  section { position: relative; isolation: isolate; margin-top: calc(-1 * var(--header-h)); padding: calc(var(--header-h) + 92px) 32px 135px; text-align: center; overflow: hidden; }
+  /* On larger screens the banner starts behind the see-through header. --floor: how far the cards reach up into it. */
+  section { --floor: 62px; --k: min(0.6px, 0.042 * var(--page) / 100); --paper: min(800px, var(--page) - 1090 * var(--k)); margin-top: calc(-1 * var(--header-h)); padding: calc(var(--header-h) + 40px) 0 var(--floor); overflow: hidden; }
+  .set { position: relative; isolation: isolate; border-bottom: 2px solid #000; }
+
+  /* The paper hangs from a roll between two stands and runs out onto the floor. */
+  .paper { position: relative; width: var(--paper); margin: 0 auto; padding: 66px calc(0.05 * var(--paper) + 32px) 84px; background: #fff; border: solid #000; border-width: 0 2px; text-align: center; }
+  .paper::before { content: ''; position: absolute; top: -11px; left: -34px; right: -34px; height: 22px; background: linear-gradient(90deg, #000 12px, #fff 12px calc(100% - 12px), #000 calc(100% - 12px)); border: 2px solid #000; border-radius: 5px; }
+  .paper::after { content: ''; position: absolute; z-index: -1; inset: 11px -24px 0; border: solid #000; border-width: 0 5px; }
+  .foot { position: absolute; right: calc(100% + 0px); bottom: 0; width: 54px; height: 70px; overflow: visible; fill: none; stroke: #000; stroke-width: 2.6; }
+  .foot.right { right: auto; left: 100%; transform: scaleX(-1); }
+
+  .crew, .talent { position: absolute; bottom: 0; }
+  .crew { right: calc(50% + var(--paper) / 2 - 34px); }
+  .talent { left: calc(50% + var(--paper) / 2 - 0.05 * var(--paper) - 14px); }
+
   h1 { font: 600 50px/60px var(--font-display); font-stretch: 122.4%; }
-  p { max-width: 744px; margin: 18px auto 0; font: 20px/24px var(--font-body); }
+  p { max-width: 660px; margin: 18px auto 0; font: 19px/26px var(--font-body); text-wrap: pretty; }
 
+  @media (max-width: 1260px) { h1 { font-size: 40px; line-height: 50px; } }
+
+  /* No room beside the paper: everyone stands in front of it. */
   @media (max-width: 1023px) {
-    section { padding-top: calc(var(--header-h) + 64px); padding-bottom: 96px; }
+    section { --k: min(0.56px, 0.062 * var(--page) / 100); --paper: calc(var(--page) - 150px); padding-top: calc(var(--header-h) + 36px); }
+    .paper { padding: 54px 32px calc(672 * var(--k)); }
+    .crew { right: auto; left: 28px; }
+    .talent { left: auto; right: 28px; }
     h1 { font-size: 44px; line-height: 54px; }
-    p { font-size: 18px; line-height: 24px; text-wrap: balance; }
+    p { font-size: 18px; line-height: 25px; }
   }
-
-  /* Browsers only balance up to six lines; this keeps the last word from standing alone. */
-  @media (max-width: 767px) { p { text-wrap: pretty; } }
+  @media (max-width: 767px) { section { --floor: 40px; } }
 
   @media (max-width: 599px) {
-    section { margin-top: 0; padding: calc(32 * var(--u)) calc(20 * var(--u)) calc(40 * var(--u)); }
-    h1 { font-size: calc(22 * var(--u)); line-height: calc(26.4 * var(--u)); }
-    p { margin-top: calc(9.4 * var(--u)); text-wrap: wrap; font-size: calc(13 * var(--u)); line-height: calc(15.6 * var(--u)); }
+    section { --floor: 0px; --k: calc(0.262 * var(--u)); --paper: calc(280 * var(--u)); margin-top: 0; padding-top: calc(16 * var(--u)); }
+    .set { border-bottom-width: 0; }
+    .paper { padding: calc(26 * var(--u)) calc(14 * var(--u)) calc(174 * var(--u)); border-width: 0 1.4px; }
+    .paper::before { top: calc(-6 * var(--u)); left: calc(-13 * var(--u)); right: calc(-13 * var(--u)); height: calc(12 * var(--u)); background: linear-gradient(90deg, #000 6px, #fff 6px calc(100% - 6px), #000 calc(100% - 6px)); border-width: 1.4px; border-radius: 4px; }
+    .paper::after { top: calc(6 * var(--u)); inset-inline: calc(-9 * var(--u)); border-width: 0 3px; }
+    .foot { width: calc(20 * var(--u)); height: calc(26 * var(--u)); stroke-width: 4; }
+    .crew { left: calc(5 * var(--u)); }
+    .talent { right: calc(5 * var(--u)); }
+    h1 { font-size: calc(21 * var(--u)); line-height: calc(26 * var(--u)); }
+    p { margin-top: calc(9 * var(--u)); font-size: calc(13 * var(--u)); line-height: calc(17 * var(--u)); text-wrap: wrap; }
   }
 </style>

@@ -1,11 +1,11 @@
 ---
 /** A centred title and text over one wide film, which slowly zooms in while the page scrolls (not on phones). */
 import VideoPlayer from '../../ui/VideoPlayer.astro';
-import { takeoverVideo } from '../../../data/atelier-v';
+import { takeoverVideo, text } from '../../../data/atelier-v';
 ---
 <section>
   <h2>Bar Takeovers</h2>
-  <p>Atelier V has been doing international bar takeovers for a while now, it started with Stir bar from Vietnam and from then we have done 4 international bar takeovers and we have made sure we build up the hype in Indore and bring in people to taste the international flavors</p>
+  <p>{text.takeovers}</p>
   <div class="takeover-film"><VideoPlayer {...takeoverVideo} /></div>
 </section>
 

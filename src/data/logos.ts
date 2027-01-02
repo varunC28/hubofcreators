@@ -1,36 +1,24 @@
 import type { ImageMetadata } from 'astro';
+import saved from '../content/lists/client-logos.json';
+import { logoWidth } from './logo-size';
+import { each, picture } from './media';
 
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/{clients,partners}/*.png', { eager: true });
-const logo = (path: string) => {
-  const file = files[`../assets/${path}.png`]?.default;
-  if (!file) throw new Error(`No logo at assets/${path}.png`);
-  return file;
-};
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/partners/*.png', { eager: true });
 
 export interface ClientLogo { name: string; image: ImageMetadata; width: number; phoneWidth: number }
-const client = (name: string, file: string, width: number, phoneWidth: number): ClientLogo =>
-  ({ name, image: logo(`clients/${file}`), width, phoneWidth });
+interface Saved { name: string; picture: string; width?: number; phoneWidth?: number }
 
-/** Two rows on large screens. Widths are in pixels, phone widths in 320ths of the screen. */
-export const clientRows: ClientLogo[][] = [
-  [
-    client('Starbucks', 'starbucks', 74, 30),
-    client('BookMyShow', 'bookmyshow', 151, 61),
-    client('Red Bull', 'red-bull', 114, 46),
-    client('Siolim Specialty Coffee Roasters', 'siolim', 122, 49),
-    client('Kotak Securities', 'kotak', 121, 81),
-    client('Phoenix Citadel', 'phoenix-citadel', 70, 46),
-  ],
-  [
-    client('Hyatt Hotels & Resorts', 'hyatt', 147, 70),
-    client('Taj Hotels', 'taj', 138, 65),
-    client('The Park Hotels', 'the-park', 65, 38),
-    client('Marriott', 'marriott', 89, 43),
-    client('Ananta Hotels & Resorts', 'ananta', 230, 105),
-  ],
-];
+/** Widths are in pixels, phone widths in 320ths of the screen; logos saved without one get a fitting size. */
+const clients: ClientLogo[] = each(saved.logos as Saved[], ({ name, picture: path, width, phoneWidth }) => {
+  const image = picture(path);
+  return image && { name, image, width: width || logoWidth(image, 6400, 190), phoneWidth: phoneWidth || logoWidth(image, 1700, 84) };
+});
+
+/** Rows of up to six logos on large screens, as even as possible: 11 logos make a row of six and one of five. */
+const count = Math.ceil(clients.length / 6);
+export const clientRows: ClientLogo[][] = Array.from({ length: count }, (_, i) => clients.slice(Math.ceil((i * clients.length) / count), Math.ceil(((i + 1) * clients.length) / count)));
 
 export const partners = [
   ['ElevenLabs', 'elevenlabs'], ['Freepik', 'freepik'], ['Trello', 'trello'], ['Freeflow', 'freeflow'],
   ['Google Workspace', 'google-workspace'], ['Adobe', 'adobe'], ['Higgsfield', 'higgsfield'],
-].map(([name, file]) => ({ name, image: logo(`partners/${file}`) }));
+].map(([name, file]) => ({ name, image: files[`../assets/partners/${file}.png`].default }));

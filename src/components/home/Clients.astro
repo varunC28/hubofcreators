@@ -1,14 +1,21 @@
 ---
 import { Image } from 'astro:assets';
 import { clientRows } from '../../data/logos';
+// The phone layout is fitted to these eleven places (each in 20ths of the width). With another number of logos,
+// or one that is too wide for its place, phones simply wrap them in centred lines.
+const places = [5, 5, 5, 5, 6, 5, 6, 6, 4, 5, 8];
+const all = clientRows.flat();
+const fitted = all.length === places.length && all.every(({ phoneWidth }, i) => phoneWidth <= places[i] * 14);
+// A row that would be too full shrinks a little.
+const scale = (row: typeof all) => Math.min(1, (936 - 20 * (row.length - 1)) / row.reduce((sum, { width }) => sum + width, 0));
 ---
 <section>
   <h2>Our Clients</h2>
-  <div class="rows">
+  <div class:list={['rows', { wrapped: !fitted }]}>
     {clientRows.map((row) => (
       <ul>
         {row.map(({ name, image, width, phoneWidth }) => (
-          <li data-animate="unmask-up" style={`--w: ${width}; --p: ${phoneWidth}`}>
+          <li data-animate="unmask-up" style={`--w: ${Math.round(width * scale(row))}; --p: ${phoneWidth}`}>
             <Image src={image} width={image.width} format="webp" quality={92} alt={name} loading="lazy" decoding="auto" />
           </li>
         ))}
@@ -36,10 +43,11 @@ import { clientRows } from '../../data/logos';
   @media (max-width: 599px) {
     section { padding: calc(20 * var(--u)) 0 0; }
     h2 { font-size: calc(27 * var(--u)); line-height: calc(28 * var(--u)); }
-    .rows {
+    .rows:not(.wrapped) {
       display: grid; grid-template-columns: repeat(20, 1fr); grid-template-rows: calc(46 * var(--u)) calc(50 * var(--u)) calc(52 * var(--u)); place-items: center;
       width: calc(280 * var(--u)); margin-top: calc(18 * var(--u)); padding-bottom: calc(50 * var(--u)); border-bottom: 1px solid rgb(0 0 0 / 0.4);
     }
+    .wrapped { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: calc(20 * var(--u)) calc(18 * var(--u)); width: calc(280 * var(--u)); margin-top: calc(22 * var(--u)); padding-bottom: calc(50 * var(--u)); border-bottom: 1px solid rgb(0 0 0 / 0.4); }
     ul { display: contents; }
     li { grid-column: span 5; width: calc(var(--p) * var(--u)); }
     ul:first-child li:nth-child(5) { grid-column: span 6; }

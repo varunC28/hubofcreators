@@ -28,3 +28,6 @@
 
 # After the domain has moved here, remove the # below so the free Netlify address leads to the real one.
 # https://hubofcreators.netlify.app/*  https://www.hubofcreators.com/:splat  301!
+
+# An article is a file inside the folder "blog", next to the page "blog" itself.
+/blog  /blog.html  200

@@ -1,0 +1,54 @@
+{
+  "videos": [
+    {
+      "video": "/src/assets/landscape/hotel.mp4",
+      "cover": "/src/assets/landscape/hotel-poster.webp",
+      "description": "Hotel film: rooms, gardens, restaurant and pool"
+    },
+    {
+      "video": "/src/assets/landscape/siolim-enigma.mp4",
+      "cover": "/src/assets/landscape/siolim-enigma-poster.webp",
+      "description": "Siolim x Ground Zero: Enigma, a coffee from Panama"
+    },
+    {
+      "video": "/src/assets/landscape/siolim-atlas.mp4",
+      "cover": "/src/assets/landscape/siolim-atlas-poster.webp",
+      "description": "Siolim coffee from Peru, Yemen and Ecuador: every origin tells a story"
+    },
+    {
+      "video": "/src/assets/landscape/ratnagiri-estate.mp4",
+      "cover": "/src/assets/landscape/ratnagiri-estate-poster.webp",
+      "description": "Ratnagiri Estate: where science meets specialty"
+    },
+    {
+      "video": "/src/assets/landscape/streets-of-india.mp4",
+      "cover": "/src/assets/landscape/streets-of-india-poster.webp",
+      "description": "From the streets of India, coming soon"
+    },
+    {
+      "video": "/src/assets/landscape/studio-by-hoc.mp4",
+      "cover": "/src/assets/landscape/studio-by-hoc-poster.webp",
+      "description": "Studio by HoC"
+    },
+    {
+      "video": "/src/assets/landscape/rajvasa.mp4",
+      "cover": "/src/assets/landscape/rajvasa-poster.webp",
+      "description": "Rajvasa: a new era of luxury arrives in Ujjain"
+    },
+    {
+      "video": "/src/assets/landscape/bar-san.mp4",
+      "cover": "/src/assets/landscape/bar-san-poster.webp",
+      "description": "Bar San at Atelier V"
+    },
+    {
+      "video": "/src/assets/landscape/atelier-v.mp4",
+      "cover": "/src/assets/landscape/atelier-v-poster.webp",
+      "description": "Atelier V: not just food but an experience"
+    },
+    {
+      "video": "/src/assets/landscape/budan-french-press.mp4",
+      "cover": "/src/assets/landscape/budan-french-press-poster.webp",
+      "description": "Budan French Press, for your slow mornings"
+    }
+  ]
+}

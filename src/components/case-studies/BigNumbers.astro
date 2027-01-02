@@ -1,10 +1,12 @@
 ---
-import { results } from '../../../data/atelier-v';
+/** Two to four big numbers or words side by side, and a closing line. */
+interface Props { results: { number: string; text: string }[]; closing?: string }
+const { results, closing } = Astro.props;
 ---
 <section>
   <h2>Results & Impact</h2>
   <ul>{results.map(({ number, text }) => <li><strong>{number}</strong><p>{text}</p></li>)}</ul>
-  <p class="closing">Success for Atelier V was never measured in numbers, but in exclusivity, experience, and cultural impact.</p>
+  {closing && <p class="closing">{closing}</p>}
 </section>
 
 <style>

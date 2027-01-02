@@ -1,0 +1,64 @@
+{
+  "videos": [
+    {
+      "video": "/src/assets/reels/trampoline-park.mp4",
+      "cover": "/src/assets/reels/trampoline-park-poster.webp",
+      "description": "Trampoline park reel"
+    },
+    {
+      "video": "/src/assets/reels/dubai-to-hyderabad.mp4",
+      "cover": "/src/assets/reels/dubai-to-hyderabad-poster.webp",
+      "description": "From Dubai to Hyderabad, with mixologist Franco Muñoz Moraga"
+    },
+    {
+      "video": "/src/assets/reels/fabric.mp4",
+      "cover": "/src/assets/reels/fabric-poster.webp",
+      "description": "Fabric, coming soon"
+    },
+    {
+      "video": "/src/assets/reels/siolim-mumbai.mp4",
+      "cover": "/src/assets/reels/siolim-mumbai-poster.webp",
+      "description": "Siolim in Mumbai"
+    },
+    {
+      "video": "/src/assets/reels/siolim-salawara.mp4",
+      "cover": "/src/assets/reels/siolim-salawara-poster.webp",
+      "description": "Siolim coffee, Strings of Blessings"
+    },
+    {
+      "video": "/src/assets/reels/maniramji.mp4",
+      "cover": "/src/assets/reels/maniramji-poster.webp",
+      "description": "Maniramji Jewellers"
+    },
+    {
+      "video": "/src/assets/reels/dave-ka-divya.mp4",
+      "cover": "/src/assets/reels/dave-ka-divya-poster.webp",
+      "description": "Dave Ka Divya masala"
+    },
+    {
+      "video": "/src/assets/reels/budan.mp4",
+      "cover": "/src/assets/reels/budan-poster.webp",
+      "description": "Budan coffee machines"
+    },
+    {
+      "video": "/src/assets/reels/masala-code-interiors.mp4",
+      "cover": "/src/assets/reels/masala-code-interiors-poster.webp",
+      "description": "Every detail finding its place"
+    },
+    {
+      "video": "/src/assets/reels/sudden-cravings.mp4",
+      "cover": "/src/assets/reels/sudden-cravings-poster.webp",
+      "description": "Sudden, uncontrollable cravings"
+    },
+    {
+      "video": "/src/assets/reels/masala-code-cocktail.mp4",
+      "cover": "/src/assets/reels/masala-code-cocktail-poster.webp",
+      "description": "A cocktail at Masala Code"
+    },
+    {
+      "video": "/src/assets/reels/christmas-at-berlin.mp4",
+      "cover": "/src/assets/reels/christmas-at-berlin-poster.webp",
+      "description": "Christmas season at Berlin"
+    }
+  ]
+}

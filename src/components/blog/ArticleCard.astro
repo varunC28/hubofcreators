@@ -1,0 +1,52 @@
+---
+/** An article in a list: picture, subject, title and description. lead: the newest one, across the whole width. */
+import { Image } from 'astro:assets';
+import { coverOf, linkTo, longDate, type Article } from '../../data/blog';
+interface Props { article: Article; lead?: boolean; heading?: 'h2' | 'h3' }
+const { article, lead, heading: Heading = 'h2' } = Astro.props;
+const { title, description, category, date } = article.data;
+const cover = coverOf(article);
+---
+<article class:list={{ lead, plain: !cover }}>
+  {cover && <div class="picture"><Image src={cover} alt="" widths={lead ? [480, 800, 1200, 1600] : [360, 540, 720, 1080]} sizes={lead ? '(max-width: 1023px) 92vw, 660px' : '(max-width: 599px) 88vw, (max-width: 1023px) 46vw, 372px'} quality={86} loading={lead ? 'eager' : 'lazy'} /></div>}
+  <div class="words">
+    <p class="about">{category && <span>{category}</span>}<time datetime={date.toISOString().slice(0, 10)}>{longDate(date)}</time></p>
+    <Heading class="title"><a href={linkTo(article)}>{title}</a></Heading>
+    <p class="description">{description}</p>
+  </div>
+</article>
+
+<style>
+  article { position: relative; display: flex; flex-direction: column; height: 100%; }
+  .picture { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: rgb(0 0 0 / 0.06); }
+  .picture :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  article:hover .picture :global(img) { scale: 1.035; }
+  .words { padding-top: 20px; }
+  .plain .words { height: 100%; padding: 28px; border: 1px solid rgb(0 0 0 / 0.2); border-radius: 10px; }
+  .about { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font: 400 14px/22px var(--font-nav); color: var(--grey); }
+  .about span { padding: 1px 12px; color: var(--black); background: var(--lime); border-radius: 20px; }
+  .title { margin-top: 12px; font: 700 22px/1.28 var(--font-display); font-stretch: 118%; text-wrap: balance; overflow-wrap: break-word; }
+  .title a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 0.4s; }
+  article:hover .title a { background-size: 100% 2px; }
+  /* The whole card can be clicked. */
+  .title a::after { content: ''; position: absolute; inset: 0; border-radius: 10px; }
+  .title a:focus-visible { outline: none; }
+  .title a:focus-visible::after { outline: 2px solid var(--blue); outline-offset: 6px; }
+  .description { margin-top: 10px; font-size: 17px; line-height: 1.5; color: rgb(60 59 57); }
+
+  @media (min-width: 1024px) {
+    .lead:not(.plain) { display: grid; grid-template-columns: minmax(0, 660fr) minmax(0, 460fr); align-items: center; gap: 56px; }
+    .lead .words { padding-top: 0; }
+    .lead.plain .words { padding: 48px; }
+    .lead .title { margin-top: 18px; font-size: 38px; line-height: 1.18; }
+    .lead .description { margin-top: 18px; font-size: 19px; }
+  }
+  @media (min-width: 600px) and (max-width: 1023px) { .lead .title { font-size: 30px; } .lead .description { font-size: 18px; } }
+  @media (max-width: 599px) {
+    .words { padding-top: calc(14 * var(--u)); }
+    .plain .words { padding: calc(18 * var(--u)); }
+    .about { font-size: calc(12 * var(--u)); line-height: calc(19 * var(--u)); }
+    .title { margin-top: calc(9 * var(--u)); font-size: calc(18 * var(--u)); }
+    .description { margin-top: calc(7 * var(--u)); font-size: calc(14 * var(--u)); }
+  }
+</style>

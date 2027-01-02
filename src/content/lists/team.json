@@ -1,0 +1,89 @@
+{
+  "people": [
+    {
+      "name": "Vineet Bhawsar",
+      "role": "Creative Designer",
+      "photo": "/src/assets/team/vineet-bhawsar.jpg"
+    },
+    {
+      "name": "Jayant Kushwah",
+      "role": "Creative Designer",
+      "photo": "/src/assets/team/jayant-kushwah.jpg"
+    },
+    {
+      "name": "Sanskriti Jain",
+      "role": "Marketing Assistant",
+      "photo": "/src/assets/team/sanskriti-jain.jpg"
+    },
+    {
+      "name": "Ritu Kataria",
+      "role": "Founder's Office",
+      "photo": "/src/assets/team/ritu-kataria.jpg"
+    },
+    {
+      "name": "Rashtratej Aher",
+      "role": "Marketing Assistant",
+      "photo": "/src/assets/team/rashtratej-aher.jpg"
+    },
+    {
+      "name": "Prem Mukati",
+      "role": "Creative Visualiser",
+      "photo": "/src/assets/team/prem-mukati.jpg"
+    },
+    {
+      "name": "Vidhi Rajpurohit",
+      "role": "Creative Designer",
+      "photo": "/src/assets/team/vidhi-rajpurohit.jpg"
+    },
+    {
+      "name": "Pratham Motwani",
+      "role": "Creative Head",
+      "photo": "/src/assets/team/pratham-motwani.jpg"
+    },
+    {
+      "name": "Nitin Sabu",
+      "role": "Creative Designer",
+      "photo": "/src/assets/team/nitin-sabu.jpg"
+    },
+    {
+      "name": "Nakshatra Katkani",
+      "role": "Asst. Creative Designer",
+      "photo": "/src/assets/team/nakshatra-katkani.jpg"
+    },
+    {
+      "name": "Kartik Dholya",
+      "role": "Creative Designer",
+      "photo": "/src/assets/team/kartik-dholya.jpg"
+    },
+    {
+      "name": "Jayesh Kataria",
+      "role": "Creative Visualiser",
+      "photo": "/src/assets/team/jayesh-kataria.jpg"
+    },
+    {
+      "name": "Ayush Choudhary",
+      "role": "Creative Visualiser",
+      "photo": "/src/assets/team/ayush-choudhary.jpg"
+    },
+    {
+      "name": "Ayushi Kataria",
+      "role": "Marketing Executive",
+      "photo": "/src/assets/team/ayushi-kataria.jpg"
+    },
+    {
+      "name": "Kareena Joshi",
+      "role": "Marketing Executive",
+      "photo": "/src/assets/team/kareena-joshi.jpg"
+    },
+    {
+      "name": "Aastha Sawani",
+      "role": "Creative Designer",
+      "photo": "/src/assets/team/aastha-sawani.jpg"
+    },
+    {
+      "name": "Arya Khandelwal",
+      "role": "Founder's Office",
+      "photo": "/src/assets/team/arya-khandelwal.jpg"
+    }
+  ]
+}

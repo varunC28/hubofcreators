@@ -1,0 +1,97 @@
+{
+  "story": "Ananta group of Hotels is a luxury hotel chain spread all across the nation, they have 20 properties in 18 states of India, it was started by Mr. Mukund Goyal in 2001 and has been growing since, the brand is now handled by the third generation Mr. Ashutosh Goyal and we are in direct contact with him to fulfil his vision of making Ananta Group of Hotels one of the largest Luxury Hotel Chains in the world. Our role as their team is not only to deliver content on time and bring creativity but also to help them achieve their goals and add in to their revenue.",
+  "reelsText": "Their grid reflects a quiet, refined luxury. Evoking a sense of calm while subtly communicating what true luxury feels like.",
+  "reels": [
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/ananta/reel-1.mp4",
+      "cover": "/src/assets/case-studies/ananta/reel-1-poster.webp",
+      "description": "Ananta reel 1"
+    },
+    {
+      "type": "picture",
+      "picture": "/src/assets/case-studies/ananta/grid.jpg",
+      "description": "Round thatched cottages behind bougainvillea at an Ananta resort",
+      "wide": true
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/ananta/reel-2.mp4",
+      "cover": "/src/assets/case-studies/ananta/reel-2-poster.webp",
+      "description": "Ananta reel 2"
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/ananta/reel-3.mp4",
+      "cover": "/src/assets/case-studies/ananta/reel-3-poster.webp",
+      "description": "Ananta reel 3"
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/ananta/reel-4.mp4",
+      "cover": "/src/assets/case-studies/ananta/reel-4-poster.webp",
+      "description": "Ananta film",
+      "wide": true
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/ananta/reel-5.mp4",
+      "cover": "/src/assets/case-studies/ananta/reel-5-poster.webp",
+      "description": "Ananta reel 4"
+    }
+  ],
+  "contentText": "We have created some of the most exceptional content for them and conceptualised ideas which really want people to come in.",
+  "contentVideo": {
+    "video": "/src/assets/case-studies/ananta/content.mp4",
+    "cover": "/src/assets/case-studies/ananta/content-poster.webp",
+    "description": "Content for Ananta"
+  },
+  "festivalText": "For the Pushkar fair festival we created content for them capturing the entire essence of the fair which explains people the entire experience of the Pushkar fair through our lens.",
+  "festivalNote": "Every frame is crafted to build attention, trust, and long-term brand value.",
+  "festivalVideos": [
+    {
+      "video": "/src/assets/case-studies/ananta/pushkar-1.mp4",
+      "cover": "/src/assets/case-studies/ananta/pushkar-1-poster.webp",
+      "description": "Pushkar fair clip 1"
+    },
+    {
+      "video": "/src/assets/case-studies/ananta/pushkar-2.mp4",
+      "cover": "/src/assets/case-studies/ananta/pushkar-2-poster.webp",
+      "description": "Pushkar fair clip 2"
+    },
+    {
+      "video": "/src/assets/case-studies/ananta/pushkar-3.mp4",
+      "cover": "/src/assets/case-studies/ananta/pushkar-3-poster.webp",
+      "description": "Pushkar fair clip 3"
+    },
+    {
+      "video": "/src/assets/case-studies/ananta/pushkar-4.mp4",
+      "cover": "/src/assets/case-studies/ananta/pushkar-4-poster.webp",
+      "description": "Pushkar fair clip 4"
+    }
+  ],
+  "results": [
+    {
+      "number": "+5M",
+      "text": "Content Reach"
+    },
+    {
+      "number": "+2.4X",
+      "text": "Revenue Contribution Growth"
+    },
+    {
+      "number": "+327%",
+      "text": "Increase in Engagement"
+    },
+    {
+      "number": "+189%",
+      "text": "Rise in Direct Inquiries"
+    }
+  ],
+  "launchText": "We worked on the launch of Ananta Spa and Resort Ajabgarh happened in January of 2025.",
+  "launchVideo": {
+    "video": "/src/assets/case-studies/ananta/launch.mp4",
+    "cover": "/src/assets/case-studies/ananta/launch-poster.webp",
+    "description": "Ajabgarh resort launch"
+  }
+}

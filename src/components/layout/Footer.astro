@@ -1,8 +1,10 @@
 ---
 import Logo from '../ui/Logo.astro';
 import SocialLinks from '../ui/SocialLinks.astro';
-import { nav } from '../../data/nav';
-const children = (label: string) => nav.find((n) => n.label === label)?.children ?? [];
+import { getNav } from '../../data/nav';
+const nav = await getNav();
+// Nine lines fit above the copyright line.
+const children = (label: string) => (nav.find((n) => n.label === label)?.children ?? []).slice(0, 9);
 const columns = [
   { title: 'Services', links: children('Services') },
   { title: 'Case Studies', links: children('Case Studies') },
@@ -10,6 +12,7 @@ const columns = [
     title: 'Explore HOC',
     links: [
       { label: 'Portfolio', href: '/portfolio-1' },
+      ...nav.filter(({ href }) => href === '/blog') as { label: string; href: string }[],
       { label: 'About us', href: '/about' },
       { label: 'Our Team', href: '/our-team-1' },
       { label: 'Contact us', href: '/contact-us' },

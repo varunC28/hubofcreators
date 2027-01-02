@@ -6,27 +6,27 @@ import ReelGrid from '../components/case-studies/ReelGrid.astro';
 import Launches from '../components/case-studies/mitti/Launches.astro';
 import Campaigns from '../components/case-studies/mitti/Campaigns.astro';
 import VideoPlayer from '../components/ui/VideoPlayer.astro';
-import { awarenessVideo, contentVideo, reels } from '../data/mitti';
+import { awarenessVideo, contentVideo, reels, text } from '../data/mitti';
 import banner from '../assets/case-studies/mitti/banner.jpg';
 import story from '../assets/case-studies/mitti/story.jpg';
 ---
-<Base title="Conceptual Restaurant Mitti | HOC" solidHeader>
+<Base solidHeader>
   <Banner title="Mitti Cafe" picture={banner} alt="A sunny corner of Mitti Cafe: plants along the ledge, a round cane ring and a painting of two blue birds" />
   <div class="story">
     <TextMedia title="Story of Ankita & our association" picture={story} alt="A smiling woman with long dark hair, in a white shirt" width={392}>
-      <p>Ankita Chaddha is an ambitious entrepreneur. She started Mitti Cafe almost 7 years ago with a vision to make people aware about organic food and building a cafe dining space where people can have organic, healthy yet flavorful food. For the same she wanted to educate the Indore audience about organic healthy eating. Our goal with Mitti Cafe was always to run campaigns which are not only sales centric but also to make people aware about what the brand stands for.</p>
+      {text.story.map((part) => <p>{part}</p>)}
     </TextMedia>
   </div>
   <div class="reels">
-    <ReelGrid text="The grid is thoughtfully centered around Mitti’s brand identity, while seamlessly highlighting the café’s key USPs in a way that feels cohesive and intentional." items={reels} />
+    <ReelGrid text={text.reels} items={reels} />
   </div>
   <TextMedia title="Content Creation" large width={400} ratio="4 / 5">
-    <p>Each piece of content at Mitti is designed to capture the true essence of its theme, where ideation and execution are guided by a deep understanding of the target audience’s psychology, ensuring it resonates with clarity and purpose.</p>
+    {text.content.map((part) => <p>{part}</p>)}
     <VideoPlayer slot="media" {...contentVideo} manual />
   </TextMedia>
   <div class="awareness">
     <TextMedia title="Awareness Campaigns" light large width={407} ratio="407 / 505">
-      <p>We collaborated closely with Ankita to create a series of content-led awareness campaigns around food focused on educating, engaging, and building a deeper connection with the audience.</p>
+      {text.awareness.map((part) => <p>{part}</p>)}
       <VideoPlayer slot="media" {...awarenessVideo} />
     </TextMedia>
   </div>

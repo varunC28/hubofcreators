@@ -1,0 +1,121 @@
+---
+import { render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/ui/Button.astro';
+import ArticleCard from '../../components/blog/ArticleCard.astro';
+import { coverOf, getArticles, infoOf, longDate, minutes, type Article } from '../../data/blog';
+import { audit } from '../../data/site';
+
+export const getStaticPaths = async () => {
+  const articles = await getArticles();
+  return articles.map((article) => {
+    const others = articles.filter((other) => other !== article);
+    // Articles on the same subject first, then the newest ones.
+    const same = others.filter((other) => other.data.category && other.data.category === article.data.category);
+    return { params: { slug: article.id }, props: { article, more: [...new Set([...same, ...others])].slice(0, 3) } };
+  });
+};
+interface Props { article: Article; more: Article[] }
+const { article, more } = Astro.props;
+const { title, category, date, updated, author, coverAlt, draft } = article.data;
+const cover = coverOf(article);
+const { Content } = await render(article);
+---
+<Base info={infoOf(article)} hidden={Boolean(draft)}>
+  <article class="page">
+    <header class="top">
+      <p class="about"><a href="/blog">Blog</a>{category && <span>{category}</span>}{draft && <span>Draft: not on the live site</span>}</p>
+      <h1>{title}</h1>
+      <p class="by">{author && <><b>{author}</b><i aria-hidden="true">·</i></>}<time datetime={date.toISOString().slice(0, 10)}>{longDate(date)}</time><i aria-hidden="true">·</i><span>{minutes(article)} min read</span></p>
+    </header>
+    {cover && <Picture class="cover" src={cover} alt={coverAlt ?? ''} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600, 2000]} sizes="(max-width: 599px) 88vw, (max-width: 1164px) 92vw, 1100px" quality={88} loading="eager" fetchpriority="high" />}
+    <div class="text"><Content /></div>
+    {updated && <p class="updated">Updated on <time datetime={updated.toISOString().slice(0, 10)}>{longDate(updated)}</time></p>}
+  </article>
+
+  <aside class="offer">
+    <h2>How is your brand doing?</h2>
+    <p>Tell us about it, and we’ll look at it with you for free.</p>
+    <Button data-audit>{audit.label}</Button>
+  </aside>
+
+  {more.length > 0 && <section class="more" aria-labelledby="more">
+    <h2 id="more">More articles</h2>
+    <ul>{more.map((other) => <li><ArticleCard article={other} heading="h3" /></li>)}</ul>
+  </section>}
+</Base>
+
+<style>
+  .page { width: min(1100px, 100% - 64px); margin: 0 auto; padding: 64px 0 96px; }
+  .top { max-width: 900px; margin: 0 auto; text-align: center; }
+  .about { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; font: 400 15px/24px var(--font-nav); }
+  .about a { text-decoration: underline; text-underline-offset: 4px; transition: color 0.4s; }
+  .about a:hover { color: var(--blue); }
+  .about span { padding: 1px 13px; background: var(--lime); border-radius: 20px; }
+  h1 { margin-top: 20px; font: 700 clamp(34px, 4.4vw, 56px)/1.14 var(--font-display); font-stretch: 119%; text-wrap: balance; overflow-wrap: break-word; }
+  .by { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 10px; margin-top: 22px; font: 400 15px/24px var(--font-nav); color: var(--grey); }
+  .by b { font-weight: 500; color: var(--black); }
+  .by i { font-style: normal; }
+  .page :global(.cover) { width: 100%; height: auto; max-height: 640px; margin-top: 48px; object-fit: cover; border-radius: 10px; }
+
+  .text, .updated { max-width: 720px; margin: 56px auto 0; }
+  .text { font-size: 20px; line-height: 1.65; color: rgb(36 35 34); overflow-wrap: break-word; }
+  .text :global(> * + *) { margin-top: 1.1em; }
+  .text :global(h2), .text :global(h3), .text :global(h4) { font-family: var(--font-display); color: var(--black); text-wrap: balance; }
+  .text :global(h2) { margin-top: 2em; font-size: 31px; font-weight: 700; line-height: 1.22; font-stretch: 119%; }
+  .text :global(h3), .text :global(h4) { margin-top: 1.7em; font-size: 22px; font-weight: 600; line-height: 1.3; font-stretch: 116%; }
+  .text :global(:is(h2, h3, h4) + *) { margin-top: 0.6em; }
+  .text :global(a) { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: rgb(150 190 30); text-underline-offset: 4px; transition: color 0.4s; }
+  .text :global(a:hover) { color: var(--blue); }
+  /* Questrial has no bold of its own, and a browser's imitation is wider. */
+  .text :global(strong) { font-weight: 400; -webkit-text-stroke: 0.035em; }
+  .text :global(:is(ul, ol)) { padding-left: 1.3em; }
+  .text :global(ul) { list-style: disc; }
+  .text :global(li + li) { margin-top: 0.45em; }
+  .text :global(li)::marker { color: var(--grey); }
+  .text :global(img) { width: 100%; height: auto; margin-block: 0.6em; border-radius: 10px; }
+  .text :global(blockquote) { margin: 1.6em 0 0; padding: 4px 0 4px 28px; font: 600 23px/1.42 var(--font-display); font-stretch: 112%; border-left: 6px solid var(--lime); }
+  .text :global(hr) { width: 120px; margin: 2.4em auto; border: 0; border-top: 2px solid var(--black); }
+  .text :global(table) { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 17px; line-height: 1.45; }
+  .text :global(:is(th, td)) { padding: 12px 16px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid rgb(0 0 0 / 0.16); }
+  .text :global(pre) { overflow-x: auto; padding: 20px; font-size: 15px; border-radius: 10px; }
+  .updated { margin-top: 40px; font: 400 14px/22px var(--font-nav); color: var(--grey); }
+
+  .offer { padding: 80px 32px 88px; color: var(--cream); background: var(--black); text-align: center; --button-w: 290px; --button-h: 52px; }
+  .offer h2, .more h2 { font: 700 clamp(28px, 3.2vw, 40px)/1.15 var(--font-display); font-stretch: 119%; text-wrap: balance; }
+  .offer p { margin: 14px 0 32px; font-size: 20px; line-height: 1.45; }
+  .offer :global(.button) { color: var(--black); background: var(--lime); }
+  .offer :global(.button:hover) { background: var(--cream); }
+
+  .more { width: min(1180px, 100% - 64px); margin: 0 auto; padding: 88px 0 112px; }
+  .more ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; margin-top: 44px; }
+
+  @media (max-width: 1023px) {
+    .page { padding: 40px 0 72px; }
+    .page :global(.cover) { margin-top: 36px; }
+    .text { margin-top: 40px; font-size: 19px; }
+    .more { padding: 64px 0 80px; }
+    .more ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 24px; margin-top: 36px; }
+  }
+  @media (max-width: 599px) {
+    .page, .more { width: calc(280 * var(--u)); }
+    .page { padding: calc(16 * var(--u)) 0 calc(44 * var(--u)); }
+    .top { text-align: left; }
+    .about, .by { justify-content: flex-start; font-size: calc(12 * var(--u)); line-height: calc(19 * var(--u)); }
+    h1 { margin-top: calc(12 * var(--u)); font-size: calc(25 * var(--u)); line-height: 1.2; text-wrap: wrap; }
+    .by { margin-top: calc(12 * var(--u)); }
+    .page :global(.cover) { margin-top: calc(20 * var(--u)); }
+    .text { margin-top: calc(24 * var(--u)); font-size: calc(15.5 * var(--u)); line-height: 1.6; }
+    .text :global(h2) { font-size: calc(20 * var(--u)); }
+    .text :global(:is(h3, h4)) { font-size: calc(17 * var(--u)); }
+    .text :global(blockquote) { padding-left: calc(16 * var(--u)); font-size: calc(17 * var(--u)); }
+    .text :global(table) { font-size: calc(13.5 * var(--u)); }
+    .updated { margin-top: calc(28 * var(--u)); font-size: calc(12 * var(--u)); }
+    .offer { padding: calc(44 * var(--u)) calc(20 * var(--u)) calc(48 * var(--u)); --button-w: calc(240 * var(--u)); --button-h: calc(44 * var(--u)); --button-font: calc(15 * var(--u)); }
+    .offer h2, .more h2 { font-size: calc(21 * var(--u)); }
+    .offer p { margin: calc(9 * var(--u)) 0 calc(22 * var(--u)); font-size: calc(15 * var(--u)); }
+    .more { padding: calc(40 * var(--u)) 0 calc(56 * var(--u)); }
+    .more ul { grid-template-columns: minmax(0, 1fr); gap: calc(36 * var(--u)); margin-top: calc(22 * var(--u)); }
+  }
+</style>

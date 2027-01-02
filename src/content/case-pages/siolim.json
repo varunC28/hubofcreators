@@ -1,0 +1,157 @@
+{
+  "story": "Siolim started as a co-working space in a calm and cozy space, then it turned into a cafe. As the cafe grew, Siolim started with their coffee roastery and became the first coffee roastery in Indore. Today Siolim is a renowned coffee brand of the country, they have done collaborations with brands like Mokobara, Ratnagiri estate, One half coffee roasters and many more and we have been working with Siolim from day one. We have helped them grow as a coffee brand across the country and even beyond that.",
+  "reelsText": "The ideology behind each shoot, packaging, or merch is to highlight the story behind each product, the effort put into it and what emotion it holds. At Siolim, we believe in not selling the product or bringing in footfall but we believe in selling an experience to each and every customer.",
+  "reels": [
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/siolim/reel-1.mp4",
+      "cover": "/src/assets/case-studies/siolim/reel-1-poster.webp",
+      "description": "Siolim: The art of baking"
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/siolim/reel-2.mp4",
+      "cover": "/src/assets/case-studies/siolim/reel-2-poster.webp",
+      "description": "Siolim: The art of noticing",
+      "wide": true
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/siolim/reel-3.mp4",
+      "cover": "/src/assets/case-studies/siolim/reel-3-poster.webp",
+      "description": "Siolim: Workshop"
+    },
+    {
+      "type": "picture",
+      "picture": "/src/assets/case-studies/siolim/chemistry.jpg",
+      "description": "Chemistry of coffee: a Siolim poster on what is inside your cup, with a sliced coffee bean in the middle"
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/siolim/reel-4.mp4",
+      "cover": "/src/assets/case-studies/siolim/reel-4-poster.webp",
+      "description": "Siolim: International Coffee Day",
+      "wide": true
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/siolim/reel-5.mp4",
+      "cover": "/src/assets/case-studies/siolim/reel-5-poster.webp",
+      "description": "Siolim: Safar, from the coffee farm"
+    }
+  ],
+  "merchandiseText": "The ideology behind each shoot, packaging or merch is to highlight the story behind each product, the effort put into it and what emotion it holds. At Siolim, we believe in not selling the product or bringing in footfall but we believe in selling an experience to each and every customer.",
+  "resultsText": "As a result Siolim is one of the most renowned coffee roasters in the country. It is known for its unique packaging, exceptional coffee and rare coffee drops. In 3 years Siolim has grown as an international brand with recognition worldwide.",
+  "products": [
+    {
+      "picture": "/src/assets/case-studies/siolim/product-01.jpg",
+      "description": "The Atlas Series boxes in blue and brown with jars of coffee beans"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-02.jpg",
+      "description": "The Atlas Series blue boxes with three jars of beans and a small globe"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-03.jpg",
+      "description": "The Atlas Series brown boxes with jars of beans and a compass"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-04.jpg",
+      "description": "White Christmas tin, The Glorious Promise Christmas, beside gifts and a tree"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-05.jpg",
+      "description": "A red and a white Christmas tin with tiny trees on a red background"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-06.jpg",
+      "description": "Two red Christmas tins, A Still Christmas, stacked beside a tree"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-07.jpg",
+      "description": "Ember, Tender and Torrent tins on white pedestals"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-08.jpg",
+      "description": "Tender, Torrent and Ember tins balanced on one another"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-09.jpg",
+      "description": "Two orange Ember tins stacked in window light"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-10.jpg",
+      "description": "Pink Tender tin on a concrete block"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-11.jpg",
+      "description": "Two orange Ember tins, front and back"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-12.jpg",
+      "description": "Two pink Tender tins on a pale blue background"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-13.jpg",
+      "description": "Coral Torrent tin with a few coffee beans"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-14.jpg",
+      "description": "Coral Torrent tin with a glass ball on a red background"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-15.jpg",
+      "description": "Purple Stillness tin reflected in a round mirror"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-16.jpg",
+      "description": "Pink Whisper tin on a wavy white stand"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-17.jpg",
+      "description": "Two purple Stillness tins, one balanced on the other"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-18.jpg",
+      "description": "Unseen, Stillness and Whisper tins on white pedestals"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-19.jpg",
+      "description": "Two blue Unseen tins beside a speckled stone arch"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-20.jpg",
+      "description": "Purple Stillness tins with a sunset card and a starry sky behind"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-21.jpg",
+      "description": "Two blue Unseen tins stacked"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-22.jpg",
+      "description": "Blue Unseen tin beside speckled stone shapes"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-23.jpg",
+      "description": "Two pink Whisper tins stacked against a cloudy sky"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-24.jpg",
+      "description": "Two purple Stillness tins on a purple background"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-25.jpg",
+      "description": "Blue Excelsa tin blurred by movement: a coffee that fights back"
+    },
+    {
+      "picture": "/src/assets/case-studies/siolim/product-26.jpg",
+      "description": "Back of the blue Excelsa tin on a blue background"
+    }
+  ],
+  "launchText": "One of the coffee launches we did for them was one of the most exclusive coffees of the world from Panama called Geisha. It was a limited coffee drop with only 50 boxes available. It was priced at 4200 Rs. per box containing 6 vials of coffee of 3 different notes. The coffee was sold out within the 15 minutes of launching because of the FOMO we created through social media.",
+  "launchVideo": {
+    "video": "/src/assets/case-studies/siolim/launch.mp4",
+    "cover": "/src/assets/case-studies/siolim/launch-poster.webp",
+    "description": "Siolim x Ground Zero coffee launch"
+  }
+}

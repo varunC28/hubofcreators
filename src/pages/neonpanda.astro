@@ -7,26 +7,25 @@ import VideoCollage from '../components/case-studies/VideoCollage.astro';
 import CampaignCards from '../components/case-studies/CampaignCards.astro';
 import Insights from '../components/case-studies/neon-panda/Insights.astro';
 import VideoPlayer from '../components/ui/VideoPlayer.astro';
-import { awareness, campaigns, contentVideo, reels } from '../data/neon-panda';
+import { awareness, campaigns, contentVideo, reels, text } from '../data/neon-panda';
 import banner from '../assets/case-studies/neon-panda/banner.jpg';
 import about from '../assets/case-studies/neon-panda/about.jpg';
 ---
-<Base title="Neon Panda | HOC" solidHeader>
+<Base solidHeader>
   <Banner title="Neon Panda" picture={banner} alt="The Neon Panda building at night, lit in blue and red, with a giant panda above the entrance" corner />
   <TextMedia first title="About the Brand" picture={about} alt="The Neon Panda building standing on a snowy ice field, watched by a penguin">
-    <p>Neon Panda is Central India’s largest gamezone, spread across 80,000 sq. ft. with 50+ games and experiences. Built for families, friends, and thrill-seekers, the brand is designed around fun, energy, and immersive entertainment.</p>
-    <p>At the heart of the brand is its mascot — a Panda that represents chaos, curiosity, and adventure. This gave Neon Panda a living personality that people could connect with instantly.</p>
+    {text.story.map((part) => <p>{part}</p>)}
   </TextMedia>
-  <ReelGrid text="Every content piece of Neon Panda serves a purpose either sales, emotion or awareness. Through each reel we show the emotions and depth of a funzone and how it can be a place for all your memories." items={reels} />
+  <ReelGrid text={text.reels} items={reels} />
   <TextMedia title="Content Creation" large width={480} ratio="480 / 659">
     <h3>Hype Build</h3>
-    <p>To build a hype for the brand and the gamezone coming to Indore, we could not do much, since we had no location ready, no Mascot, during that time we took the help of AI and made a mascot, with that mascot we started the campaign.</p>
+    {text.content.map((part) => <p>{part}</p>)}
     <VideoPlayer slot="media" {...contentVideo} manual />
   </TextMedia>
   <VideoCollage
     title="Awareness Campaigns"
-    text="From digital AI storytelling to real-world activation across Indore."
-    note="For our offline campaign we got a Mascot for Neon Panda and we took him to all the famous and hyped up places in Indore and made him do activities there, we also shot all of the activities and made content out of them, the Mascot was built from scratch only for Neon Panda."
+    text={text.awareness}
+    note={text.awarenessNote}
     clips={awareness}
   />
   <CampaignCards title="Campaigns" cards={campaigns} />

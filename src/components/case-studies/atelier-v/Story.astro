@@ -2,11 +2,11 @@
 /** The brand story beside a film. In step with the scroll the text leaves to the left and the film to the right. */
 import TextMedia from '../TextMedia.astro';
 import VideoPlayer from '../../ui/VideoPlayer.astro';
-import { storyVideo } from '../../../data/atelier-v';
+import { storyVideo, text } from '../../../data/atelier-v';
 ---
 <div class="story">
   <TextMedia title="Brand Story & what we do" width={558} ratio="558 / 416">
-    <p>Story of Vedant & our association- Atelier V started as a bar with a vision to be in the top 30 bars of the world. Vedant Newatia, the founder of Atelier V is a culinary enthusiast who has travelled the entire world to study and experience the culinary culture of the world, from that experience he came back to Indore and started Atelier V. From the very start HoC has been in partnership with Atelier V to make this vision a reality.</p>
+    {text.story.map((part) => <p>{part}</p>)}
     <div slot="media" class="film"><VideoPlayer {...storyVideo} manual /></div>
   </TextMedia>
 </div>
@@ -30,7 +30,7 @@ import { storyVideo } from '../../../data/atelier-v';
 
   const story = document.querySelector<HTMLElement>('.story')!;
   const film = story.querySelector<HTMLElement>('.film')!;
-  film.querySelector('video')!.addEventListener('play', () => film.classList.add('started'), { once: true });
+  film.querySelector('video')?.addEventListener('play', () => film.classList.add('started'), { once: true });
 
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const leave = (el: Element, xPercent: number, clipPath: string) => gsap.fromTo(el,

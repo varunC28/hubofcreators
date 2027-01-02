@@ -1,0 +1,137 @@
+{
+  "story": "Story of Vedant & our association- Atelier V started as a bar with a vision to be in the top 30 bars of the world. Vedant Newatia, the founder of Atelier V is a culinary enthusiast who has travelled the entire world to study and experience the culinary culture of the world, from that experience he came back to Indore and started Atelier V. From the very start HoC has been in partnership with Atelier V to make this vision a reality.",
+  "storyVideo": {
+    "video": "/src/assets/case-studies/atelier-v/story.mp4",
+    "cover": "/src/assets/case-studies/atelier-v/story-poster.webp",
+    "description": "The story of Atelier V"
+  },
+  "reelsText": "The grid reflects Atelier V’s understated, design-forward identity, where every frame feels intentional, immersive, and quietly bold. It captures the mood of the bar through detail, texture, and storytelling, creating a visual experience that lingers beyond the visit.",
+  "reels": [
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/atelier-v/reel-1.mp4",
+      "cover": "/src/assets/case-studies/atelier-v/reel-1-poster.webp",
+      "description": "Atelier V reel 1"
+    },
+    {
+      "type": "picture",
+      "picture": "/src/assets/case-studies/atelier-v/grid.jpg",
+      "description": "Pasta and a pink cocktail on a table in front of a painted wall at Atelier V",
+      "wide": true
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/atelier-v/reel-2.mp4",
+      "cover": "/src/assets/case-studies/atelier-v/reel-2-poster.webp",
+      "description": "Atelier V reel 2"
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/atelier-v/reel-3.mp4",
+      "cover": "/src/assets/case-studies/atelier-v/reel-3-poster.webp",
+      "description": "Atelier V reel 3"
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/atelier-v/reel-4.mp4",
+      "cover": "/src/assets/case-studies/atelier-v/reel-4-poster.webp",
+      "description": "Atelier V reel 4",
+      "wide": true
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/atelier-v/reel-5.mp4",
+      "cover": "/src/assets/case-studies/atelier-v/reel-5-poster.webp",
+      "description": "Atelier V reel 5"
+    }
+  ],
+  "takeoverText": "Atelier V has been doing international bar takeovers for a while now, it started with Stir bar from Vietnam and from then we have done 4 international bar takeovers and we have made sure we build up the hype in Indore and bring in people to taste the international flavors",
+  "takeoverVideo": {
+    "video": "/src/assets/case-studies/atelier-v/takeover.mp4",
+    "cover": "/src/assets/case-studies/atelier-v/takeover-poster.webp",
+    "description": "Bar takeover at Atelier V"
+  },
+  "results": [
+    {
+      "number": "TOP 100",
+      "text": "Asia’s Best Bars Nomination"
+    },
+    {
+      "number": "1st",
+      "text": "In Central India for Bar Takeovers"
+    },
+    {
+      "number": "Global",
+      "text": "Collaborations with Top Bars"
+    },
+    {
+      "number": "Elite",
+      "text": "Targeting the Top 1% Audience"
+    }
+  ],
+  "closing": "Success for Atelier V was never measured in numbers, but in exclusivity, experience, and cultural impact.",
+  "cards": [
+    {
+      "name": "Passport Menu",
+      "text": "Designed to reflect a global journey through cocktails."
+    },
+    {
+      "name": "Brand Assets",
+      "text": "Menus, posters, and visual systems crafted for premium recall."
+    },
+    {
+      "name": "Launch Creatives",
+      "text": "Signature cocktail menu launch campaigns with high-end visuals."
+    }
+  ],
+  "pictures": [
+    {
+      "picture": "/src/assets/case-studies/atelier-v/content-1.jpg",
+      "description": "The long wooden bar at Atelier V, with stools and lit shelves of bottles"
+    },
+    {
+      "picture": "/src/assets/case-studies/atelier-v/content-2.jpg",
+      "description": "Poster “Presenting The New Menu”: a table full of pizzas, skewers and small plates"
+    },
+    {
+      "picture": "/src/assets/case-studies/atelier-v/content-3.jpg",
+      "description": "The dining room, with round-backed chairs and a painting of a bridge"
+    },
+    {
+      "picture": "/src/assets/case-studies/atelier-v/content-4.jpg",
+      "description": "Glazed chicken wings with greens and a dip, close up"
+    },
+    {
+      "picture": "/src/assets/case-studies/atelier-v/content-5.jpg",
+      "description": "Tables laid with blue glasses under a large painting of people at a long table"
+    },
+    {
+      "picture": "/src/assets/case-studies/atelier-v/content-6.jpg",
+      "description": "A cocktail topped with golden foam, under a metal tool"
+    },
+    {
+      "picture": "/src/assets/case-studies/atelier-v/content-7.jpg",
+      "description": "Glazed chicken wings in a bowl by the window"
+    },
+    {
+      "picture": "/src/assets/case-studies/atelier-v/content-8.jpg",
+      "description": "A hand holding a dark cocktail with a slice of orange"
+    },
+    {
+      "picture": "/src/assets/case-studies/atelier-v/content-9.jpg",
+      "description": "Fried turnovers with salad and a red dip"
+    },
+    {
+      "picture": "/src/assets/case-studies/atelier-v/content-10.jpg",
+      "description": "A small glass bottle of amber drink on the bar"
+    },
+    {
+      "picture": "/src/assets/case-studies/atelier-v/content-11.jpg",
+      "description": "Poster “Nasi Goreng”: fried rice with an egg, pickles and crackers"
+    },
+    {
+      "picture": "/src/assets/case-studies/atelier-v/content-12.jpg",
+      "description": "Poster “Pepino Picante Margarita”: a hand holding a cocktail with a spiced rim"
+    }
+  ]
+}

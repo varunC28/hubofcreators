@@ -1,14 +1,15 @@
 ---
-import { nav } from '../../data/nav';
+import { getNav } from '../../data/nav';
 interface Props { path: string }
 const { path } = Astro.props;
+const nav = await getNav();
 ---
 <nav aria-label="Main">
   <ul class="menu">
     {nav.map((item) => (
       <li>
         {item.href
-          ? <a class="top" href={item.href} aria-current={item.href === path ? 'page' : undefined}>{item.label}</a>
+          ? <a class="top" href={item.href} aria-current={item.href === path ? 'page' : item.href === '/blog' && path.startsWith('/blog/') ? 'true' : undefined}>{item.label}</a>
           : <button class="top" type="button" aria-haspopup="true">{item.label}</button>}
         {item.children && (
           <ul class="sub">
@@ -37,4 +38,5 @@ const { path } = Astro.props;
   li:hover > .sub, li:focus-within > .sub { display: block; }
 
   @media (max-width: 1240px) { .top { padding: 0 10px; } }
+  @media (max-width: 1130px) { .top { padding: 0 8px; } }
 </style>

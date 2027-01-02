@@ -1,0 +1,110 @@
+{
+  "story": "Ankita Chaddha is an ambitious entrepreneur. She started Mitti Cafe almost 7 years ago with a vision to make people aware about organic food and building a cafe dining space where people can have organic, healthy yet flavorful food. For the same she wanted to educate the Indore audience about organic healthy eating. Our goal with Mitti Cafe was always to run campaigns which are not only sales centric but also to make people aware about what the brand stands for.",
+  "reelsText": "The grid is thoughtfully centered around Mitti’s brand identity, while seamlessly highlighting the café’s key USPs in a way that feels cohesive and intentional.",
+  "reels": [
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/mitti/reel-1.mp4",
+      "cover": "/src/assets/case-studies/mitti/reel-1-poster.webp",
+      "description": "Karwa Chauth at Mitti"
+    },
+    {
+      "type": "picture",
+      "picture": "/src/assets/case-studies/mitti/grid-1.jpg",
+      "description": "A table of Indian dishes, a clay cup of lassi and scattered petals",
+      "wide": true
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/mitti/reel-2.mp4",
+      "cover": "/src/assets/case-studies/mitti/reel-2-poster.webp",
+      "description": "Mitti reel: a hot day"
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/mitti/reel-3.mp4",
+      "cover": "/src/assets/case-studies/mitti/reel-3-poster.webp",
+      "description": "Mitti reel: sensations"
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/mitti/reel-4.mp4",
+      "cover": "/src/assets/case-studies/mitti/reel-4-poster.webp",
+      "description": "The art of baking",
+      "wide": true
+    },
+    {
+      "type": "picture",
+      "picture": "/src/assets/case-studies/mitti/grid-2.jpg",
+      "description": "A2 paneer thali: parathas, rice, curries and salad on a round brass plate"
+    }
+  ],
+  "contentText": "Each piece of content at Mitti is designed to capture the true essence of its theme, where ideation and execution are guided by a deep understanding of the target audience’s psychology, ensuring it resonates with clarity and purpose.",
+  "contentVideo": {
+    "video": "/src/assets/case-studies/mitti/content.mp4",
+    "cover": "/src/assets/case-studies/mitti/content-poster.webp",
+    "description": "Content for Mitti"
+  },
+  "awarenessText": "We collaborated closely with Ankita to create a series of content-led awareness campaigns around food focused on educating, engaging, and building a deeper connection with the audience.",
+  "awarenessVideo": {
+    "video": "/src/assets/case-studies/mitti/awareness.mp4",
+    "cover": "/src/assets/case-studies/mitti/awareness-poster.webp",
+    "description": "Food awareness video for Mitti"
+  },
+  "launchText": "We believe that Mitti is an emotionally driven brand, people have been coming to Mitti for years not only for the food but the people, the vibe and the homely environment and for the launch of the new outlets we focused on the same ideology, to make people involved and connected to the new place.",
+  "launchVideos": [
+    {
+      "video": "/src/assets/case-studies/mitti/launch-1.mp4",
+      "cover": "/src/assets/case-studies/mitti/launch-1-poster.webp",
+      "description": "Building a new Mitti outlet"
+    },
+    {
+      "video": "/src/assets/case-studies/mitti/launch-2.mp4",
+      "cover": "/src/assets/case-studies/mitti/launch-2-poster.webp",
+      "description": "Handwritten notes at a Mitti outlet"
+    }
+  ],
+  "cards": [
+    {
+      "name": "Mango Campaign",
+      "text": "Seasonal storytelling designed around emotions, nostalgia, and cravings."
+    },
+    {
+      "name": "Food Awareness",
+      "text": "Campaigns focused on educating people about organic and mindful eating."
+    },
+    {
+      "name": "Audience Psychology",
+      "text": "Every idea is rooted in understanding human behavior and connection."
+    }
+  ],
+  "media": [
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/mitti/campaign-1.mp4",
+      "cover": "/src/assets/case-studies/mitti/campaign-1-poster.webp",
+      "description": "New Year's resolutions, asked at Mitti"
+    },
+    {
+      "type": "picture",
+      "picture": "/src/assets/case-studies/mitti/mango-1.jpg",
+      "description": "A mango dessert in a brass bowl beside a tall glass of mango shake"
+    },
+    {
+      "type": "picture",
+      "picture": "/src/assets/case-studies/mitti/mango-2.jpg",
+      "description": "A smoothie bowl with mango, seeds and granola"
+    },
+    {
+      "type": "picture",
+      "picture": "/src/assets/case-studies/mitti/mango-3.jpg",
+      "description": "A slice of cake topped with cream and mango cubes"
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/mitti/campaign-2.mp4",
+      "cover": "/src/assets/case-studies/mitti/campaign-2-poster.webp",
+      "description": "Food awareness clip for Mitti"
+    }
+  ]
+}

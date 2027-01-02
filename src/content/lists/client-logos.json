@@ -1,0 +1,70 @@
+{
+  "logos": [
+    {
+      "name": "Starbucks",
+      "picture": "/src/assets/clients/starbucks.png",
+      "width": 74,
+      "phoneWidth": 30
+    },
+    {
+      "name": "BookMyShow",
+      "picture": "/src/assets/clients/bookmyshow.png",
+      "width": 151,
+      "phoneWidth": 61
+    },
+    {
+      "name": "Red Bull",
+      "picture": "/src/assets/clients/red-bull.png",
+      "width": 114,
+      "phoneWidth": 46
+    },
+    {
+      "name": "Siolim Specialty Coffee Roasters",
+      "picture": "/src/assets/clients/siolim.png",
+      "width": 122,
+      "phoneWidth": 49
+    },
+    {
+      "name": "Kotak Securities",
+      "picture": "/src/assets/clients/kotak.png",
+      "width": 121,
+      "phoneWidth": 81
+    },
+    {
+      "name": "Phoenix Citadel",
+      "picture": "/src/assets/clients/phoenix-citadel.png",
+      "width": 70,
+      "phoneWidth": 46
+    },
+    {
+      "name": "Hyatt Hotels & Resorts",
+      "picture": "/src/assets/clients/hyatt.png",
+      "width": 147,
+      "phoneWidth": 70
+    },
+    {
+      "name": "Taj Hotels",
+      "picture": "/src/assets/clients/taj.png",
+      "width": 138,
+      "phoneWidth": 65
+    },
+    {
+      "name": "The Park Hotels",
+      "picture": "/src/assets/clients/the-park.png",
+      "width": 65,
+      "phoneWidth": 38
+    },
+    {
+      "name": "Marriott",
+      "picture": "/src/assets/clients/marriott.png",
+      "width": 89,
+      "phoneWidth": 43
+    },
+    {
+      "name": "Ananta Hotels & Resorts",
+      "picture": "/src/assets/clients/ananta.png",
+      "width": 230,
+      "phoneWidth": 105
+    }
+  ]
+}

@@ -1,14 +1,14 @@
 ---
 /** Two overlapping clips on the left and text on the right, on black. On phones all of it is stacked. */
 import VideoPlayer from '../../ui/VideoPlayer.astro';
-import { launches } from '../../../data/mitti';
+import { launches, text } from '../../../data/mitti';
 ---
 <section>
   <div class="inner">
     <div class="clips">{launches.map((clip) => <div class="clip"><VideoPlayer {...clip} /></div>)}</div>
     <div class="text">
       <h2>Multiple outlet launches</h2>
-      <p>We believe that Mitti is an emotionally driven brand, people have been coming to Mitti for years not only for the food but the people, the vibe and the homely environment and for the launch of the new outlets we focused on the same ideology, to make people involved and connected to the new place.</p>
+      <p>{text.launches}</p>
     </div>
   </div>
 </section>

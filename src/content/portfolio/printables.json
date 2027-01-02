@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "picture": "/src/assets/printables/99-kitchen.jpg",
+      "description": "99 Kitchen & Co. catering brochure",
+      "pdf": "/printables/99-kitchen.pdf"
+    },
+    {
+      "picture": "/src/assets/printables/atelier-v-bar-takeover.jpg",
+      "description": "Atelier V bar takeover poster with Nikhil Kamble",
+      "pdf": "/printables/atelier-v-bar-takeover.pdf"
+    },
+    {
+      "picture": "/src/assets/printables/alteeq.jpg",
+      "description": "Alteeq outdoor furniture catalogue",
+      "pdf": "/printables/alteeq.pdf"
+    },
+    {
+      "picture": "/src/assets/printables/berlin.jpg",
+      "description": "Berlin Haus de Gourmet corporate events brochure",
+      "pdf": "/printables/berlin.pdf"
+    },
+    {
+      "picture": "/src/assets/printables/beverly-hills.jpg",
+      "description": "Hiltara Beverly Hills by Bhandari brochure",
+      "pdf": "/printables/beverly-hills.pdf"
+    },
+    {
+      "picture": "/src/assets/printables/zeoh.jpg",
+      "description": "Zeoh butter paper designs",
+      "pdf": "/printables/zeoh.pdf"
+    },
+    {
+      "picture": "/src/assets/printables/calama.jpg",
+      "description": "Calama Pipes suction hose flyer"
+    },
+    {
+      "picture": "/src/assets/printables/cave-two-years.jpg",
+      "description": "Cave Coffee two years celebration card"
+    },
+    {
+      "picture": "/src/assets/printables/cave-one-year.jpg",
+      "description": "Cave Coffee first anniversary offer poster",
+      "pdf": "/printables/cave-one-year.pdf"
+    },
+    {
+      "picture": "/src/assets/printables/cave-welcome.jpg",
+      "description": "Welcome to Cave Coffee poster"
+    },
+    {
+      "picture": "/src/assets/printables/cave-loyalty-card.jpg",
+      "description": "Cave Coffee loyalty card"
+    },
+    {
+      "picture": "/src/assets/printables/diamond-chulbule.jpg",
+      "description": "Yellow Diamond Chulbule Teekha Tadka packaging presentation"
+    }
+  ]
+}

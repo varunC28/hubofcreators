@@ -1,8 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import { portfolioLogos } from '../../data/portfolio-logos';
+// The rows of 3, 4, 4 and 3 are fitted to fourteen logos. With another number, or one too wide for its place,
+// the logos simply fill centred rows of up to four.
+const fitted = portfolioLogos.length === 14 && portfolioLogos.every(({ desktop, phone, alone }, i) => desktop <= (i < 3 || i > 10 ? 320 : 240) && (alone || phone <= 144));
 ---
-<ul>
+<ul class:list={{ wrapped: !fitted }}>
   {portfolioLogos.map(({ image, client, desktop, phone, alone }) => (
     <li class:list={{ alone }} style={`--desktop: ${desktop}; --phone: ${phone}`}>
       <Image src={image} alt={client} widths={[240, 480, 720, 960]} sizes={`(max-width: 599px) ${Math.ceil(phone / 3.2)}vw, ${desktop}px`} quality={90} />
@@ -17,6 +20,10 @@ import { portfolioLogos } from '../../data/portfolio-logos';
   li:nth-child(-n + 3), li:nth-child(n + 12) { grid-column: span 4; }
   li :global(img) { display: block; width: 100%; height: auto; }
 
+  .wrapped { display: flex; flex-wrap: wrap; justify-content: center; gap: 46px 0; }
+  .wrapped > li { display: grid; align-items: center; justify-items: center; width: 25%; min-height: calc(130 * var(--size)); }
+  .wrapped > li :global(img) { width: calc(min(var(--desktop), 235) * var(--size)); }
+
   /* Below full width the logos shrink together. */
   @media (max-width: 1196px) {
     ul { --size: calc((var(--page) - 64px) / 1100); grid-auto-rows: auto; row-gap: calc(60 * var(--size)); padding: calc(74 * var(--size)) 0; }
@@ -27,7 +34,9 @@ import { portfolioLogos } from '../../data/portfolio-logos';
     li:nth-child(n) { grid-column: auto; width: calc(var(--phone) * var(--u)); }
     li.alone:nth-child(n) { grid-column: 1 / -1; }
     /* The two Blurb logos sit side by side, and the wide ones after them close the list. */
-    li:nth-child(12) { order: 1; }
-    li:nth-child(13) { order: 2; }
+    ul:not(.wrapped) li:nth-child(12) { order: 1; }
+    ul:not(.wrapped) li:nth-child(13) { order: 2; }
+    .wrapped > li:nth-child(n) { width: 50%; min-height: 0; }
+    .wrapped > li :global(img) { width: calc(min(var(--phone), 136) * var(--u)); }
   }
 </style>

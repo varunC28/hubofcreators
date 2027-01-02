@@ -1,0 +1,94 @@
+{
+  "pages": [
+    {
+      "page": "/",
+      "name": "Home",
+      "title": "Hub Of Creators | Branding and Marketing Agency in Indore",
+      "description": "Branding and marketing agency in India, Australia and Mauritius. We build brands through clarity, visibility and growth."
+    },
+    {
+      "page": "/about",
+      "name": "About",
+      "title": "About | Hub Of Creators",
+      "description": "Meet Hub Of Creators: digital marketing and branding under one roof, with custom campaigns that speak to your audience."
+    },
+    {
+      "page": "/our-team-1",
+      "name": "Our Team",
+      "title": "Our Team | HOC",
+      "description": "The designers, visualisers, content creators and marketers behind Hub Of Creators. See who will work on your brand."
+    },
+    {
+      "page": "/portfolio-1",
+      "name": "Portfolio",
+      "title": "Portfolio | HOC",
+      "description": "Reels, logos, creatives, brand books, packaging, merchandise, menus and videos made by Hub Of Creators for its clients."
+    },
+    {
+      "page": "/blog",
+      "name": "Blog",
+      "title": "Blog | Hub Of Creators",
+      "description": "Ideas and lessons on branding, content and marketing, from the team at Hub Of Creators."
+    },
+    {
+      "page": "/contact-us",
+      "name": "Contact us",
+      "title": "Contact us | Hub Of Creators",
+      "description": "Talk to Hub Of Creators about your brand: phone numbers, email and offices in Indore, Chatswood and Pereybere."
+    },
+    {
+      "page": "/content-creation",
+      "name": "Content Creation",
+      "title": "Content Creation | Hub Of Creators",
+      "description": "Photography, cinematography, ad shoots, video production and graphic design that show how appealing your product is."
+    },
+    {
+      "page": "/logos-brandbook-packaging",
+      "name": "Logos, Brand Books and Packaging",
+      "title": "Logos | Brand Book | Packaging | HOC",
+      "description": "Logos, brand books and packaging that give a brand its own personality, for lifestyle, hospitality, entertainment and D2C."
+    },
+    {
+      "page": "/social-media-marketing",
+      "name": "Social Media Marketing",
+      "title": "Social Media Marketing | HOC",
+      "description": "End-to-end social media marketing: monthly strategy, content calendar, performance ads, campaigns and clear reports."
+    },
+    {
+      "page": "/anantahotel",
+      "name": "Ananta Group of Hotels",
+      "title": "Ananta Hotel | HOC",
+      "description": "From the Pushkar fair to the Ajabgarh resort launch: our content and campaigns for Ananta Group of Hotels."
+    },
+    {
+      "page": "/neonpanda",
+      "name": "Neon Panda",
+      "title": "Neon Panda | HOC",
+      "description": "How an AI mascot became a real Panda on the streets of Indore: our launch campaign for the Neon Panda gamezone."
+    },
+    {
+      "page": "/conceptualrestaurantmitti",
+      "name": "Mitti Cafe",
+      "title": "Conceptual Restaurant Mitti | HOC",
+      "description": "Awareness campaigns, outlet launches and content for Mitti Cafe, the Indore restaurant for organic, healthy, tasty food."
+    },
+    {
+      "page": "/cocktailbar",
+      "name": "Atelier V",
+      "title": "Cocktail Bar | HOC",
+      "description": "International bar takeovers, a passport menu and quietly bold content for Atelier V, a cocktail bar in Indore."
+    },
+    {
+      "page": "/siolimcoffee",
+      "name": "Siolim Specialty Coffee Roasters",
+      "title": "Siolim coffee | HOC",
+      "description": "Packaging, merchandise and launches that helped Siolim grow from an Indore cafe into a coffee brand known across India."
+    },
+    {
+      "page": "/terms-condition",
+      "name": "Terms and Privacy Policy",
+      "title": "T&C and Privacy policy | Hub Of Creators",
+      "description": "The terms and conditions and the privacy policy for using the Hub Of Creators website."
+    }
+  ]
+}

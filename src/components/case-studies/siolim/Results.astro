@@ -4,12 +4,12 @@
  * Without JavaScript every picture shows and there is no button.
  */
 import { Image } from 'astro:assets';
-import { products } from '../../../data/siolim';
+import { products, text } from '../../../data/siolim';
 ---
 <section>
   <div class="inner">
     <h2>Results</h2>
-    <p>As a result Siolim is one of the most renowned coffee roasters in the country. It is known for its unique packaging, exceptional coffee and rare coffee drops. In 3 years Siolim has grown as an international brand with recognition worldwide.</p>
+    <p>{text.results}</p>
     <load-more>
       <ul>
         {products.map(({ image, alt }) => (

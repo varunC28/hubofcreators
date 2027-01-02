@@ -1,0 +1,130 @@
+{
+  "posts": [
+    {
+      "picture": "/src/assets/creatives/post-01.jpg",
+      "description": "Fabric recommended track: Don’t You Worry Child by Swedish House Mafia"
+    },
+    {
+      "picture": "/src/assets/creatives/post-02.jpg",
+      "description": "Fabric teaser: You’ve learned the sound. Now feel it. Coming soon, Indore"
+    },
+    {
+      "picture": "/src/assets/creatives/post-03.jpg",
+      "description": "Fabric: Chill, the culture, on a yellow record"
+    },
+    {
+      "picture": "/src/assets/creatives/post-04.jpg",
+      "description": "Anaerobic vs carbonic maceration, with coffee cherries poured from a bucket"
+    },
+    {
+      "picture": "/src/assets/creatives/post-05.jpg",
+      "description": "Down the Hatch, a cocktail card on a red terrazzo table"
+    },
+    {
+      "picture": "/src/assets/creatives/post-06.jpg",
+      "description": "A cocktail with gin, olive oil, orange blossom and vanilla cheesecake"
+    },
+    {
+      "picture": "/src/assets/creatives/post-07.jpg",
+      "description": "What is the difference between techno and house music"
+    },
+    {
+      "picture": "/src/assets/creatives/post-08.jpg",
+      "description": "A cocktail with gin, passionfruit and sparkling wine"
+    },
+    {
+      "picture": "/src/assets/creatives/post-09.jpg",
+      "description": "Meet your bartender: Mr. Darren Lim, co-founder of Vender Bar"
+    },
+    {
+      "picture": "/src/assets/creatives/post-10.jpg",
+      "description": "Piyo, a cocktail in front of a palace at sunset"
+    },
+    {
+      "picture": "/src/assets/creatives/post-11.jpg",
+      "description": "Bar takeover: Vender x Atelier V, from Taiwan to Indore"
+    },
+    {
+      "picture": "/src/assets/creatives/post-12.jpg",
+      "description": "Get ready Udaipur: Atelier V’s first bar takeover in Udaipur"
+    },
+    {
+      "picture": "/src/assets/creatives/post-13.jpg",
+      "description": "Piyo, a cocktail in an engraved copper cup"
+    },
+    {
+      "picture": "/src/assets/creatives/post-14.jpg",
+      "description": "Down the Hatch, a green cocktail with mint"
+    },
+    {
+      "picture": "/src/assets/creatives/post-15.jpg",
+      "description": "Eviva, a cocktail on colourful tiles"
+    },
+    {
+      "picture": "/src/assets/creatives/post-16.jpg",
+      "description": "House music: It started in Chicago, built from disco, funk and gospel"
+    }
+  ],
+  "stories": [
+    {
+      "picture": "/src/assets/creatives/story-01.jpg",
+      "description": "Sobo: Bombay on the plate, Sobo in every detail"
+    },
+    {
+      "picture": "/src/assets/creatives/story-02.jpg",
+      "description": "Revolution: Feme Fab Tuesday featuring Jenny and Sourabh"
+    },
+    {
+      "picture": "/src/assets/creatives/story-03.jpg",
+      "description": "Cafe by Revolution: Ambience that feels like home"
+    },
+    {
+      "picture": "/src/assets/creatives/story-04.jpg",
+      "description": "Siolim: We will be open at 3pm tomorrow"
+    },
+    {
+      "picture": "/src/assets/creatives/story-05.jpg",
+      "description": "Cafe by Revolution: Happy Ganesh Chaturthi"
+    },
+    {
+      "picture": "/src/assets/creatives/story-06.jpg",
+      "description": "Cafe by Revolution: Where good food meets good mood"
+    },
+    {
+      "picture": "/src/assets/creatives/story-07.jpg",
+      "description": "Cafe by Revolution: Feels less like a café, more like a hangout"
+    },
+    {
+      "picture": "/src/assets/creatives/story-08.jpg",
+      "description": "Cafe by Revolution: Veg thali that feels like home"
+    },
+    {
+      "picture": "/src/assets/creatives/story-09.jpg",
+      "description": "Atelier V: Flavours that travelled far to meet your glass"
+    },
+    {
+      "picture": "/src/assets/creatives/story-10.jpg",
+      "description": "Revolution: Sufi Night featuring Adidev"
+    },
+    {
+      "picture": "/src/assets/creatives/story-11.jpg",
+      "description": "Beverly Hills: A wedding deserves more than a venue"
+    },
+    {
+      "picture": "/src/assets/creatives/story-12.jpg",
+      "description": "Bhoomi Vaidyam: Akshaya Tritiya greeting"
+    },
+    {
+      "picture": "/src/assets/creatives/story-13.jpg",
+      "description": "Opium Bar from Bangkok takes over Atelier V"
+    },
+    {
+      "picture": "/src/assets/creatives/story-14.jpg",
+      "description": "Woffee: Know the bean, Nilgiri Arabica"
+    },
+    {
+      "picture": "/src/assets/creatives/story-15.jpg",
+      "description": "Cabinet 8 x Atelier V: See you tonight"
+    }
+  ]
+}

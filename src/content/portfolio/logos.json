@@ -1,0 +1,92 @@
+{
+  "logos": [
+    {
+      "name": "The Saathh",
+      "picture": "/src/assets/portfolio-logos/the-saathh.png",
+      "width": 275,
+      "phoneWidth": 178,
+      "alone": true
+    },
+    {
+      "name": "Sobo",
+      "picture": "/src/assets/portfolio-logos/sobo.png",
+      "width": 130,
+      "phoneWidth": 70
+    },
+    {
+      "name": "Organipaks",
+      "picture": "/src/assets/portfolio-logos/organipaks.png",
+      "width": 264,
+      "phoneWidth": 136
+    },
+    {
+      "name": "Siolim Specialty Coffee Roasters",
+      "picture": "/src/assets/portfolio-logos/siolim.png",
+      "width": 240,
+      "phoneWidth": 197,
+      "alone": true
+    },
+    {
+      "name": "Funiverse",
+      "picture": "/src/assets/portfolio-logos/funiverse.png",
+      "width": 156,
+      "phoneWidth": 118
+    },
+    {
+      "name": "Corum Kitchen and Coffee",
+      "picture": "/src/assets/portfolio-logos/corum.png",
+      "width": 140,
+      "phoneWidth": 106
+    },
+    {
+      "name": "Neon Panda",
+      "picture": "/src/assets/portfolio-logos/neon-panda.png",
+      "width": 186,
+      "phoneWidth": 136
+    },
+    {
+      "name": "Black Mango",
+      "picture": "/src/assets/portfolio-logos/black-mango.png",
+      "width": 126,
+      "phoneWidth": 88
+    },
+    {
+      "name": "Budan",
+      "picture": "/src/assets/portfolio-logos/budan.png",
+      "width": 210,
+      "phoneWidth": 122
+    },
+    {
+      "name": "Blurb clover symbol",
+      "picture": "/src/assets/portfolio-logos/blurb-clover.png",
+      "width": 114,
+      "phoneWidth": 76
+    },
+    {
+      "name": "Blurb",
+      "picture": "/src/assets/portfolio-logos/blurb.png",
+      "width": 220,
+      "phoneWidth": 134
+    },
+    {
+      "name": "99 Kitchen & Co.",
+      "picture": "/src/assets/portfolio-logos/99-kitchen.png",
+      "width": 310,
+      "phoneWidth": 262,
+      "alone": true
+    },
+    {
+      "name": "Hiltara Beverly Hills by Bhandari",
+      "picture": "/src/assets/portfolio-logos/beverly-hills.png",
+      "width": 180,
+      "phoneWidth": 130,
+      "alone": true
+    },
+    {
+      "name": "Blurb mascot",
+      "picture": "/src/assets/portfolio-logos/blurb-mascot.png",
+      "width": 186,
+      "phoneWidth": 118
+    }
+  ]
+}

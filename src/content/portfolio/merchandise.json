@@ -1,0 +1,14 @@
+{
+  "pictures": [
+    {
+      "picture": "/src/assets/merchandise/v-collective.jpg",
+      "description": "V’s Collective merchandise: black and white T-shirts",
+      "link": "https://drive.google.com/file/d/12FU_D3r1WH4u8P6HCsCEfzZqH0-gl73k/view"
+    },
+    {
+      "picture": "/src/assets/merchandise/shltr.jpg",
+      "description": "SHLTR merchandise: iced coffee cups with green sleeves",
+      "link": "https://drive.google.com/file/d/1Yk_41klMvyN6NRotyRZmzOXFmQWKwKT-/view"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "items": [
+    {
+      "picture": "/src/assets/menus/copper-kettle.jpg",
+      "description": "The Copper Kettle: Sizzle and Spice, the kebab festival menu",
+      "pdf": "/menus/copper-kettle.pdf"
+    },
+    {
+      "picture": "/src/assets/menus/house-of-malts-drinks.jpg",
+      "description": "House of Malts drinks menu",
+      "pdf": "/menus/house-of-malts-drinks.pdf"
+    },
+    {
+      "picture": "/src/assets/menus/house-of-malts-7-years.jpg",
+      "description": "House of Malts 7 years menu",
+      "pdf": "/menus/house-of-malts-7-years.pdf"
+    },
+    {
+      "picture": "/src/assets/menus/hoh.jpg",
+      "description": "HOH, House of Huegah menu",
+      "pdf": "/menus/hoh.pdf"
+    },
+    {
+      "picture": "/src/assets/menus/hoh-pizza.jpg",
+      "description": "HOH, House of Huegah menu with pizza, soup and sandwiches",
+      "pdf": "/menus/hoh-pizza.pdf"
+    },
+    {
+      "picture": "/src/assets/menus/eighteen-hi-tea.jpg",
+      "description": "Eighteen Hi-Tea menu",
+      "pdf": "/menus/eighteen-hi-tea.pdf"
+    },
+    {
+      "picture": "/src/assets/menus/fit-by-mangosteen.jpg",
+      "description": "Fit by Mangosteen juice menu",
+      "pdf": "/menus/fit-by-mangosteen.pdf"
+    },
+    {
+      "picture": "/src/assets/menus/revolution-monsoon.jpg",
+      "description": "Cafe by Revolution monsoon menu",
+      "pdf": "/menus/revolution-monsoon.pdf"
+    },
+    {
+      "picture": "/src/assets/menus/revolution-navratri.jpg",
+      "description": "Cafe by Revolution Navratri feast menu",
+      "pdf": "/menus/revolution-navratri.pdf"
+    },
+    {
+      "picture": "/src/assets/menus/mangosteen-aam-utsav.jpg",
+      "description": "Mangosteen Aam Utsav mango menu",
+      "pdf": "/menus/mangosteen-aam-utsav.pdf"
+    },
+    {
+      "picture": "/src/assets/menus/boho.jpg",
+      "description": "Boho Farms drinks menu",
+      "pdf": "/menus/boho.pdf"
+    },
+    {
+      "picture": "/src/assets/menus/cava-diwali.jpg",
+      "description": "Ça Va Diwali menu",
+      "pdf": "/menus/cava-diwali.pdf"
+    },
+    {
+      "picture": "/src/assets/menus/berlin-christmas.jpg",
+      "description": "Berlin Haus de Gourmet Christmas menu",
+      "pdf": "/menus/berlin-christmas.pdf"
+    }
+  ]
+}

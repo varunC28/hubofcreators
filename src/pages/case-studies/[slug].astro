@@ -1,0 +1,60 @@
+---
+/** A case study made on the editing page. Sections nobody filled in are left out. */
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Banner from '../../components/case-studies/Banner.astro';
+import BigNumbers from '../../components/case-studies/BigNumbers.astro';
+import CampaignCards from '../../components/case-studies/CampaignCards.astro';
+import ReelGrid from '../../components/case-studies/ReelGrid.astro';
+import TextMedia from '../../components/case-studies/TextMedia.astro';
+import VideoPlayer from '../../components/ui/VideoPlayer.astro';
+import { caseStudyInfo, getCaseStudies, type CaseStudy } from '../../data/case-studies';
+import { clip, each, mixed, paragraphs, picture, shot } from '../../data/media';
+
+export const getStaticPaths = async () => (await getCaseStudies()).map((study) => ({ params: { slug: study.id }, props: { study } }));
+interface Props { study: CaseStudy }
+const { study } = Astro.props;
+const { data } = study;
+const info = caseStudyInfo(study);
+const reels = mixed(data.reels), pictures = each(data.pictures, shot);
+const video = data.contentVideo?.video ? clip(data.contentVideo as Parameters<typeof clip>[0]) : undefined;
+---
+<Base info={info} solidHeader hidden={Boolean(data.draft)}>
+  <Banner shade title={data.title} picture={info.picture} alt={data.bannerAlt ?? ''} />
+  {data.storyPicture && picture(data.storyPicture)
+    ? <TextMedia first title="Brand Story & what we do" picture={picture(data.storyPicture)} alt={data.storyAlt ?? ''}>{paragraphs(data.story).map((part) => <p>{part}</p>)}</TextMedia>
+    : <div class="words"><h2>Brand Story & what we do</h2>{paragraphs(data.story).map((part) => <p>{part}</p>)}</div>}
+  {reels.length > 0 && <ReelGrid text={data.reelsText ?? ''} items={reels.map(({ wide, ...item }) => item)} />}
+  {video && <TextMedia title="Content Creation" large width={343} ratio="9 / 16">
+    {paragraphs(data.contentText).map((part) => <p>{part}</p>)}
+    <VideoPlayer slot="media" {...video} manual />
+  </TextMedia>}
+  {data.results.length > 0 && <BigNumbers results={data.results} closing={data.closing} />}
+  {data.cards.length > 0 && <CampaignCards title={data.cardsTitle ?? 'Campaigns'} cards={data.cards} />}
+  {pictures.length > 0 && <section>
+    <h2>The work</h2>
+    <ul>{pictures.map(({ image, alt }) => <li style={`--shape: ${(image.width / image.height).toFixed(3)}`}><Image src={image} alt={alt} widths={[320, 480, 720, 1080, 1440]} sizes="(max-width: 599px) 88vw, (max-width: 1164px) 60vw, 600px" quality={86} /></li>)}</ul>
+  </section>}
+</Base>
+
+<style>
+  .words { padding: 96px max(32px, 50% - 400px); font: 20px/1.5 var(--font-body); color: rgb(204 202 198); background: var(--black); }
+  .words p { margin-top: 1lh; }
+  h2 { font: 700 35px/1.4 var(--font-display); font-stretch: 121%; }
+  .words h2 { color: var(--cream); }
+  section { padding: 88px max(32px, 50% - 550px) 120px; background: var(--cream); }
+  /* Rows of one height, whatever shapes the pictures have: each takes width in proportion to its shape. */
+  ul { --row: 340px; display: flex; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-top: 36px; }
+  li { flex: var(--shape) 1 calc(var(--shape) * var(--row)); max-width: calc(var(--shape) * var(--row) * 1.5); position: relative; }
+  /* Not aspect-ratio: Safari keeps the old height when the window changes size. */
+  li::before { content: ''; display: block; padding-top: calc(100% / var(--shape)); }
+  li :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+
+  @media (max-width: 1023px) { h2 { font-size: 28px; } .words { padding-block: 72px; font-size: 17px; } section { padding-block: 72px 80px; } ul { --row: 260px; } }
+  @media (max-width: 599px) {
+    .words, section { padding: calc(24 * var(--u)) calc(20 * var(--u)) calc(40 * var(--u)); }
+    .words { font-size: calc(14 * var(--u)); }
+    h2 { font-size: calc(22 * var(--u)); }
+    ul { --row: calc(150 * var(--u)); gap: calc(10 * var(--u)); margin-top: calc(18 * var(--u)); }
+  }
+</style>

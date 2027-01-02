@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "name": "Blurb",
+      "picture": "/src/assets/brand-books/blurb.jpg",
+      "pdf": "/brand-books/blurb.pdf"
+    },
+    {
+      "name": "Go Silly",
+      "picture": "/src/assets/brand-books/go-silly.jpg",
+      "pdf": "/brand-books/go-silly.pdf"
+    },
+    {
+      "name": "One Communiti",
+      "picture": "/src/assets/brand-books/one-communiti.jpg",
+      "pdf": "/brand-books/one-communiti.pdf"
+    },
+    {
+      "name": "The Saathh",
+      "picture": "/src/assets/brand-books/the-saathh.jpg",
+      "pdf": "/brand-books/the-saathh.pdf"
+    },
+    {
+      "name": "Funiverse",
+      "picture": "/src/assets/brand-books/funiverse.jpg",
+      "pdf": "/brand-books/funiverse.pdf"
+    }
+  ]
+}

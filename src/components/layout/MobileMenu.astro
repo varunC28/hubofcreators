@@ -1,7 +1,8 @@
 ---
-import { nav } from '../../data/nav';
+import { getNav } from '../../data/nav';
 interface Props { path: string }
 const { path } = Astro.props;
+const nav = await getNav();
 ---
 <nav id="mobile-menu" aria-label="Main" data-menu hidden>
   <ul>

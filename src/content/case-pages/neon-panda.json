@@ -1,0 +1,104 @@
+{
+  "story": "Neon Panda is Central India’s largest gamezone, spread across 80,000 sq. ft. with 50+ games and experiences. Built for families, friends, and thrill-seekers, the brand is designed around fun, energy, and immersive entertainment.\n\nAt the heart of the brand is its mascot — a Panda that represents chaos, curiosity, and adventure. This gave Neon Panda a living personality that people could connect with instantly.",
+  "reelsText": "Every content piece of Neon Panda serves a purpose either sales, emotion or awareness. Through each reel we show the emotions and depth of a funzone and how it can be a place for all your memories.",
+  "reels": [
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/neon-panda/reel-1.mp4",
+      "cover": "/src/assets/case-studies/neon-panda/reel-1-poster.webp",
+      "description": "Neon Panda reel 1: the games and rides"
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/neon-panda/reel-2.mp4",
+      "cover": "/src/assets/case-studies/neon-panda/reel-2-poster.webp",
+      "description": "Neon Panda reel 2: tap-to-play card"
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/neon-panda/reel-3.mp4",
+      "cover": "/src/assets/case-studies/neon-panda/reel-3-poster.webp",
+      "description": "Neon Panda reel 3: the team tries to stay serious"
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/neon-panda/reel-4.mp4",
+      "cover": "/src/assets/case-studies/neon-panda/reel-4-poster.webp",
+      "description": "Neon Panda reel 4: a real-life game show"
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/neon-panda/reel-5.mp4",
+      "cover": "/src/assets/case-studies/neon-panda/reel-5-poster.webp",
+      "description": "Neon Panda reel 5: meet the team that built it"
+    },
+    {
+      "type": "video",
+      "video": "/src/assets/case-studies/neon-panda/reel-6.mp4",
+      "cover": "/src/assets/case-studies/neon-panda/reel-6-poster.webp",
+      "description": "Neon Panda reel 6: face and hand painting"
+    }
+  ],
+  "contentText": "To build a hype for the brand and the gamezone coming to Indore, we could not do much, since we had no location ready, no Mascot, during that time we took the help of AI and made a mascot, with that mascot we started the campaign.",
+  "contentVideo": {
+    "video": "/src/assets/case-studies/neon-panda/content.mp4",
+    "cover": "/src/assets/case-studies/neon-panda/content-poster.webp",
+    "description": "AI film of the Neon Panda mascot visiting the building site"
+  },
+  "awarenessText": "From digital AI storytelling to real-world activation across Indore.",
+  "awarenessNote": "For our offline campaign we got a Mascot for Neon Panda and we took him to all the famous and hyped up places in Indore and made him do activities there, we also shot all of the activities and made content out of them, the Mascot was built from scratch only for Neon Panda.",
+  "awarenessVideos": [
+    {
+      "video": "/src/assets/case-studies/neon-panda/campaign-1.mp4",
+      "cover": "/src/assets/case-studies/neon-panda/campaign-1-poster.webp",
+      "description": "The panda mascot at a live music night"
+    },
+    {
+      "video": "/src/assets/case-studies/neon-panda/campaign-2.mp4",
+      "cover": "/src/assets/case-studies/neon-panda/campaign-2-poster.webp",
+      "description": "The panda mascot in the gym"
+    },
+    {
+      "video": "/src/assets/case-studies/neon-panda/campaign-3.mp4",
+      "cover": "/src/assets/case-studies/neon-panda/campaign-3-poster.webp",
+      "description": "The panda mascot at a brand promotion"
+    },
+    {
+      "video": "/src/assets/case-studies/neon-panda/campaign-4.mp4",
+      "cover": "/src/assets/case-studies/neon-panda/campaign-4-poster.webp",
+      "description": "The panda mascot playing badminton"
+    }
+  ],
+  "cards": [
+    {
+      "name": "Mascot Launch",
+      "text": "We built a real-life mascot from scratch and took it across iconic Indore locations."
+    },
+    {
+      "name": "City Engagement",
+      "text": "The Panda interacted with people, creating viral offline moments."
+    },
+    {
+      "name": "Content Engine",
+      "text": "Every activity was turned into engaging, high-energy content."
+    }
+  ],
+  "insights": [
+    {
+      "picture": "/src/assets/case-studies/neon-panda/insights-1.jpg",
+      "description": "Neon Panda’s Instagram profile: 195 posts, 9,426 followers and 695.8K views in the last 30 days"
+    },
+    {
+      "picture": "/src/assets/case-studies/neon-panda/insights-2.jpg",
+      "description": "Instagram insights for a reel from 13 June 2025: 941,995 views and 111,698 interactions"
+    },
+    {
+      "picture": "/src/assets/case-studies/neon-panda/insights-3.jpg",
+      "description": "Instagram insights for a reel from 26 July 2025: 785,807 views and 32,030 interactions"
+    },
+    {
+      "picture": "/src/assets/case-studies/neon-panda/insights-4.jpg",
+      "description": "Instagram insights for a reel from 12 June 2025: 225,142 views and 25,541 interactions"
+    }
+  ]
+}

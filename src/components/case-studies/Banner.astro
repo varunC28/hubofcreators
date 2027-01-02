@@ -7,10 +7,12 @@ interface Props {
   title: string; picture: ImageMetadata; alt: string;
   /** Title in the top left corner on larger screens, for pictures with something to see in the middle. */
   corner?: boolean;
+  /** Darkens the picture a little, so that the name can be read over any picture a client uploads. */
+  shade?: boolean;
 }
-const { title, picture, alt, corner } = Astro.props;
+const { title, picture, alt, corner, shade } = Astro.props;
 ---
-<section class:list={{ corner }}>
+<section class:list={{ corner, shade }}>
   <Picture src={picture} alt={alt} formats={['avif', 'webp']} widths={[640, 800, 960, 1440, 1920, 2560, 3840]} sizes="(max-width: 599px) 110vw, max(100vw, 1200px)" quality={86} loading="eager" fetchpriority="high" />
   <h1>{title}</h1>
 </section>
@@ -19,6 +21,8 @@ const { title, picture, alt, corner } = Astro.props;
   section { position: relative; isolation: isolate; display: grid; place-items: center; min-height: max(520px, 100svh - var(--header-h)); padding: 40px 32px 64px; background: var(--black); overflow: hidden; }
   section :global(img) { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
   h1 { font: 700 60px/84px var(--font-display); font-stretch: 120.8%; color: #fff; text-align: center; text-wrap: balance; text-shadow: 0 4px 5px rgb(0 0 0 / 0.4); }
+  .shade::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(closest-side, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.28)); }
+  .shade :global(picture) { position: absolute; inset: 0; z-index: -2; }
 
   @media (min-width: 600px) { .corner { place-items: start; padding: 108px max(32px, 11%); } }
 

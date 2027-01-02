@@ -13,11 +13,22 @@ import Seo from '../components/layout/Seo.astro';
 import archivo from '../assets/fonts/archivo.woff2?url';
 import poppins from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
 import questrial from '@fontsource/questrial/files/questrial-latin-400-normal.woff2?url';
+import { pages, type PageInfo } from '../data/seo';
 import { publicPath } from '../scripts/path';
 
-interface Props { title: string; solidHeader?: boolean; /** Keeps the page out of search engines. */ hidden?: boolean }
-const { title, solidHeader, hidden } = Astro.props;
+interface Props {
+  /** Needed only for pages that are not in content/lists/search.json. */
+  title?: string;
+  /** What search engines read, for pages made from an entry: an article or a new case study. */
+  info?: PageInfo;
+  solidHeader?: boolean;
+  /** Keeps the page out of search engines. */
+  hidden?: boolean;
+}
+const { solidHeader, hidden } = Astro.props;
 const path = publicPath(Astro.url);
+const info = Astro.props.info ?? pages[path];
+const title = Astro.props.title ?? info.title;
 const canonical = new URL(path, Astro.site);
 ---
 <!doctype html>
@@ -30,7 +41,7 @@ const canonical = new URL(path, Astro.site);
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {[archivo, questrial, poppins].map((font) => <link rel="preload" as="font" type="font/woff2" href={font} crossorigin />)}
-    {!hidden && <Seo title={title} path={path} />}
+    {!hidden && <Seo page={info} path={path} />}
     <script is:inline>
       document.documentElement.classList.add('js');
       // 100vw includes the scroll bar on computers that always show one, which would make narrow windows scroll sideways.

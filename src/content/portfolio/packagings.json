@@ -1,0 +1,40 @@
+{
+  "pictures": [
+    {
+      "picture": "/src/assets/packagings/packaging-01.jpg",
+      "description": "Siolim coffee tins with Hindi lettering, in green, blue and black"
+    },
+    {
+      "picture": "/src/assets/packagings/packaging-02.jpg",
+      "description": "Yellow Diamond snack packs: Chulbule and Indori Masala"
+    },
+    {
+      "picture": "/src/assets/packagings/packaging-03.jpg",
+      "description": "Siolim Excelsa coffee tins and The Atlas Series boxes and jars"
+    },
+    {
+      "picture": "/src/assets/packagings/packaging-04.jpg",
+      "description": "Siolim coffee pouches: Vasco, Morjim, Anjuna, Arambol and Candolim blends, and Ratnagiri Washed"
+    },
+    {
+      "picture": "/src/assets/packagings/packaging-05.jpg",
+      "description": "Mithaas by Deep Roots sweet boxes and tubs"
+    },
+    {
+      "picture": "/src/assets/packagings/packaging-06.jpg",
+      "description": "Siolim coffee tins in soft colours, including Ember, Torrent, Whisper and Unseen"
+    },
+    {
+      "picture": "/src/assets/packagings/packaging-07.jpg",
+      "description": "Siolim The Atlas Series jars and boxes with country cards"
+    },
+    {
+      "picture": "/src/assets/packagings/packaging-08.jpg",
+      "description": "Siolim Christmas coffee tins in red and pink"
+    },
+    {
+      "picture": "/src/assets/packagings/packaging-09.jpg",
+      "description": "Black Mango perfume box and five bottles"
+    }
+  ]
+}
